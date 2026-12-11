@@ -1,8 +1,7 @@
 "use client";
 
-import { CheckIcon, ClipboardIcon } from "blode-icons-react";
 import React from "react";
-import { copyToClipboardWithMeta } from "@/components/copy-button";
+import { CopyIcon, useCopyState } from "@/components/marketing/install-command";
 import { useConfig } from "@/hooks/use-config";
 import { Button } from "@/registry/default/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/default/ui/tabs";
@@ -15,14 +14,7 @@ export function CodeBlockCommand({
   __bunCommand__,
 }: React.ComponentProps<"pre"> & NpmCommands) {
   const [config, setConfig] = useConfig();
-  const [hasCopied, setHasCopied] = React.useState(false);
-
-  React.useEffect(() => {
-    if (hasCopied) {
-      const timer = setTimeout(() => setHasCopied(false), 2000);
-      return () => clearTimeout(timer);
-    }
-  }, [hasCopied]);
+  const { copy, state } = useCopyState();
 
   const packageManager = config.packageManager || "npm";
   const tabs = React.useMemo(
@@ -42,9 +34,8 @@ export function CodeBlockCommand({
       return;
     }
 
-    copyToClipboardWithMeta(command);
-    setHasCopied(true);
-  }, [packageManager, tabs]);
+    copy(command);
+  }, [copy, packageManager, tabs]);
 
   return (
     <div className="overflow-x-auto">
@@ -86,12 +77,15 @@ export function CodeBlockCommand({
       <Button
         className="absolute top-2 right-2 z-10 size-7 opacity-70 hover:opacity-100 focus-visible:opacity-100"
         data-slot="copy-button"
+        data-state={state}
         onClick={copyCommand}
         size="icon"
         variant="ghost"
       >
-        <span className="sr-only">Copy</span>
-        {hasCopied ? <CheckIcon /> : <ClipboardIcon />}
+        <span className="sr-only">
+          {state === "error" ? "Couldn't copy. Select the command and copy it by hand." : "Copy"}
+        </span>
+        <CopyIcon state={state} />
       </Button>
     </div>
   );

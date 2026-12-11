@@ -1,8 +1,8 @@
 "use client";
 
-import { CheckIcon, ClipboardIcon } from "blode-icons-react";
 import React from "react";
 
+import { CopyIcon, useCopyState } from "@/components/marketing/install-command";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
 import {
@@ -14,10 +14,6 @@ import {
 
 type DropdownMenuTriggerProps = React.ComponentProps<typeof DropdownMenuTrigger>;
 
-export function copyToClipboardWithMeta(value: string) {
-  navigator.clipboard.writeText(value);
-}
-
 export function CopyButton({
   value,
   className,
@@ -27,14 +23,7 @@ export function CopyButton({
   value: string;
   src?: string;
 }) {
-  const [hasCopied, setHasCopied] = React.useState(false);
-
-  React.useEffect(() => {
-    if (hasCopied) {
-      const timer = setTimeout(() => setHasCopied(false), 2000);
-      return () => clearTimeout(timer);
-    }
-  }, [hasCopied]);
+  const { copy, state } = useCopyState();
 
   return (
     <Button
@@ -42,18 +31,17 @@ export function CopyButton({
         "absolute top-3 right-2 z-10 size-7 bg-code hover:opacity-100 focus-visible:opacity-100",
         className,
       )}
-      data-copied={hasCopied}
+      data-state={state}
       data-slot="copy-button"
-      onClick={() => {
-        copyToClipboardWithMeta(value);
-        setHasCopied(true);
-      }}
+      onClick={() => copy(value)}
       size="icon"
       variant={variant}
       {...props}
     >
-      <span className="sr-only">Copy</span>
-      {hasCopied ? <CheckIcon /> : <ClipboardIcon />}
+      <span className="sr-only">
+        {state === "error" ? "Couldn't copy. Select the code and copy it by hand." : "Copy"}
+      </span>
+      <CopyIcon state={state} />
     </Button>
   );
 }
@@ -70,19 +58,7 @@ export function CopyWithClassNames({
   className,
   ...props
 }: CopyWithClassNamesProps) {
-  const [hasCopied, setHasCopied] = React.useState(false);
-
-  React.useEffect(() => {
-    if (hasCopied) {
-      const timer = setTimeout(() => setHasCopied(false), 2000);
-      return () => clearTimeout(timer);
-    }
-  }, [hasCopied]);
-
-  const copyToClipboard = React.useCallback((value: string) => {
-    copyToClipboardWithMeta(value);
-    setHasCopied(true);
-  }, []);
+  const { copy, state } = useCopyState();
 
   return (
     <DropdownMenu>
@@ -95,13 +71,15 @@ export function CopyWithClassNames({
           size="icon"
           variant="ghost"
         >
-          {hasCopied ? <CheckIcon /> : <ClipboardIcon />}
-          <span className="sr-only">Copy</span>
+          <CopyIcon state={state} />
+          <span className="sr-only">
+            {state === "error" ? "Couldn't copy. Select the code and copy it by hand." : "Copy"}
+          </span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => copyToClipboard(value)}>Component</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => copyToClipboard(classNames)}>Classname</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => copy(value)}>Component</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => copy(classNames)}>Classname</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
