@@ -13,14 +13,18 @@ Start by creating a new React project using `vite`:
 npm create vite@latest
 ```
 
-### Add Tailwind and its configuration
+### Add Tailwind CSS
 
-Install `tailwindcss` and its peer dependencies, then generate your `tailwind.config.js` and `postcss.config.js` files:
+Install `tailwindcss` and its Vite plugin:
 
 ```bash
-npm install -D tailwindcss postcss autoprefixer
+npm install tailwindcss @tailwindcss/vite
+```
 
-npx tailwindcss init -p
+Replace everything in `src/index.css` with a Tailwind import:
+
+```css
+@import "tailwindcss";
 ```
 
 ### Edit tsconfig.json file
@@ -79,11 +83,12 @@ npm i -D @types/node
 
 ```typescript
 import path from "path";
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

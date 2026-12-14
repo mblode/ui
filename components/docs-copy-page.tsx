@@ -1,8 +1,8 @@
 "use client";
 
-import { CheckIcon, ChevronDownIcon, ClipboardIcon } from "blode-icons-react";
-import { useCallback, useState } from "react";
+import { ChevronDownIcon } from "blode-icons-react";
 
+import { CopyIcon, useCopyState } from "@/components/marketing/install-command";
 import { Button } from "@/registry/default/ui/button";
 import {
   DropdownMenu,
@@ -79,13 +79,7 @@ const menuItems = {
 };
 
 export function DocsCopyPage({ page, url }: { page: string; url: string }) {
-  const [isCopied, setIsCopied] = useState(false);
-
-  const copyToClipboard = useCallback((value: string) => {
-    navigator.clipboard.writeText(value);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2000);
-  }, []);
+  const { copy, state } = useCopyState();
 
   return (
     <Popover>
@@ -93,12 +87,12 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
         <PopoverAnchor />
         <Button
           className="h-8 shadow-none md:h-7 md:text-[0.8rem]"
-          onClick={() => copyToClipboard(page)}
+          onClick={() => copy(page)}
           size="sm"
           variant="secondary"
         >
-          {isCopied ? <CheckIcon /> : <ClipboardIcon />}
-          Copy Page
+          <CopyIcon state={state} />
+          {state === "error" ? "Copy failed" : "Copy Page"}
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild className="hidden sm:flex">
