@@ -1,4 +1,4 @@
-import { componentCount } from "@/config/docs";
+import { componentCount } from "@/config/component-count";
 import { siteConfig, siteUrl } from "@/config/site";
 
 /**

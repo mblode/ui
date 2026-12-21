@@ -22,7 +22,7 @@ export function PagerNav({ next, prev }: { next?: NavItem | null; prev?: NavItem
             aria-hidden="true"
             className="size-3 text-muted-foreground/50 group-hover:text-muted-foreground"
           />
-          <span className="font-medium text-muted-foreground tracking-tight group-hover:text-foreground">
+          <span className="font-medium text-muted-foreground tracking-tight group-hover:text-foreground max-[359px]:sr-only">
             Previous
           </span>
         </Link>
@@ -34,11 +34,11 @@ export function PagerNav({ next, prev }: { next?: NavItem | null; prev?: NavItem
           href={next.href}
         >
           <div className="flex flex-1 items-center justify-end min-h-11 rounded-xl bg-background hover:ring-1 hover:ring-border sm:h-16">
-            <div className="flex min-w-0 flex-col items-end justify-center px-5">
+            <div className="flex min-w-0 flex-col items-end justify-center px-3 sm:px-5">
               <span className="text-right font-semibold text-foreground/80">{next.title}</span>
             </div>
             <div className="h-8 w-px bg-border/50" />
-            <div className="flex items-center gap-1.5 pr-3 pl-5">
+            <div className="flex items-center gap-1.5 pr-3 pl-3 sm:pl-5">
               <span className="font-medium text-muted-foreground tracking-tight group-hover:text-foreground">
                 Next
               </span>

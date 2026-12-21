@@ -2,7 +2,7 @@
 
 # [Blode UI](https://blode.co/ui)
 
-**80 React components built on [Base UI](https://base-ui.com) and Tailwind CSS v4, installed with the shadcn CLI**
+**92 React components built on [Base UI](https://base-ui.com) and Tailwind CSS v4, installed with the shadcn CLI**
 
 Add the `@blode` registry to a shadcn project, then pull components in as source you own and edit.
 
@@ -64,6 +64,10 @@ What `@blode/ui` writes into your project:
 - **Shadows:** layered `--shadow-xs` through `--shadow-lg`, plus a dedicated `--shadow-popover`, instead of a flat border.
 - **Icons:** [blode-icons-react](https://github.com/mblode/icons) is set as the project icon library, so generated code reaches for it.
 - **Dark mode:** a `.dark` class variant, not Tailwind's built-in media strategy.
+
+## Blode UI or shadcn/ui?
+
+Blode UI is a registry for the shadcn CLI, not a replacement for it. Use it for one finished look and components shadcn/ui doesn't list, such as number field, stepper and currency input. Use stock shadcn/ui if you want Radix or React Aria, a choice of styles, or charts. The [full comparison](https://blode.co/ui/docs#when-to-use-blode-ui-and-when-to-use-shadcnui) is in the docs.
 
 ## Agent skills
 
