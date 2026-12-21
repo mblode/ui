@@ -7,6 +7,7 @@ import { DocsCopyPage } from "@/components/docs-copy-page";
 import { Mdx } from "@/components/mdx-components";
 import { getPagerForDoc, PagerNav } from "@/components/pager";
 import { TableOfContents } from "@/components/toc";
+import { siteConfig } from "@/config/site";
 import { getTableOfContents } from "@/lib/toc";
 import { absoluteUrl, seoDescription } from "@/lib/utils";
 import { docJsonLd } from "@/lib/zone-schema";
@@ -50,10 +51,13 @@ export async function generateMetadata({ params }: DocPageProps): Promise<Metada
   // doc sets one: `title` is also the rendered h1, so a page that needs a
   // keyword-bearing search title should not have to carry it as a heading.
   const searchTitle = doc.seoTitle ?? doc.title;
-  const title = doc.component ? `${searchTitle} | React Component` : searchTitle;
+  // A search title that already leads with the brand skips the suffix, or /docs
+  // reads "Blode UI docs | Blode UI".
+  const isBranded = searchTitle.startsWith(siteConfig.name);
+  const leafTitle = doc.component ? `${searchTitle} | React Component` : searchTitle;
   // Title templates never reach og:title or twitter:title, and og:site_name is
   // the person, not the product — so a card title has to name the product itself.
-  const cardTitle = `${searchTitle} | Blode UI`;
+  const cardTitle = isBranded ? searchTitle : `${searchTitle} | ${siteConfig.name}`;
 
   return {
     alternates: {
@@ -74,7 +78,7 @@ export async function generateMetadata({ params }: DocPageProps): Promise<Metada
       type: "article",
       url: absoluteUrl(doc.slug),
     },
-    title,
+    title: isBranded ? { absolute: leafTitle } : leafTitle,
     twitter: {
       card: "summary_large_image",
       creator: "@mattblode",
