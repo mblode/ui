@@ -123,7 +123,7 @@ async function DocBody({ params }: DocPageProps) {
       />
       <div className="flex flex-col gap-2">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between md:items-start">
+          <div className="flex items-center justify-between gap-x-4 gap-y-3 max-md:flex-wrap md:items-start">
             <h1 className="scroll-m-24 font-semibold text-3xl tracking-tight sm:text-3xl">
               {doc.title}
             </h1>
