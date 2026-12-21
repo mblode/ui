@@ -11,7 +11,7 @@ import { createHighlighter } from "shiki";
 import { visit } from "unist-util-visit";
 import { z } from "zod";
 
-import { componentCount } from "./config/docs";
+import { componentCount } from "./config/component-count";
 import { siteUrl } from "./config/site";
 import { rehypeComponent } from "./lib/rehype-component";
 import { rehypeNpmCommand } from "./lib/rehype-npm-command";
@@ -140,7 +140,7 @@ const documents = defineCollection({
   }),
   transform: async (source, context) => {
     // Docs write `{componentCount}` instead of a number, so the prose, the
-    // meta description and the Markdown mirror all follow the sidebar.
+    // meta description and the Markdown mirror all follow the registry.
     const document = {
       ...source,
       content: source.content.replace(COMPONENT_COUNT_REGEX, String(componentCount)),

@@ -1,6 +1,7 @@
 import { allDocs } from "content-collections";
 
-import { componentCount, docsConfig } from "@/config/docs";
+import { componentCount } from "@/config/component-count";
+import { docsConfig } from "@/config/docs";
 import { siteConfig, siteUrl } from "@/config/site";
 import { hero, pointOfView } from "@/lib/landing";
 
