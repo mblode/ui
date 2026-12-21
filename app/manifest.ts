@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
 
-import { asset, basePath } from "@/config/site";
+import { asset, basePath, siteConfig } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     background_color: "#ffffff",
-    description:
-      "A set of beautifully designed components that you can customise, extend, and build on. Start here then make it your own.",
+    description: siteConfig.description,
     display: "standalone",
     icons: [
       {

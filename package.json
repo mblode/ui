@@ -2,6 +2,24 @@
   "name": "blode-ui",
   "version": "0.0.1",
   "private": true,
+  "description": "An open-source shadcn registry of accessible React components built on Base UI and Tailwind CSS v4. Install with one command, then own the source.",
+  "keywords": [
+    "base-ui",
+    "component-registry",
+    "components",
+    "react",
+    "shadcn",
+    "shadcn-registry",
+    "tailwindcss"
+  ],
+  "homepage": "https://blode.co/ui",
+  "bugs": {
+    "url": "https://github.com/mblode/ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mblode/ui.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "portless run next dev --turbopack",
