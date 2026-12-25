@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-swap",
+  "title": "Icon Swap",
+  "author": "Matthew Blode",
+  "description": "A crossfade between the icons of a control that changes state.",
+  "dependencies": ["cn"],
+  "files": [
+    {
+      "path": "ui/icon-swap.tsx",
+      "content": "import type * as React from \"react\";\n\nimport { cn } from \"cn\";\n\nexport interface IconSwapProps<Name extends string> extends Omit<\n  React.ComponentProps<\"span\">,\n  \"children\"\n> {\n  /** One icon per state. They share a cell, so the control never changes size. */\n  icons: Record<Name, React.ReactNode>;\n  /** The state to show */\n  value: NoInfer<Name>;\n}\n\n/**\n * Crossfades between the icons of a control that changes state. Every icon stays\n * mounted, so a second change part-way through turns round from where it is.\n *\n * The icons are decoration. The control says what they mean: give it a label\n * that changes, or a state such as `aria-pressed`.\n */\nconst IconSwap = <Name extends string>({\n  className,\n  icons,\n  value,\n  ...props\n}: IconSwapProps<Name>) => (\n  <span\n    aria-hidden=\"true\"\n    className={cn(\"inline-grid shrink-0 place-items-center\", className)}\n    data-slot=\"icon-swap\"\n    data-value={value}\n    {...props}\n  >\n    {(Object.entries(icons) as [Name, React.ReactNode][]).map(([name, icon]) => (\n      <span\n        className=\"col-start-1 row-start-1 inline-flex items-center justify-center transition-[opacity,scale,filter] duration-200 ease-enter data-inactive:scale-80 data-inactive:opacity-0 data-inactive:blur-xs\"\n        data-inactive={name === value ? undefined : \"\"}\n        key={name}\n      >\n        {icon}\n      </span>\n    ))}\n  </span>\n);\n\nexport { IconSwap };\n",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ],
+  "type": "registry:ui"
+}

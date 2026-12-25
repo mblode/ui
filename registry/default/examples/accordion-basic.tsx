@@ -7,25 +7,24 @@ import {
 
 export default function AccordionBasic() {
   return (
-    <Accordion className="w-full max-w-lg" collapsible defaultValue="shipping" type="single">
-      <AccordionItem value="shipping">
-        <AccordionTrigger>What are your shipping options?</AccordionTrigger>
+    <Accordion className="w-full max-w-lg" collapsible defaultValue="trial" type="single">
+      <AccordionItem value="trial">
+        <AccordionTrigger>What happens when my trial ends?</AccordionTrigger>
         <AccordionContent>
-          We offer standard (5–7 days), express (2–3 days), and overnight shipping. Free shipping on
-          international orders.
+          Your projects become read-only until you pick a plan. Nothing is deleted, and we don’t ask
+          for a card up front.
         </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="returns">
-        <AccordionTrigger>What is your return policy?</AccordionTrigger>
+      <AccordionItem value="clients">
+        <AccordionTrigger>Do clients need an account?</AccordionTrigger>
         <AccordionContent>
-          Returns accepted within 30 days. Items must be unused and in original packaging. Refunds
-          processed within 5–7 business days.
+          No. They open the link you send, leave comments and approve files from there.
         </AccordionContent>
       </AccordionItem>
-      <AccordionItem value="support">
-        <AccordionTrigger>How can I contact customer support?</AccordionTrigger>
+      <AccordionItem value="cancel">
+        <AccordionTrigger>Can I cancel at any time?</AccordionTrigger>
         <AccordionContent>
-          Reach us via email, live chat, or phone. We respond within 24 hours during business days.
+          Yes, from Billing. You keep access until the end of the month you’ve paid for.
         </AccordionContent>
       </AccordionItem>
     </Accordion>

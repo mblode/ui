@@ -578,6 +578,27 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
+    "icon-swap": {
+      name: "icon-swap",
+      description: "A crossfade between the icons of a control that changes state.",
+      type: "registry:ui",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/default/ui/icon-swap.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/ui/icon-swap.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
     "image-comparison": {
       name: "image-comparison",
       description: "A draggable slider that wipes between a before and after image.",
@@ -666,7 +687,7 @@ export const Index: Record<string, unknown> = {
       name: "copy-button",
       description: "A button that copies text to the clipboard with animated feedback.",
       type: "registry:ui",
-      registryDependencies: ["@blode/button", "@blode/use-copy-to-clipboard"],
+      registryDependencies: ["@blode/button", "@blode/icon-swap", "@blode/use-copy-to-clipboard"],
       files: [
         {
           path: "registry/default/ui/copy-button.tsx",
@@ -1045,7 +1066,7 @@ export const Index: Record<string, unknown> = {
       name: "password-input",
       description: "A password input with a toggle button to show or hide the password.",
       type: "registry:ui",
-      registryDependencies: ["@blode/input"],
+      registryDependencies: ["@blode/icon-swap", "@blode/input"],
       files: [
         {
           path: "registry/default/ui/password-input.tsx",
@@ -1135,7 +1156,7 @@ export const Index: Record<string, unknown> = {
       name: "progress-list",
       description: "A vertical list of progress items with completed and pending states.",
       type: "registry:ui",
-      registryDependencies: undefined,
+      registryDependencies: ["@blode/icon-swap"],
       files: [
         {
           path: "registry/default/ui/progress-list.tsx",
@@ -1324,7 +1345,7 @@ export const Index: Record<string, unknown> = {
       name: "share",
       description: "A button that opens the native share sheet and falls back to copying the link.",
       type: "registry:ui",
-      registryDependencies: ["@blode/button", "@blode/use-copy-to-clipboard"],
+      registryDependencies: ["@blode/button", "@blode/icon-swap", "@blode/use-copy-to-clipboard"],
       files: [
         {
           path: "registry/default/ui/share.tsx",
@@ -1500,7 +1521,7 @@ export const Index: Record<string, unknown> = {
       name: "stepper",
       description: "A numbered progress indicator for a multi-step flow.",
       type: "registry:ui",
-      registryDependencies: undefined,
+      registryDependencies: ["@blode/icon-swap"],
       files: [
         {
           path: "registry/default/ui/stepper.tsx",
@@ -5026,6 +5047,27 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
+    "icon-swap-demo": {
+      name: "icon-swap-demo",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["button", "icon-swap"],
+      files: [
+        {
+          path: "registry/default/examples/icon-swap-demo.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/examples/icon-swap-demo.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
     "image-comparison-demo": {
       name: "image-comparison-demo",
       description: "",
@@ -6091,6 +6133,27 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/progress-demo.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
+    "progress-indeterminate": {
+      name: "progress-indeterminate",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["progress"],
+      files: [
+        {
+          path: "registry/default/examples/progress-indeterminate.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/examples/progress-indeterminate.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),

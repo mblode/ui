@@ -3,15 +3,18 @@ import type * as React from "react";
 
 import { JsonLd } from "@/components/json-ld";
 import { ComponentWall } from "@/components/sections/component-wall";
+import { LandingThemeProvider } from "@/components/sections/landing-theme";
 import { BaseUiMedia, SectionViews, TrackedFaq } from "@/components/sections/landing-client";
 import ShowcaseHero from "@/components/sections/showcase-hero";
 import { ZoneBreadcrumb } from "@/components/zone-breadcrumb";
+import { componentCount } from "@/config/component-count";
 import { siteConfig, siteUrl } from "@/config/site";
 import { faqs, features, pointOfView, wall } from "@/lib/landing";
 import { constructMetadata } from "@/lib/utils";
 import { zoneRootJsonLd } from "@/lib/zone-schema";
 import { faqJsonLd } from "@/components/marketing/faq";
 import { FeatureRows } from "@/components/marketing/feature-rows";
+import { ScrollablePre } from "@/components/scrollable-pre";
 import { getPagerForPath, PagerNav } from "@/components/pager";
 
 // Ranked at position 8.6 on 73 impressions for three months and earned no
@@ -77,7 +80,7 @@ function SectionHeading({
 function CodeMedia({ lines }: { lines: React.ReactNode[] }) {
   return (
     <div className="overflow-hidden rounded-xl border bg-code">
-      <pre className="no-scrollbar overflow-x-auto p-5 font-mono text-[0.8125rem] text-code-foreground leading-7">
+      <ScrollablePre className="no-scrollbar overflow-x-auto rounded-xl p-5 font-mono outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-[0.8125rem] text-code-foreground leading-7">
         <code>
           {lines.map((line, index) => (
             // Static lines that never reorder.
@@ -87,7 +90,7 @@ function CodeMedia({ lines }: { lines: React.ReactNode[] }) {
             </span>
           ))}
         </code>
-      </pre>
+      </ScrollablePre>
     </div>
   );
 }
@@ -124,18 +127,20 @@ export default function Home() {
       <SectionViews ids={sectionIds} />
       <div className="h-(--top-spacing) shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col gap-20 px-2 py-6 sm:gap-24 md:px-4 lg:py-8">
-        <div className="flex flex-col gap-8">
-          {/* Root page only. The docs and marketing pages have their own navigation. */}
-          <ZoneBreadcrumb product="Blode UI" />
-          <ShowcaseHero />
-        </div>
+        <LandingThemeProvider>
+          <div className="flex flex-col gap-8">
+            {/* Root page only. The docs and marketing pages have their own navigation. */}
+            <ZoneBreadcrumb product="Blode UI" />
+            <ShowcaseHero />
+          </div>
 
-        <section aria-labelledby="components" className="flex flex-col gap-6">
-          <SectionHeading description={wall.description} id="components">
-            {wall.title}
-          </SectionHeading>
-          <ComponentWall />
-        </section>
+          <section aria-labelledby="components" className="flex flex-col gap-6">
+            <SectionHeading description={wall.description} id="components">
+              {wall.title}
+            </SectionHeading>
+            <ComponentWall componentCount={componentCount} />
+          </section>
+        </LandingThemeProvider>
 
         <section aria-labelledby="how-it-works" className="flex flex-col gap-12">
           <SectionHeading description={pointOfView} id="how-it-works">

@@ -18,7 +18,7 @@ const Progress = ({
   >
     <ProgressPrimitive.Track className="h-full w-full">
       <ProgressPrimitive.Indicator
-        className="h-full w-full flex-1 bg-primary transition-[transform,width] data-indeterminate:w-1/3 data-indeterminate:animate-pulse"
+        className="h-full w-full flex-1 bg-primary transition-[width] duration-300 ease-move data-indeterminate:w-1/3 data-indeterminate:translate-x-full data-indeterminate:animate-[progress-indeterminate_1.4s_ease-in-out_infinite]"
         data-slot="progress-indicator"
       />
     </ProgressPrimitive.Track>

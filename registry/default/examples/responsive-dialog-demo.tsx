@@ -21,8 +21,8 @@ export const ResponsiveDialogDemo = () => {
   // breakpoint unmounts the dialog and mounts the drawer (or the reverse), so
   // anything held inside the dialog subtree — including uncontrolled inputs —
   // is destroyed. State lifted to here survives the swap.
-  const [displayName, setDisplayName] = useState("Ada Lovelace");
-  const [email, setEmail] = useState("ada@example.com");
+  const [displayName, setDisplayName] = useState("Ada Whitfield");
+  const [email, setEmail] = useState("ada@northwind.example");
 
   return (
     <ResponsiveDialog>
@@ -33,7 +33,7 @@ export const ResponsiveDialogDemo = () => {
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>Edit profile</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>
-            Update how your name and email appear to collaborators.
+            This is what clients see on your comments and invoices.
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
 
@@ -62,7 +62,7 @@ export const ResponsiveDialogDemo = () => {
             <Button variant="outline">Cancel</Button>
           </ResponsiveDialogClose>
           <ResponsiveDialogClose asChild>
-            <Button>Save changes</Button>
+            <Button>Save profile</Button>
           </ResponsiveDialogClose>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>

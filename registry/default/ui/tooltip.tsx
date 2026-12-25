@@ -7,7 +7,7 @@ import { cn } from "cn";
 
 const TooltipProvider = ({
   delayDuration,
-  delay = delayDuration ?? 0,
+  delay = delayDuration ?? 300,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Provider> & {
   delayDuration?: number;

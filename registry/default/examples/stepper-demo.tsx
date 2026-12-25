@@ -10,14 +10,14 @@ import {
   Stepper,
 } from "@/registry/default/ui/stepper";
 
-const steps = ["Cart", "Shipping", "Payment", "Review"];
+const steps = ["Brief", "Design", "Build", "Launch"];
 
 export const StepperDemo = () => {
   const [step, setStep] = useState(1);
 
   return (
     <div className="flex w-full max-w-xl flex-col gap-6">
-      <Stepper aria-label="Checkout" value={step}>
+      <Stepper aria-label="Project stage" value={step}>
         {steps.map((label) => (
           <Step key={label}>
             <StepIndicator />

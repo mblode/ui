@@ -1493,6 +1493,17 @@ export const examples: Registry["items"] = [
   {
     files: [
       {
+        path: "examples/icon-swap-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    name: "icon-swap-demo",
+    registryDependencies: ["button", "icon-swap"],
+    type: "registry:example",
+  },
+  {
+    files: [
+      {
         path: "examples/image-comparison-demo.tsx",
         type: "registry:example",
       },
@@ -2048,6 +2059,17 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "progress-demo",
+    registryDependencies: ["progress"],
+    type: "registry:example",
+  },
+  {
+    files: [
+      {
+        path: "examples/progress-indeterminate.tsx",
+        type: "registry:example",
+      },
+    ],
+    name: "progress-indeterminate",
     registryDependencies: ["progress"],
     type: "registry:example",
   },

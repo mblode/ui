@@ -34,7 +34,7 @@ const RadioGroup = ({ className, onValueChange, ...props }: RadioGroupProps) => 
 const RadioGroupItem = ({ className, ...props }: RadioGroupItemProps) => (
   <RadioPrimitive.Root
     className={cn(
-      "relative inline-flex aspect-square size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-card align-middle text-primary-foreground shadow-input ring-offset-background hover:border-input-hover",
+      "relative inline-flex aspect-square size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-card align-middle text-primary-foreground shadow-input ring-offset-background transition-[background-color,border-color,scale] duration-150 ease-enter hover:border-input-hover not-data-disabled:active:scale-95 not-data-disabled:active:duration-0",
       "data-checked:border-primary data-checked:bg-primary",
       "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "data-disabled:cursor-not-allowed data-disabled:opacity-50",
@@ -44,7 +44,7 @@ const RadioGroupItem = ({ className, ...props }: RadioGroupItemProps) => (
     {...props}
   >
     <RadioPrimitive.Indicator
-      className="pointer-events-none flex items-center justify-center text-current"
+      className="pointer-events-none flex items-center justify-center text-current transition-[opacity,scale] duration-150 ease-enter data-ending-style:duration-100 data-starting-style:scale-50 data-ending-style:opacity-0 data-starting-style:opacity-0"
       data-slot="radio-group-indicator"
     >
       <CirclePlaceholderOnIcon className="size-2.5 fill-current text-primary-foreground" />

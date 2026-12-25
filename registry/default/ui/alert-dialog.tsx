@@ -60,7 +60,7 @@ const AlertDialogContent = ({
     <AlertDialogOverlay />
     <AlertDialogPrimitive.Popup
       className={cn(
-        "group/alert-dialog-content fixed top-[50%] left-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 p-6 data-[size=sm]:max-w-xs overflow-y-auto overscroll-contain data-[size=default]:sm:max-w-lg rounded-2xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/10 transition-[opacity,scale] duration-200 ease-enter data-starting-style:scale-95 data-ending-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-150",
+        "group/alert-dialog-content fixed top-[50%] left-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 p-6 data-[size=sm]:max-w-xs overflow-y-auto overscroll-contain data-[size=default]:sm:max-w-lg rounded-2xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/10 transition-[opacity,scale,filter] duration-200 data-nested-dialog-open:scale-[0.97] data-nested-dialog-open:brightness-90 ease-enter data-starting-style:scale-95 data-ending-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-150",
         className,
       )}
       data-size={size}

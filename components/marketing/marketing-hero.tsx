@@ -50,9 +50,12 @@ const MarketingHero = ({
           {description}
         </p>
       </div>
-      <div className="flex flex-col gap-4" data-slot="marketing-hero-actions">
+      <div
+        className="flex flex-col gap-3 sm:flex-row sm:items-center"
+        data-slot="marketing-hero-actions"
+      >
         <div className="flex flex-wrap items-center gap-3">{action}</div>
-        {secondary ? <div className="min-w-0">{secondary}</div> : null}
+        {secondary ? <div className="min-w-0 sm:flex-1">{secondary}</div> : null}
       </div>
     </div>
     {children}

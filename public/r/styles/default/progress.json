@@ -8,10 +8,20 @@
   "files": [
     {
       "path": "ui/progress.tsx",
-      "content": "\"use client\";\n\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\";\nimport type * as React from \"react\";\n\nimport { cn } from \"cn\";\n\nconst Progress = ({\n  className,\n  value,\n  ...props\n}: React.ComponentProps<typeof ProgressPrimitive.Root>) => (\n  <ProgressPrimitive.Root\n    className={cn(\"relative h-2 w-full overflow-hidden rounded-full bg-primary/20\", className)}\n    data-slot=\"progress\"\n    value={value}\n    {...props}\n  >\n    <ProgressPrimitive.Track className=\"h-full w-full\">\n      <ProgressPrimitive.Indicator\n        className=\"h-full w-full flex-1 bg-primary transition-[transform,width] data-indeterminate:w-1/3 data-indeterminate:animate-pulse\"\n        data-slot=\"progress-indicator\"\n      />\n    </ProgressPrimitive.Track>\n  </ProgressPrimitive.Root>\n);\n\nexport { Progress };\n",
+      "content": "\"use client\";\n\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\";\nimport type * as React from \"react\";\n\nimport { cn } from \"cn\";\n\nconst Progress = ({\n  className,\n  value,\n  ...props\n}: React.ComponentProps<typeof ProgressPrimitive.Root>) => (\n  <ProgressPrimitive.Root\n    className={cn(\"relative h-2 w-full overflow-hidden rounded-full bg-primary/20\", className)}\n    data-slot=\"progress\"\n    value={value}\n    {...props}\n  >\n    <ProgressPrimitive.Track className=\"h-full w-full\">\n      <ProgressPrimitive.Indicator\n        className=\"h-full w-full flex-1 bg-primary transition-[width] duration-300 ease-move data-indeterminate:w-1/3 data-indeterminate:translate-x-full data-indeterminate:animate-[progress-indeterminate_1.4s_ease-in-out_infinite]\"\n        data-slot=\"progress-indicator\"\n      />\n    </ProgressPrimitive.Track>\n  </ProgressPrimitive.Root>\n);\n\nexport { Progress };\n",
       "type": "registry:ui",
       "target": ""
     }
   ],
+  "css": {
+    "@keyframes progress-indeterminate": {
+      "from": {
+        "translate": "-100%"
+      },
+      "to": {
+        "translate": "300%"
+      }
+    }
+  },
   "type": "registry:ui"
 }

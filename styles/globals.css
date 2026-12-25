@@ -234,6 +234,16 @@
    guarantee has to live here rather than per component. Spinner animates with
    SVG SMIL rather than CSS, so essential loading motion survives this reset;
    what stops is decorative movement (enter/exit slides, zooms, skeleton pulse). */
+/* Ships with the progress item, for a task of unknown length. */
+@keyframes progress-indeterminate {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 300%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  Calendar,
-  CheckCircle2Icon,
-  ChevronsUpDown,
-  EmojiSmileIcon,
-  FolderIcon,
-} from "blode-icons-react";
+import { Calendar, CheckCircle2Icon, ChevronsUpDown, FolderIcon } from "blode-icons-react";
 import Link from "next/link";
 import type React from "react";
 import { Fragment, useState } from "react";
@@ -18,7 +12,7 @@ import {
   AccordionTrigger,
 } from "@/registry/default/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/registry/default/ui/alert";
-import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
+import { Avatar, AvatarFallback, AvatarGroup } from "@/registry/default/ui/avatar";
 import { Badge } from "@/registry/default/ui/badge";
 import {
   Breadcrumb,
@@ -76,6 +70,13 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/registry/default/ui/navigation-menu";
+import {
+  Step,
+  StepIndicator,
+  StepLabel,
+  StepSeparator,
+  Stepper,
+} from "@/registry/default/ui/stepper";
 import { Prompt } from "@/registry/default/ui/prompt";
 import { ScrollArea } from "@/registry/default/ui/scroll-area";
 import { Separator } from "@/registry/default/ui/separator";
@@ -91,10 +92,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/default/ui/
 
 function AccordionShowcase() {
   return (
-    <Accordion className="w-64" defaultValue={["shipping"]}>
-      <AccordionItem value="shipping">
-        <AccordionTrigger>What are your shipping options?</AccordionTrigger>
-        <AccordionContent>Standard, express, and overnight shipping available.</AccordionContent>
+    <Accordion className="w-64" defaultValue={["card"]}>
+      <AccordionItem value="card">
+        <AccordionTrigger>Can a client pay by card?</AccordionTrigger>
+        <AccordionContent>
+          Yes. Every invoice carries a card link, and the money lands in two days.
+        </AccordionContent>
       </AccordionItem>
     </Accordion>
   );
@@ -104,25 +107,32 @@ function AlertShowcase() {
   return (
     <Alert className="w-72">
       <CheckCircle2Icon />
-      <AlertTitle>Payment successful</AlertTitle>
-      <AlertDescription>Your payment of $29.99 has been processed.</AlertDescription>
+      <AlertTitle>Invoice 1042 paid</AlertTitle>
+      <AlertDescription>Northwind paid $4,200 by card.</AlertDescription>
     </Alert>
   );
 }
 
 function AvatarShowcase() {
   return (
-    <Avatar className="size-12">
-      <AvatarFallback>CN</AvatarFallback>
-    </Avatar>
+    <>
+      <span className="sr-only">Ada Whitfield, Bo Nakamura and Cleo Marsh</span>
+      <AvatarGroup aria-hidden="true">
+        {["AW", "BN", "CM"].map((initials) => (
+          <Avatar key={initials} size="lg">
+            <AvatarFallback>{initials}</AvatarFallback>
+          </Avatar>
+        ))}
+      </AvatarGroup>
+    </>
   );
 }
 
 function BadgeShowcase() {
   return (
     <div className="flex gap-2">
-      <Badge>Badge</Badge>
-      <Badge variant="secondary">Secondary</Badge>
+      <Badge>In review</Badge>
+      <Badge variant="secondary">Draft</Badge>
     </div>
   );
 }
@@ -155,8 +165,8 @@ function CardShowcase() {
   return (
     <Card className="w-64">
       <CardHeader>
-        <CardTitle>Login to your account</CardTitle>
-        <CardDescription>Enter your email below to login.</CardDescription>
+        <CardTitle>Northwind redesign</CardTitle>
+        <CardDescription>New site, launching on 2 April.</CardDescription>
       </CardHeader>
     </Card>
   );
@@ -166,22 +176,22 @@ function CheckboxShowcase() {
   return (
     <Field className="w-auto" orientation="horizontal">
       <Checkbox defaultChecked id="sc-checkbox" />
-      <Label htmlFor="sc-checkbox">Accept terms</Label>
+      <Label htmlFor="sc-checkbox">Send me a copy</Label>
     </Field>
   );
 }
 
 function CheckboxGroupShowcase() {
   return (
-    <CheckboxGroup className="w-auto" defaultValue={["fuji"]}>
-      <CheckboxGroupLabel>Apples</CheckboxGroupLabel>
+    <CheckboxGroup className="w-auto" defaultValue={["invoices"]}>
+      <CheckboxGroupLabel>Email me about</CheckboxGroupLabel>
       <div className="flex items-center gap-2 text-sm">
-        <Checkbox id="sc-cg-fuji" value="fuji" />
-        <label htmlFor="sc-cg-fuji">Fuji</label>
+        <Checkbox id="sc-cg-invoices" value="invoices" />
+        <label htmlFor="sc-cg-invoices">Paid invoices</label>
       </div>
       <div className="flex items-center gap-2 text-sm">
-        <Checkbox id="sc-cg-gala" value="gala" />
-        <label htmlFor="sc-cg-gala">Gala</label>
+        <Checkbox id="sc-cg-comments" value="comments" />
+        <label htmlFor="sc-cg-comments">New comments</label>
       </div>
     </CheckboxGroup>
   );
@@ -197,14 +207,14 @@ function CollapsibleShowcase() {
   return (
     <Collapsible className="flex w-60 flex-col gap-2" onOpenChange={setOpen} open={open}>
       <div className="flex items-center justify-between gap-4">
-        <h4 className="font-semibold text-sm">Order #4189</h4>
+        <h4 className="font-semibold text-sm">Launch support</h4>
         <CollapsibleTrigger render={<Button className="size-8" size="icon" variant="ghost" />}>
           <ChevronsUpDown />
           <span className="sr-only">Toggle</span>
         </CollapsibleTrigger>
       </div>
       <CollapsibleContent className="rounded-md border px-4 py-2 text-muted-foreground text-sm">
-        2× Studio Headphones
+        3 h at $120, billed with invoice 1042
       </CollapsibleContent>
     </Collapsible>
   );
@@ -219,11 +229,11 @@ function CommandShowcase() {
         <CommandGroup heading="Suggestions">
           <CommandItem>
             <Calendar />
-            <span>Calendar</span>
+            <span>Open the calendar</span>
           </CommandItem>
           <CommandItem>
-            <EmojiSmileIcon />
-            <span>Search Emoji</span>
+            <FolderIcon />
+            <span>Find a project</span>
           </CommandItem>
         </CommandGroup>
       </CommandList>
@@ -255,10 +265,10 @@ function EmptyShowcase() {
         <EmptyMedia variant="icon">
           <FolderIcon />
         </EmptyMedia>
-        <EmptyTitle>No Projects Yet</EmptyTitle>
+        <EmptyTitle>No projects yet</EmptyTitle>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm">Create Project</Button>
+        <Button size="sm">Create project</Button>
       </EmptyContent>
     </Empty>
   );
@@ -267,9 +277,9 @@ function EmptyShowcase() {
 function FieldShowcase() {
   return (
     <Field className="w-64">
-      <FieldLabel htmlFor="sc-field">Name on Card</FieldLabel>
-      <Input id="sc-field" placeholder="Evil Rabbit" />
-      <FieldDescription>Secure and encrypted.</FieldDescription>
+      <FieldLabel htmlFor="sc-field">Client name</FieldLabel>
+      <Input id="sc-field" placeholder="Fern & Co" />
+      <FieldDescription>Shown on every invoice.</FieldDescription>
     </Field>
   );
 }
@@ -278,12 +288,12 @@ function ItemShowcase() {
   return (
     <Item className="w-64" variant="outline">
       <ItemContent>
-        <ItemTitle>Basic Item</ItemTitle>
-        <ItemDescription>A simple item with a description.</ItemDescription>
+        <ItemTitle>Homepage brief</ItemTitle>
+        <ItemDescription>Cleo edited it an hour ago.</ItemDescription>
       </ItemContent>
       <ItemActions>
         <Button size="sm" variant="outline">
-          Action
+          Open
         </Button>
       </ItemActions>
     </Item>
@@ -300,17 +310,17 @@ function KbdShowcase() {
   );
 }
 
-const MULTI_COMBOBOX_FRAMEWORKS: MultiComboboxOption[] = [
-  { id: "next.js", label: "Next.js" },
-  { id: "remix", label: "Remix" },
-  { id: "astro", label: "Astro" },
-  { id: "react", label: "React" },
+const PROJECT_TEAM: MultiComboboxOption[] = [
+  { id: "ada", label: "Ada Whitfield" },
+  { id: "bo", label: "Bo Nakamura" },
+  { id: "cleo", label: "Cleo Marsh" },
+  { id: "dev", label: "Dev Anand" },
 ];
 
 function MultiComboboxShowcase() {
   return (
     <div className="w-64">
-      <MultiCombobox options={MULTI_COMBOBOX_FRAMEWORKS} placeholder="Select frameworks…" />
+      <MultiCombobox options={PROJECT_TEAM} placeholder="Add people…" />
     </div>
   );
 }
@@ -320,25 +330,59 @@ function NavigationMenuShowcase() {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Getting Started</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Work</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="w-56 p-1">
               <li>
-                <NavigationMenuLink render={<Link href="#" />}>Introduction</NavigationMenuLink>
+                <NavigationMenuLink render={<Link href="#" />}>Projects</NavigationMenuLink>
               </li>
               <li>
-                <NavigationMenuLink render={<Link href="#" />}>Installation</NavigationMenuLink>
+                <NavigationMenuLink render={<Link href="#" />}>Invoices</NavigationMenuLink>
               </li>
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuLink className={navigationMenuTriggerStyle()} render={<Link href="#" />}>
-            Docs
+            Clients
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
+  );
+}
+
+function StepperShowcase() {
+  const [step, setStep] = useState(1);
+
+  return (
+    <div className="flex w-72 max-w-full flex-col gap-5">
+      <Stepper aria-label="Project stage" className="gap-3" value={step}>
+        {STAGES.map((stage) => (
+          <Step key={stage}>
+            <StepIndicator />
+            <StepLabel className="sr-only">{stage}</StepLabel>
+            <StepSeparator />
+          </Step>
+        ))}
+      </Stepper>
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-medium text-sm">{STAGES[step]}</span>
+        <div className="flex gap-2">
+          <Button
+            disabled={step === 0}
+            onClick={() => setStep(step - 1)}
+            size="sm"
+            variant="outline"
+          >
+            Back
+          </Button>
+          <Button disabled={step === STAGES.length - 1} onClick={() => setStep(step + 1)} size="sm">
+            Next
+          </Button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -362,13 +406,15 @@ function PromptShowcase() {
   );
 }
 
-const SCROLL_TAGS = ["v1.2.0", "v1.1.0", "v1.0.0", "v0.9.0", "v0.8.0", "v0.7.0"];
+const STAGES = ["Brief", "Design", "Build", "Launch"];
+
+const SCROLL_TAGS = ["Homepage", "Pricing", "About", "Journal", "Contact", "Careers"];
 
 function ScrollAreaShowcase() {
   return (
     <ScrollArea className="h-40 w-44 rounded-md border">
       <div className="p-4">
-        <h4 className="mb-2 font-medium text-sm leading-none">Tags</h4>
+        <h4 className="mb-2 font-medium text-sm leading-none">Sitemap</h4>
         {SCROLL_TAGS.map((tag) => (
           <Fragment key={tag}>
             <div className="text-sm">{tag}</div>
@@ -391,12 +437,12 @@ function TableShowcase() {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell className="font-medium">INV001</TableCell>
-          <TableCell className="text-right">$250.00</TableCell>
+          <TableCell className="font-medium">1042</TableCell>
+          <TableCell className="text-right">$4,200.00</TableCell>
         </TableRow>
         <TableRow>
-          <TableCell className="font-medium">INV002</TableCell>
-          <TableCell className="text-right">$150.00</TableCell>
+          <TableCell className="font-medium">1041</TableCell>
+          <TableCell className="text-right">$1,860.00</TableCell>
         </TableRow>
       </TableBody>
     </Table>
@@ -408,13 +454,13 @@ function TabsShowcase() {
     <Tabs className="w-64" defaultValue="overview">
       <TabsList>
         <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="analytics">Analytics</TabsTrigger>
+        <TabsTrigger value="files">Files</TabsTrigger>
       </TabsList>
       <TabsContent className="pt-3 text-muted-foreground text-sm" value="overview">
-        12 active projects and 3 pending tasks.
+        3 of 5 tasks done. Launches on 2 April.
       </TabsContent>
-      <TabsContent className="pt-3 text-muted-foreground text-sm" value="analytics">
-        Page views are up 25% this month.
+      <TabsContent className="pt-3 text-muted-foreground text-sm" value="files">
+        14 files, last edited an hour ago.
       </TabsContent>
     </Tabs>
   );
@@ -445,6 +491,7 @@ export const showcaseDemos: Record<string, React.ComponentType> = {
   "navigation-menu": NavigationMenuShowcase,
   prompt: PromptShowcase,
   "scroll-area": ScrollAreaShowcase,
+  stepper: StepperShowcase,
   table: TableShowcase,
   tabs: TabsShowcase,
 };

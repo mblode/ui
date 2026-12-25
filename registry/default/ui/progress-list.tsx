@@ -6,6 +6,7 @@ import {
 import type * as React from "react";
 
 import { cn } from "cn";
+import { IconSwap } from "@/registry/default/ui/icon-swap";
 
 const ProgressList = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div className={cn("flex flex-col space-y-1", className)} data-slot="progress-list" {...props} />
@@ -29,19 +30,25 @@ const ProgressItem = ({ className, completed, state, title, ...props }: Progress
       data-state={resolvedState}
       {...props}
     >
-      <div className="shrink-0" data-slot="progress-item-icon">
-        {resolvedState === "completed" ? (
-          <CheckFilledIcon className="size-4 shrink-0 transition-[color,opacity]" />
-        ) : null}
-        {resolvedState === "current" ? (
-          <CirclePlaceholderDashedIcon className="size-4 shrink-0 animate-spin text-primary transition-[color,opacity] [animation-duration:2s]" />
-        ) : null}
-        {resolvedState === "pending" ? (
-          <CirclePlaceholderOnIcon className="size-4 shrink-0 text-muted-foreground transition-[color,opacity]" />
-        ) : null}
-      </div>
+      <IconSwap
+        data-slot="progress-item-icon"
+        icons={{
+          completed: <CheckFilledIcon className="size-4" />,
+          current: (
+            <CirclePlaceholderDashedIcon
+              className={cn(
+                "size-4 text-primary",
+                // Only the visible ring spins; the others would cost frames unseen.
+                resolvedState === "current" && "animate-spin [animation-duration:2s]",
+              )}
+            />
+          ),
+          pending: <CirclePlaceholderOnIcon className="size-4 text-muted-foreground" />,
+        }}
+        value={resolvedState}
+      />
       <div
-        className={cn("flex-1 text-left text-sm transition-[color,opacity]", {
+        className={cn("flex-1 text-left text-sm transition-colors duration-200", {
           "text-muted-foreground": resolvedState === "pending",
           "text-primary": resolvedState === "current",
         })}

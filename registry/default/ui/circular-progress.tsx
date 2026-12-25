@@ -58,7 +58,7 @@ const CircularProgress = ({
           strokeLinecap="round"
           strokeWidth={strokeWidth}
           style={{
-            transition: "stroke-dashoffset 300ms ease-in-out",
+            transition: "stroke-dashoffset 300ms cubic-bezier(0.25, 1, 0.5, 1)",
           }}
         />
       </svg>
