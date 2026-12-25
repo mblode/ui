@@ -478,7 +478,12 @@ Motion confirms a state change and nothing else.
 - **Floating panels grow from their trigger.** They scale from 95% with `origin-(--transform-origin)`, so the motion says where the panel came from.
 - **The keyboard skips it.** Opening a menu with a key, or moving between open menus, is instant (`data-instant`). Someone working at that speed is waiting for the menu, not watching it.
 - **A drawer follows the finger.** Base UI writes the drag position itself, so never add a second transform for it. The scrim fades with the drag.
-- **Buttons press to 97%.** Menu triggers, link buttons and grouped buttons do not: a trigger that shrinks moves the menu it anchors.
+- **A press is instant and its release eases.** The control reacts on the frame it is touched (`active:duration-0`) and takes `150ms` to come back. Buttons and toggles press to 97%, checkboxes and radios to 95%, and a switch's thumb leans towards the side it is about to travel to. Menu triggers, link buttons and grouped controls do not: a trigger that shrinks moves the menu it anchors.
+- **A control confirms on itself.** When an icon changes meaning, such as copy to copied, `IconSwap` crossfades the two in one cell, so nothing around it moves. A loading button keeps its width and its name.
+- **Direction carries meaning.** A tab panel arrives from the side of the tab that was picked, and a stepper's line fills towards the next step.
+- **A dialog steps back when another opens over it.** It scales to 97% and dims, so the order stays visible.
+- **The first tooltip waits, the next ones don't.** `300ms` before the first in a `TooltipProvider`, then neighbours open at once.
+- **A theme change is not a transition.** Every colour changes on the same frame.
 - Hover stays between `100ms` and `150ms` and feels immediate.
 - Reduced motion is handled once, in the stylesheet. Keep the base experience complete without animation.
 

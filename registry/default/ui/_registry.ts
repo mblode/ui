@@ -357,6 +357,19 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
   },
   {
+    dependencies: ["cn"],
+    description: "A crossfade between the icons of a control that changes state.",
+    files: [
+      {
+        path: "ui/icon-swap.tsx",
+        type: "registry:ui",
+      },
+    ],
+    name: "icon-swap",
+    title: "Icon Swap",
+    type: "registry:ui",
+  },
+  {
     dependencies: ["blode-icons-react", "class-variance-authority", "cn"],
     description: "A draggable slider that wipes between a before and after image.",
     files: [
@@ -412,7 +425,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
   },
   {
-    dependencies: ["blode-icons-react", "cn", "motion"],
+    dependencies: ["blode-icons-react", "cn"],
     description: "A button that copies text to the clipboard with animated feedback.",
     files: [
       {
@@ -421,7 +434,7 @@ export const ui: Registry["items"] = [
       },
     ],
     name: "copy-button",
-    registryDependencies: ["@blode/button", "@blode/use-copy-to-clipboard"],
+    registryDependencies: ["@blode/button", "@blode/icon-swap", "@blode/use-copy-to-clipboard"],
     title: "Copy Button",
     type: "registry:ui",
   },
@@ -663,7 +676,7 @@ export const ui: Registry["items"] = [
       },
     ],
     name: "password-input",
-    registryDependencies: ["@blode/input"],
+    registryDependencies: ["@blode/icon-swap", "@blode/input"],
     title: "Password Input",
     type: "registry:ui",
   },
@@ -701,6 +714,14 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
   },
   {
+    // An unknown length sweeps through. At rest, and for anyone who prefers
+    // reduced motion, the bar sits still in the middle of the track.
+    css: {
+      "@keyframes progress-indeterminate": {
+        from: { translate: "-100%" },
+        to: { translate: "300%" },
+      },
+    },
     dependencies: ["@base-ui/react", "cn"],
     description: "A horizontal bar that indicates the completion progress of a task.",
     files: [
@@ -723,6 +744,7 @@ export const ui: Registry["items"] = [
       },
     ],
     name: "progress-list",
+    registryDependencies: ["@blode/icon-swap"],
     title: "Progress List",
     type: "registry:ui",
   },
@@ -836,7 +858,7 @@ export const ui: Registry["items"] = [
     type: "registry:ui",
   },
   {
-    dependencies: ["blode-icons-react", "cn", "motion", "sonner"],
+    dependencies: ["blode-icons-react", "cn", "sonner"],
     description: "A button that opens the native share sheet and falls back to copying the link.",
     files: [
       {
@@ -845,7 +867,7 @@ export const ui: Registry["items"] = [
       },
     ],
     name: "share",
-    registryDependencies: ["@blode/button", "@blode/use-copy-to-clipboard"],
+    registryDependencies: ["@blode/button", "@blode/icon-swap", "@blode/use-copy-to-clipboard"],
     title: "Share",
     type: "registry:ui",
   },
@@ -980,6 +1002,7 @@ export const ui: Registry["items"] = [
       },
     ],
     name: "stepper",
+    registryDependencies: ["@blode/icon-swap"],
     title: "Stepper",
     type: "registry:ui",
   },

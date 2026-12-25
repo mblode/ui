@@ -460,6 +460,19 @@
       ]
     },
     {
+      "name": "icon-swap",
+      "type": "registry:ui",
+      "title": "Icon Swap",
+      "description": "A crossfade between the icons of a control that changes state.",
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "registry/default/ui/icon-swap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "image-comparison",
       "type": "registry:ui",
       "title": "Image Comparison",
@@ -519,8 +532,8 @@
       "type": "registry:ui",
       "title": "Copy Button",
       "description": "A button that copies text to the clipboard with animated feedback.",
-      "dependencies": ["blode-icons-react", "cn", "motion"],
-      "registryDependencies": ["@blode/button", "@blode/use-copy-to-clipboard"],
+      "dependencies": ["blode-icons-react", "cn"],
+      "registryDependencies": ["@blode/button", "@blode/icon-swap", "@blode/use-copy-to-clipboard"],
       "files": [
         {
           "path": "registry/default/ui/copy-button.tsx",
@@ -761,7 +774,7 @@
       "title": "Password Input",
       "description": "A password input with a toggle button to show or hide the password.",
       "dependencies": ["blode-icons-react", "cn"],
-      "registryDependencies": ["@blode/input"],
+      "registryDependencies": ["@blode/icon-swap", "@blode/input"],
       "files": [
         {
           "path": "registry/default/ui/password-input.tsx",
@@ -808,6 +821,16 @@
       "title": "Progress",
       "description": "A horizontal bar that indicates the completion progress of a task.",
       "dependencies": ["@base-ui/react", "cn"],
+      "css": {
+        "@keyframes progress-indeterminate": {
+          "from": {
+            "translate": "-100%"
+          },
+          "to": {
+            "translate": "300%"
+          }
+        }
+      },
       "files": [
         {
           "path": "registry/default/ui/progress.tsx",
@@ -821,6 +844,7 @@
       "title": "Progress List",
       "description": "A vertical list of progress items with completed and pending states.",
       "dependencies": ["blode-icons-react", "cn"],
+      "registryDependencies": ["@blode/icon-swap"],
       "files": [
         {
           "path": "registry/default/ui/progress-list.tsx",
@@ -942,8 +966,8 @@
       "type": "registry:ui",
       "title": "Share",
       "description": "A button that opens the native share sheet and falls back to copying the link.",
-      "dependencies": ["blode-icons-react", "cn", "motion", "sonner"],
-      "registryDependencies": ["@blode/button", "@blode/use-copy-to-clipboard"],
+      "dependencies": ["blode-icons-react", "cn", "sonner"],
+      "registryDependencies": ["@blode/button", "@blode/icon-swap", "@blode/use-copy-to-clipboard"],
       "files": [
         {
           "path": "registry/default/ui/share.tsx",
@@ -1078,6 +1102,7 @@
       "title": "Stepper",
       "description": "A numbered progress indicator for a multi-step flow.",
       "dependencies": ["blode-icons-react", "class-variance-authority", "cn"],
+      "registryDependencies": ["@blode/icon-swap"],
       "files": [
         {
           "path": "registry/default/ui/stepper.tsx",

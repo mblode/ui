@@ -6,6 +6,7 @@ import { Children, createContext, isValidElement, useContext } from "react";
 import type * as React from "react";
 
 import { cn } from "cn";
+import { IconSwap } from "@/registry/default/ui/icon-swap";
 
 type StepperOrientation = "horizontal" | "vertical";
 
@@ -141,7 +142,7 @@ const Step = ({ children, className, index: indexProp, ...props }: StepProps) =>
 };
 
 const stepIndicatorVariants = cva(
-  "flex size-8 shrink-0 items-center justify-center rounded-full border font-medium text-sm tabular-figures transition-[background-color,border-color,box-shadow,color] duration-150 ease-out [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+  "flex size-8 shrink-0 items-center justify-center rounded-full border font-medium text-sm tabular-figures transition-[background-color,border-color,box-shadow,color] duration-200 ease-move [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
   {
     defaultVariants: {
       state: "pending",
@@ -159,13 +160,6 @@ const stepIndicatorVariants = cva(
 const StepIndicator = ({ children, className, ...props }: React.ComponentProps<"span">) => {
   const { index, state } = useStep();
 
-  let content: React.ReactNode = <CheckIcon aria-hidden="true" />;
-  if (children) {
-    content = children;
-  } else if (state !== "completed") {
-    content = index + 1;
-  }
-
   return (
     <span
       aria-hidden="true"
@@ -173,7 +167,12 @@ const StepIndicator = ({ children, className, ...props }: React.ComponentProps<"
       data-slot="step-indicator"
       {...props}
     >
-      {content}
+      {children ?? (
+        <IconSwap
+          icons={{ completed: <CheckIcon />, number: index + 1 }}
+          value={state === "completed" ? "completed" : "number"}
+        />
+      )}
     </span>
   );
 };
@@ -231,11 +230,13 @@ const StepSeparator = ({ className, ...props }: React.ComponentProps<"span">) =>
     <span
       aria-hidden="true"
       className={cn(
-        "bg-border transition-colors duration-150 ease-out",
+        // The line fills towards the next step, and drains back when you return.
+        "bg-border before:block before:size-full before:bg-primary before:transition-[scale] before:duration-200 before:ease-move",
         orientation === "horizontal"
-          ? "mt-4 ml-2 h-px min-w-6 flex-1"
-          : "-translate-x-1/2 absolute top-9 bottom-1 left-4 w-px",
-        state === "completed" && "bg-primary",
+          ? "mt-4 ml-2 h-px min-w-6 flex-1 before:origin-left"
+          : "-translate-x-1/2 absolute top-9 bottom-1 left-4 w-px before:origin-top",
+        state !== "completed" &&
+          (orientation === "horizontal" ? "before:scale-x-0" : "before:scale-y-0"),
         className,
       )}
       data-orientation={orientation}

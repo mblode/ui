@@ -8,7 +8,7 @@ import { cn } from "cn";
 import { Spinner } from "@/registry/default/ui/spinner";
 
 const buttonVariants = cva(
-  "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-lg border border-transparent bg-clip-padding font-medium text-sm outline-none touch-manipulation transition-[color,background-color,border-color,box-shadow,opacity,scale] duration-150 ease-enter not-aria-[haspopup]:active:scale-[0.97] in-data-[slot=button-group]:active:scale-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-45 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/button relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-lg border border-transparent bg-clip-padding font-medium text-sm outline-none touch-manipulation transition-[color,background-color,border-color,box-shadow,opacity,scale] duration-150 ease-enter active:duration-0 not-aria-[haspopup]:active:scale-[0.97] in-data-[slot=button-group]:active:scale-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-45 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     defaultVariants: {
       size: "default",
@@ -85,10 +85,11 @@ const Button = ({
 
   const renderedChildren = loading ? (
     <>
-      <span aria-hidden="true" className="invisible opacity-0">
+      {/* Transparent, not hidden: it holds the button's width and its name. */}
+      <span className="inline-flex items-center justify-center gap-[inherit] opacity-0">
         {children}
       </span>
-      <span className="-translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2">
+      <span className="-translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2 transition-[opacity,scale] duration-200 ease-enter starting:scale-80 starting:opacity-0">
         <Spinner />
       </span>
     </>

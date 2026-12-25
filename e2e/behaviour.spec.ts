@@ -64,3 +64,34 @@ test("accordion: a disabled trigger cannot be opened", async ({ page }) => {
   await trigger.dispatchEvent("click");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
+
+test("landing: the hero invoice keeps its button's width and name while it sends", async ({
+  page,
+}) => {
+  await page.goto("/ui");
+  const scene = page.locator('[data-slot="hero-scene"]');
+  const send = scene.getByRole("button", { name: "Send invoice" });
+  // The laid-out width: the press scales the button, which is not a change of size.
+  const widthOf = () => send.evaluate((element) => (element as HTMLElement).offsetWidth);
+  const width = await widthOf();
+  await untilInteractive(async () => {
+    await send.click({ timeout: 1000 });
+    // Still found by its own name, with the spinner's after it.
+    await expect(send).toHaveAttribute("aria-busy", "true", { timeout: 500 });
+  });
+  expect(await widthOf()).toBe(width);
+  await expect(scene.getByRole("button", { name: "Take back invoice" })).toBeVisible();
+});
+
+test("landing: a component group replaces the featured cards", async ({ page }) => {
+  await page.goto("/ui");
+  const wall = page.locator('section[aria-labelledby="components"]');
+  await expect(wall.getByRole("link", { exact: true, name: "Combobox" })).toBeVisible();
+  await untilInteractive(async () => {
+    await wall.getByRole("button", { name: "Chat and agents" }).click({ timeout: 1000 });
+    await expect(wall.getByRole("link", { exact: true, name: "Trace" })).toBeVisible({
+      timeout: 500,
+    });
+  });
+  await expect(wall.getByRole("link", { exact: true, name: "Combobox" })).toHaveCount(0);
+});

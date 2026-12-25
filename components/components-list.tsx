@@ -1,34 +1,56 @@
 import Link from "next/link";
 
+import { COMPONENT_CATEGORIES } from "@/config/component-categories";
 import { docsConfig } from "@/config/docs";
 
-const componentItems = docsConfig.sidebarNav
-  .flatMap((group) => group.items ?? [])
-  .filter(
-    (item): item is { title: string; href: string; label?: string } =>
-      typeof item.href === "string" && item.href.startsWith("/docs/components/"),
-  )
-  .toSorted((a, b) =>
-    a.title.localeCompare(b.title, "en", {
-      sensitivity: "base",
-    }),
-  );
+const items = new Map(
+  docsConfig.sidebarNav
+    .flatMap((group) => group.items ?? [])
+    .flatMap((item) =>
+      item.href?.startsWith("/docs/components/")
+        ? [[item.href.split("/").pop() ?? "", { href: item.href, title: item.title }] as const]
+        : [],
+    ),
+);
 
 export function ComponentsList() {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-x-8 lg:gap-x-16 lg:gap-y-6 xl:gap-x-20">
-      {componentItems.map((component) => (
-        <Link
-          unstable_dynamicOnHover
-          className="inline-flex items-center gap-2 font-medium text-lg underline-offset-4 hover:underline md:text-base"
-          href={component.href}
-          key={component.href}
+    <div className="divide-y border-y">
+      {COMPONENT_CATEGORIES.map((category) => (
+        <section
+          aria-labelledby={`category-${category.id}`}
+          className="grid gap-x-8 gap-y-4 py-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+          key={category.id}
         >
-          {component.title}
-          {component.label && (
-            <span className="flex size-2 rounded-full bg-blue-500" title={component.label} />
-          )}
-        </Link>
+          <div className="flex flex-col gap-1">
+            <h2
+              className="scroll-m-24 font-semibold text-base tracking-tight"
+              id={`category-${category.id}`}
+            >
+              {category.title}
+            </h2>
+            <p className="text-pretty text-muted-foreground text-sm leading-relaxed">
+              {category.description}
+            </p>
+          </div>
+          {/* Lifts the first link onto the heading's baseline. */}
+          <ul className="grid grid-cols-2 gap-x-2 sm:-mt-2">
+            {category.slugs.map((slug) => {
+              const item = items.get(slug);
+              return item ? (
+                <li key={slug}>
+                  <Link
+                    unstable_dynamicOnHover
+                    className="-mx-2.5 flex min-h-9 items-center rounded-lg px-2.5 font-medium text-sm outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11"
+                    href={item.href}
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ) : null;
+            })}
+          </ul>
+        </section>
       ))}
     </div>
   );

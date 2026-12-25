@@ -2,7 +2,7 @@
 
 # [Blode UI](https://blode.co/ui)
 
-**95 React components built on [Base UI](https://base-ui.com) and Tailwind CSS v4, installed with the shadcn CLI**
+**96 React components built on [Base UI](https://base-ui.com) and Tailwind CSS v4, installed with the shadcn CLI**
 
 Add the `@blode` registry to a shadcn project, then pull components in as source you own and edit.
 

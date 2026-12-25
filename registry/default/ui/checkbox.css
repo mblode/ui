@@ -1,66 +1,69 @@
-.ft-checkbox[data-state="checked"] .ft-checkbox-polyline {
-  stroke-dashoffset: 44;
-  transition: stroke-dashoffset 250ms linear 0.2s;
+.ft-checkbox::before,
+.ft-checkbox::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: 6px;
 }
 
-.ft-checkbox:not([data-state="checked"]) .ft-checkbox-polyline {
+.ft-checkbox::before {
+  border: 1px solid var(--input);
+  transition: border-color 150ms;
+}
+
+.ft-checkbox:hover::before {
+  border-color: var(--input-hover, var(--input));
+}
+
+/* The fill grows out of the box while the tick draws across it. Both start on the
+   click; clearing is a plain fade, because the person has already decided. */
+.ft-checkbox::after {
+  background-color: var(--primary);
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity 100ms,
+    scale 0s 100ms;
+}
+
+.ft-checkbox:is([data-state="checked"], [data-state="indeterminate"])::before {
+  border-color: var(--primary);
+}
+
+.ft-checkbox:is([data-state="checked"], [data-state="indeterminate"])::after {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 100ms,
+    scale 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-checkbox-polyline {
+  opacity: 0;
   stroke-dashoffset: 66;
+  transition:
+    opacity 100ms,
+    stroke-dashoffset 0s 100ms;
 }
 
-.ft-checkbox .ft-checkbox-line {
+.ft-checkbox[data-state="checked"] .ft-checkbox-polyline {
+  opacity: 1;
+  stroke-dashoffset: 44;
+  transition:
+    opacity 0s,
+    stroke-dashoffset 200ms cubic-bezier(0.25, 1, 0.5, 1) 40ms;
+}
+
+.ft-checkbox-line {
   opacity: 0;
   transform: scaleX(0);
   transform-origin: center;
   transition:
-    opacity 250ms ease,
-    transform 250ms ease;
+    opacity 100ms,
+    transform 150ms cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .ft-checkbox[data-state="indeterminate"] .ft-checkbox-line {
   opacity: 1;
   transform: scaleX(1);
-  transition:
-    opacity 250ms ease 0.1s,
-    transform 250ms ease 0.1s;
-}
-
-.ft-checkbox[data-state="indeterminate"] .ft-checkbox-polyline {
-  opacity: 0;
-}
-
-.ft-checkbox::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background-color: var(--primary);
-  border-radius: 6px;
-  opacity: 0;
-  transform-origin: center;
-  scale: 0.5;
-  transition: all 200ms linear;
-}
-
-.ft-checkbox[data-state="checked"]::after,
-.ft-checkbox[data-state="indeterminate"]::after {
-  opacity: 1;
-  scale: 1;
-}
-
-.ft-checkbox[data-state="checked"]::before,
-.ft-checkbox[data-state="indeterminate"]::before {
-  border-color: var(--primary);
-}
-
-.ft-checkbox::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  border: 1px solid var(--input);
-  border-radius: 6px;
-  transform-origin: center;
-  transition: all;
-}
-
-.ft-checkbox:hover::before {
-  border-color: var(--input-hover, var(--input));
 }

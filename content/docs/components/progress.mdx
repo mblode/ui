@@ -39,6 +39,19 @@ npm install @base-ui/react
 
 <ComponentSource name="progress" />
 
+<Step>Add the keyframes for a bar of unknown length to your global CSS.</Step>
+
+```css
+@keyframes progress-indeterminate {
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 300%;
+  }
+}
+```
+
 <Step>Update the import paths to match your project setup.</Step>
 
 </Steps>
@@ -56,3 +69,14 @@ import { Progress } from "@/components/ui/progress";
 ```tsx
 <Progress value={33} />
 ```
+
+## Examples
+
+### Unknown length
+
+Pass `value={null}` when you don't know how long the task will take. The bar then sweeps through the track.
+
+<ComponentPreview
+  name="progress-indeterminate"
+  description="A progress bar sweeping through its track while invoices export."
+/>

@@ -30,8 +30,8 @@ export const pointOfView =
 
 export const wall = {
   description:
-    "Pick a theme and every preview repaints from the same CSS variables. Copy the install command from any card.",
-  title: "Try every component here",
+    "Use the previews, repaint them with a theme, and copy the install command from any card.",
+  title: "Try the components",
 } as const;
 
 export const features = [

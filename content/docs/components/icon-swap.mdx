@@ -1,0 +1,70 @@
+---
+title: Icon Swap
+description: A crossfade between the icons of a control that changes state.
+component: true
+---
+
+<ComponentPreview
+  name="icon-swap-demo"
+  description="A play button and a send button that confirm on the control itself."
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://blode.co/ui/r/icon-swap.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="icon-swap" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { IconSwap } from "@/components/ui/icon-swap";
+```
+
+```tsx
+<IconSwap
+  icons={{ idle: <ClipboardIcon />, copied: <CheckIcon /> }}
+  value={isCopied ? "copied" : "idle"}
+/>
+```
+
+Give `icons` one entry per state and `value` the state to show. The icons share one cell, so the control never changes size, and they stay mounted, so a second click part-way through turns round from where it is.
+
+## Accessibility
+
+The icons are hidden from assistive technology. Say the state on the control: change its `aria-label`, or set `aria-pressed`.
+
+## Props
+
+| Prop    | Type                              | Default | Description                    |
+| ------- | --------------------------------- | ------- | ------------------------------ |
+| `icons` | `Record<string, React.ReactNode>` | -       | One icon per state (required). |
+| `value` | `string`                          | -       | The state to show (required).  |
+
+All other props go to the wrapping `span`.

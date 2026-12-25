@@ -121,7 +121,13 @@ const TabsTrigger = ({ className, ...props }: React.ComponentProps<typeof TabsPr
 
 const TabsContent = ({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Panel>) => (
   <TabsPrimitive.Panel
-    className={cn("flex-1 text-sm outline-none", className)}
+    className={cn(
+      "flex-1 text-sm outline-none transition-[opacity,translate] duration-200 ease-enter data-starting-style:opacity-0",
+      // The panel arrives from the side of the tab that was picked.
+      "data-starting-style:data-[activation-direction=left]:-translate-x-2 data-starting-style:data-[activation-direction=right]:translate-x-2",
+      "data-starting-style:data-[activation-direction=up]:-translate-y-2 data-starting-style:data-[activation-direction=down]:translate-y-2",
+      className,
+    )}
     data-slot="tabs-content"
     {...props}
   />

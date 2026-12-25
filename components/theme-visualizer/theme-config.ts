@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import tailwindColors from "tailwindcss/colors";
 
+import { contrastBetween } from "@/components/theme-visualizer/contrast";
+
 export const THEME_COLOR_FAMILY_LIST = [
   "red",
   "orange",
@@ -255,12 +257,26 @@ function shiftShade(shade: ThemeShade, offset: number): ThemeShade {
   return THEME_SHADE_LIST[nextIndex];
 }
 
-function getColorVar(colorFamily: ThemeColorFamily, shade: ThemeShade): string {
+function getColorVar(colorFamily: ThemeColorFamily, shade: ThemeScaleShade): string {
   return `var(--color-${colorFamily}-${shade}, ${THEME_COLOR_SCALES[colorFamily][shade]})`;
 }
 
-function isDarkShade(shade: ThemeShade): boolean {
-  return Number(shade) >= 500;
+/**
+ * The text colour for a filled control. White wherever it reads (4.5:1), and
+ * otherwise whichever ink reads better: a shade number cannot say, because
+ * teal 500 is far lighter than indigo 500.
+ */
+function getInk(
+  colorFamily: ThemeColorFamily,
+  shade: ThemeShade,
+  neutralFamily: ThemeColorFamily,
+): string {
+  const fill = THEME_COLOR_SCALES[colorFamily][shade];
+  const onWhite = contrastBetween(WHITE_COLOR_FALLBACK, fill);
+  const onDark = contrastBetween(THEME_COLOR_SCALES[neutralFamily]["950"], fill);
+  return onWhite >= 4.5 || onWhite >= onDark
+    ? `var(--color-white, ${WHITE_COLOR_FALLBACK})`
+    : getColorVar(neutralFamily, "950");
 }
 
 function getFontOption(fontFamily: ThemeFontFamily) {
@@ -314,12 +330,8 @@ export function getThemeVariables(state: ThemeState = DEFAULT_THEME_STATE): {
     : "slate";
   const primaryShade = state.shade;
   const darkPrimaryShade = shiftShade(state.shade, -2);
-  const primaryForeground = isDarkShade(primaryShade)
-    ? `var(--color-white, ${WHITE_COLOR_FALLBACK})`
-    : getColorVar(neutralFamily, "900");
-  const darkPrimaryForeground = isDarkShade(darkPrimaryShade)
-    ? `var(--color-white, ${WHITE_COLOR_FALLBACK})`
-    : getColorVar(neutralFamily, "900");
+  const primaryForeground = getInk(state.colorFamily, primaryShade, neutralFamily);
+  const darkPrimaryForeground = getInk(state.colorFamily, darkPrimaryShade, neutralFamily);
 
   const root: ThemeVariableRecord = {
     "--accent": getColorVar(state.colorFamily, shiftShade(primaryShade, -3)),

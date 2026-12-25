@@ -79,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
       >
         <JotaiProvider>
-          <ThemeProvider attribute="class" defaultTheme="light">
+          <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange>
             <TooltipProvider>
               {children}
               <Toaster />

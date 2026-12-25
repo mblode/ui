@@ -54,7 +54,7 @@ const ShowcaseDemo = React.lazy(async () => {
   return { default: LoadedShowcaseDemo };
 });
 
-function getShowcaseItems(): ShowcaseItem[] {
+function getShowcaseItems(slugs: string[]): ShowcaseItem[] {
   const registry = Index.default as Record<string, RegistryComponentEntry> | undefined;
 
   if (!registry) {
@@ -63,33 +63,26 @@ function getShowcaseItems(): ShowcaseItem[] {
 
   const componentsGroup = docsConfig.sidebarNav.find((group) => group.title === "Components");
 
-  return (componentsGroup?.items ?? [])
-    .toSorted((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }))
-    .flatMap((item) => {
-      const slug = item.href?.split("/").pop();
+  return slugs.flatMap((slug) => {
+    const item = componentsGroup?.items?.find(({ href }) => href === `/docs/components/${slug}`);
+    const demoName = `${slug}-demo`;
 
-      if (!(slug && item.href) || EXCLUDED_SLUGS.has(slug)) {
-        return [];
-      }
+    // Every hand-built showcase demo also has a registry demo, so the
+    // registry alone decides which components get a card.
+    if (!item?.href || EXCLUDED_SLUGS.has(slug) || !registry[demoName]?.component) {
+      return [];
+    }
 
-      const demoName = `${slug}-demo`;
-
-      // Every hand-built showcase demo also has a registry demo, so the
-      // registry alone decides which components get a card.
-      if (!registry[demoName]?.component) {
-        return [];
-      }
-
-      return [
-        {
-          demoName,
-          href: item.href,
-          installCommand: installCommandFor(slug),
-          slug,
-          title: item.title,
-        },
-      ];
-    });
+    return [
+      {
+        demoName,
+        href: item.href,
+        installCommand: installCommandFor(slug),
+        slug,
+        title: item.title,
+      },
+    ];
+  });
 }
 
 /**
@@ -172,7 +165,8 @@ function ShowcaseCard({
 
   return (
     <li
-      className="relative flex min-h-64 items-center justify-center overflow-x-hidden bg-card"
+      // Each card draws its own hairline, so a short last row ends cleanly.
+      className="relative flex min-h-64 items-center justify-center overflow-x-hidden bg-card outline-1 outline-border"
       ref={ref}
     >
       {/* Each tile opens a component doc; upgrade on hover like the sidebar. */}
@@ -207,19 +201,22 @@ function ShowcaseCard({
 export function ShowcaseGrid({
   className,
   onAnnounce,
+  slugs,
   style,
 }: {
   className?: string;
   /** Receives copy results, for a live region the grid's owner renders. */
   onAnnounce?: (message: string) => void;
+  /** Doc slugs, in the order to show them. */
+  slugs: string[];
   style?: React.CSSProperties;
 }) {
-  const items = React.useMemo(() => getShowcaseItems(), []);
+  const items = React.useMemo(() => getShowcaseItems(slugs), [slugs]);
 
   return (
     <ul
       className={cn(
-        "grid grid-cols-1 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4",
+        "grid grid-cols-1 gap-px overflow-hidden rounded-xl border bg-card sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4",
         className,
       )}
       style={style}

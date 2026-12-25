@@ -32,6 +32,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
           "--normal-text": "var(--popover-foreground)",
         } as React.CSSProperties
       }
+      // The floating surface: same shadow as a menu or a popover.
+      toastOptions={{ classNames: { toast: "shadow-popover!" } }}
       theme={theme as ToasterProps["theme"]}
       {...props}
     />

@@ -82,7 +82,9 @@ const BarList = <T extends object = Record<string, never>>({
                   },
                 )}
                 style={{
-                  transition: showAnimation ? "all 1s" : undefined,
+                  transition: showAnimation
+                    ? "width 500ms cubic-bezier(0.25, 1, 0.5, 1)"
+                    : undefined,
                   width: `${widths[index]}%`,
                 }}
               >

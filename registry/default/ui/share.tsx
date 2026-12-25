@@ -1,7 +1,6 @@
 "use client";
 
 import { CheckIcon, ShareIcon } from "blode-icons-react";
-import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type * as React from "react";
 import { toast } from "sonner";
@@ -9,6 +8,7 @@ import { toast } from "sonner";
 import { cn } from "cn";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { Button } from "@/registry/default/ui/button";
+import { IconSwap } from "@/registry/default/ui/icon-swap";
 
 export interface ShareProps extends Omit<
   React.ComponentProps<typeof Button>,
@@ -111,19 +111,11 @@ const Share = ({
       variant={variant}
       {...props}
     >
-      <AnimatePresence initial={false} mode="wait">
-        <motion.span
-          animate={{ opacity: 1, scale: 1 }}
-          className="flex items-center justify-center"
-          data-icon={showLabel ? "inline-start" : undefined}
-          exit={{ opacity: 0, scale: 0.8 }}
-          initial={{ opacity: 0, scale: 0.8 }}
-          key={isDone ? "check" : "share"}
-          transition={{ duration: 0.15 }}
-        >
-          {isDone ? <CheckIcon /> : <ShareIcon />}
-        </motion.span>
-      </AnimatePresence>
+      <IconSwap
+        data-icon={showLabel ? "inline-start" : undefined}
+        icons={{ done: <CheckIcon />, idle: <ShareIcon /> }}
+        value={isDone ? "done" : "idle"}
+      />
       {showLabel ? label : null}
     </Button>
   );

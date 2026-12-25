@@ -193,7 +193,10 @@ const FieldError = ({
 
   return (
     <div
-      className={cn("font-normal text-destructive text-sm", className)}
+      className={cn(
+        "font-normal text-destructive text-sm transition-[opacity,translate] duration-150 ease-enter starting:-translate-y-1 starting:opacity-0",
+        className,
+      )}
       data-slot="field-error"
       role="alert"
       {...props}

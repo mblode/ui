@@ -310,6 +310,11 @@ export const docsConfig: DocsConfig = {
           title: "Hover Card",
         },
         {
+          href: "/docs/components/icon-swap",
+          items: [],
+          title: "Icon Swap",
+        },
+        {
           href: "/docs/components/image-comparison",
           items: [],
           title: "Image Comparison",

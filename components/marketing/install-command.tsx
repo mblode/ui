@@ -3,6 +3,7 @@
 import { CheckIcon, CircleAlertIcon, ClipboardIcon } from "blode-icons-react";
 import * as React from "react";
 
+import { ScrollablePre } from "@/components/scrollable-pre";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
 
@@ -92,14 +93,14 @@ const InstallCommand = ({ className, command, onCopy, ...props }: InstallCommand
       {...props}
     >
       <div className="flex items-center">
-        <pre className="no-scrollbar min-w-0 flex-1 overflow-x-auto py-3 pl-4 font-mono text-[0.8125rem] text-foreground leading-6">
+        <ScrollablePre className="no-scrollbar min-w-0 flex-1 overflow-x-auto py-3 pl-4 font-mono outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-[0.8125rem] text-foreground leading-6">
           <code>
             <span aria-hidden="true" className="select-none text-muted-foreground">
               ${" "}
             </span>
             {command}
           </code>
-        </pre>
+        </ScrollablePre>
         <Button
           aria-label="Copy install command"
           // 36px drawn, 46px to a finger: the ::after pads the hit area on touch.

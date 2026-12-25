@@ -433,6 +433,13 @@ function contrastRatio(foregroundRgb: RgbColor, backgroundRgb: RgbColor): number
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+/** The WCAG ratio between two CSS colours, or 0 when either cannot be read. */
+export function contrastBetween(first: string, second: string): number {
+  const firstRgb = parseRgbColor(first);
+  const secondRgb = parseRgbColor(second);
+  return firstRgb && secondRgb ? contrastRatio(firstRgb, secondRgb) : 0;
+}
+
 function passesAA(ratio: number): boolean {
   return ratio >= 4.5;
 }
