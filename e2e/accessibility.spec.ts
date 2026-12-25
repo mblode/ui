@@ -35,8 +35,14 @@ for (const { colorScheme, viewport } of looks) {
         await page.goto(`/ui/docs/components/${component}`);
         await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme, "u"));
 
-        // Demos load on their own, and some name their controls once they have
-        // mounted, so poll until axe is content rather than guess a delay.
+        // Demos load on their own. Wait for every one, or axe reads an empty box
+        // and passes it.
+        await expect(page.locator('[data-slot="preview"]')).not.toHaveCount(0);
+        await expect(page.locator('[data-slot="preview"]:not([data-ready])')).toHaveCount(0, {
+          timeout: 20_000,
+        });
+
+        // Some name their controls just after they mount, so poll briefly.
         await expect(async () => {
           const { violations } = await new AxeBuilder({ page })
             .include('[data-slot="preview"]')

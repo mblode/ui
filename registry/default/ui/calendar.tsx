@@ -8,6 +8,8 @@ import type { Chevron, DayButton, Locale, Root, WeekNumber } from "react-day-pic
 import { cn } from "cn";
 import { Button, buttonVariants } from "@/registry/default/ui/button";
 
+const ORDINAL_SUFFIX = /\b(?<day>\d+)(?:st|nd|rd|th)\b/u;
+
 const CalendarDayButton = ({
   className,
   day,
@@ -45,6 +47,8 @@ const CalendarDayButton = ({
       size="icon"
       variant="ghost"
       {...props}
+      // "15th" hides the "15" on screen from anyone who asks for it by voice.
+      aria-label={props["aria-label"]?.replace(ORDINAL_SUFFIX, "$<day>")}
     />
   );
 };

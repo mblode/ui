@@ -24,6 +24,16 @@ interface RegistryComponentEntry {
   component?: React.ComponentType;
 }
 
+/**
+ * Demos load on their own after the page. This mounts with the demo, so the
+ * attribute it sets tells the browser tests that there is something to test.
+ */
+const PreviewReady = ({ onReady }: { onReady: () => void }) => {
+  React.useEffect(onReady, [onReady]);
+
+  return null;
+};
+
 export function ComponentPreview({
   name,
   type,
@@ -39,6 +49,10 @@ export function ComponentPreview({
 }: ComponentPreviewProps) {
   const [config, setConfig] = useConfig();
   const [isMobileCodeVisible, setIsMobileCodeVisible] = React.useState(false);
+  const previewRef = React.useRef<HTMLDivElement>(null);
+  const markReady = React.useCallback(() => {
+    previewRef.current?.setAttribute("data-ready", "true");
+  }, []);
 
   // Fallback to "default" if the configured style doesn't exist
   const styleExists = Index[config.style] !== undefined;
@@ -129,7 +143,7 @@ export function ComponentPreview({
       data-slot="component-preview"
       {...divProps}
     >
-      <div data-slot="preview" dir="ltr">
+      <div data-slot="preview" dir="ltr" ref={previewRef}>
         <div
           className={cn(
             // biome-ignore lint/nursery/useSortedClasses: keep class order identical to shadcn-ui v4
@@ -151,6 +165,7 @@ export function ComponentPreview({
             }
           >
             {Preview}
+            <PreviewReady onReady={markReady} />
           </React.Suspense>
         </div>
       </div>
