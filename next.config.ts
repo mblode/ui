@@ -42,7 +42,7 @@ const contentSecurityPolicy = [
   // is the runtime MDX compiler, so unlike the other zones it is not dev-only.
   `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${posthogOrigin}`,
   `connect-src 'self' ${posthogOrigin}`,
-  "img-src 'self' data: blob: https://images.unsplash.com https://avatar.vercel.sh https://avatars.githubusercontent.com",
+  "img-src 'self' data: blob: https://images.unsplash.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "frame-src 'self'",
@@ -140,10 +140,6 @@ const nextConfig: NextConfig = {
       },
       {
         hostname: "images.unsplash.com",
-        protocol: "https",
-      },
-      {
-        hostname: "avatar.vercel.sh",
         protocol: "https",
       },
     ],

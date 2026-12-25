@@ -113,7 +113,7 @@ const SelectContent = ({
       >
         <SelectPrimitive.Popup
           className={cn(
-            "data-open:fade-in-80 relative z-50 min-w-[8rem] origin-(--transform-origin) overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-soft data-closed:animate-out data-open:animate-in",
+            "relative z-50 min-w-[8rem] overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-popover ring-1 ring-foreground/10 origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-enter data-starting-style:scale-95 data-ending-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-100 data-instant:transition-none data-[side=none]:transition-opacity data-[side=none]:data-starting-style:scale-100 data-[side=none]:data-ending-style:scale-100",
             position === "popper" && "translate-y-1",
             className,
           )}

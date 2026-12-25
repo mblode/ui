@@ -1,75 +1,55 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/registry/default/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/default/ui/tabs";
 
+const tabs = [
+  {
+    label: "Overview",
+    rows: [
+      ["Launch", "2 April"],
+      ["Budget used", "62 of 90 hours"],
+      ["Waiting on", "Ada, for the sitemap"],
+    ],
+    value: "overview",
+  },
+  {
+    label: "Files",
+    rows: [
+      ["Homepage brief", "Approved"],
+      ["Sitemap", "Changes requested"],
+      ["Tone of voice", "Draft"],
+    ],
+    value: "files",
+  },
+  {
+    label: "Time",
+    rows: [
+      ["Dev Anand", "34 hours"],
+      ["Cleo Marsh", "21 hours"],
+      ["Bo Nakamura", "7 hours"],
+    ],
+    value: "time",
+  },
+];
+
 export const TabsDemo = () => (
-  <Tabs className="w-[400px]" defaultValue="overview">
+  <Tabs className="w-full max-w-md gap-4" defaultValue="overview">
     <TabsList>
-      <TabsTrigger value="overview">Overview</TabsTrigger>
-      <TabsTrigger value="analytics">Analytics</TabsTrigger>
-      <TabsTrigger value="reports">Reports</TabsTrigger>
-      <TabsTrigger value="settings">Settings</TabsTrigger>
+      {tabs.map(({ label, value }) => (
+        <TabsTrigger key={value} value={value}>
+          {label}
+        </TabsTrigger>
+      ))}
     </TabsList>
-    <TabsContent value="overview">
-      <Card>
-        <CardHeader>
-          <CardTitle>Overview</CardTitle>
-          <CardDescription>
-            View your key metrics and recent project activity. Track progress across all your active
-            projects.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="text-muted-foreground text-sm">
-          You have 12 active projects and 3 pending tasks.
-        </CardContent>
-      </Card>
-    </TabsContent>
-    <TabsContent value="analytics">
-      <Card>
-        <CardHeader>
-          <CardTitle>Analytics</CardTitle>
-          <CardDescription>
-            Track performance and user engagement metrics. Monitor trends and identify growth
-            opportunities.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="text-muted-foreground text-sm">
-          Page views are up 25% compared to last month.
-        </CardContent>
-      </Card>
-    </TabsContent>
-    <TabsContent value="reports">
-      <Card>
-        <CardHeader>
-          <CardTitle>Reports</CardTitle>
-          <CardDescription>
-            Generate and download your detailed reports. Export data in multiple formats for
-            analysis.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="text-muted-foreground text-sm">
-          You have 5 reports ready and available to export.
-        </CardContent>
-      </Card>
-    </TabsContent>
-    <TabsContent value="settings">
-      <Card>
-        <CardHeader>
-          <CardTitle>Settings</CardTitle>
-          <CardDescription>
-            Manage your account preferences and options. Customise your experience to fit your
-            needs.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="text-muted-foreground text-sm">
-          Configure notifications, security, and themes.
-        </CardContent>
-      </Card>
-    </TabsContent>
+    {tabs.map(({ rows, value }) => (
+      <TabsContent key={value} value={value}>
+        <dl className="divide-y rounded-xl bg-card px-4 ring-1 ring-foreground/10">
+          {rows.map(([term, detail]) => (
+            <div className="flex justify-between gap-4 py-3" key={term}>
+              <dt className="font-medium">{term}</dt>
+              <dd className="text-right text-muted-foreground">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </TabsContent>
+    ))}
   </Tabs>
 );

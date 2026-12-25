@@ -88,7 +88,7 @@ export default function FormTanstackTextarea() {
                       name={field.name}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      placeholder="I'm a software engineer..."
+                      placeholder="I’m a software engineer…"
                       value={field.state.value}
                     />
                     <FieldDescription>

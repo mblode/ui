@@ -11,7 +11,7 @@ component: true
 
 <Callout className="mt-6">
   Reach for `<input type="time">` first. It is one line, it needs no JavaScript, and it
-  inherits the platform's own time entry, including the native wheel on iOS and Android. Use
+  inherits the platform’s own time entry, including the native wheel on iOS and Android. Use
   this component when you need a fixed set of slots instead of free entry: booking windows,
   opening hours, or anything where 09:07 is not a valid answer.
 </Callout>
@@ -73,7 +73,7 @@ The value is always a 24-hour `"HH:mm"` string, so what you store never depends 
 
 `hour12` follows what the locale itself prefers, not AM/PM, so an `en-GB` or `de-DE` user is not shown a format they do not use. Pass `hour12` to override it in either direction.
 
-Without `locale`, the picker formats with `navigator.language` rather than `Intl`'s own default. Chrome derives that default from the browser's UI language, which on macOS routinely disagrees with the language the user asked pages to be in: a browser reporting `en-US` still resolves `Intl.DateTimeFormat()` to `en-GB`, and would show 24-hour times to someone who has only ever asked for American English.
+Without `locale`, the picker formats with `navigator.language` rather than `Intl`'s own default. Chrome derives that default from the browser’s UI language, which on macOS routinely disagrees with the language the user asked pages to be in: a browser reporting `en-US` still resolves `Intl.DateTimeFormat()` to `en-GB`, and would show 24-hour times to someone who has only ever asked for American English.
 
 The probe runs after hydration, so the server renders the raw 24-hour string and the two can never disagree. Pass `locale` when you know it up front and want the formatted time in the first paint.
 

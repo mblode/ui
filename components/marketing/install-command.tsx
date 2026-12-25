@@ -18,7 +18,7 @@ const RESET_MS = 2000;
 
 const STATUS_TEXT: Record<CopyState, string> = {
   copied: "Command copied",
-  error: "Couldn't copy. Select the command and copy it by hand.",
+  error: "Couldn’t copy. Select the command and copy it by hand.",
   idle: "",
 };
 

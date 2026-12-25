@@ -65,7 +65,7 @@ const SheetPortal = ({ ...props }: SheetPrimitive.Portal.Props) => (
 const SheetOverlay = ({ className, ...props }: SheetPrimitive.Backdrop.Props) => (
   <SheetPrimitive.Backdrop
     className={cn(
-      "data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 bg-overlay backdrop-blur-[10px] data-closed:animate-out data-open:animate-in data-closed:duration-300 data-open:duration-500",
+      "fixed inset-0 z-50 bg-overlay backdrop-blur-[10px] transition-opacity duration-350 ease-drawer data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-250",
       className,
     )}
     data-slot="sheet-overlay"
@@ -87,15 +87,15 @@ const SheetContent = ({
     <SheetOverlay />
     <SheetPrimitive.Popup
       className={cn(
-        "fixed z-50 flex flex-col gap-4 bg-background shadow-lg transition ease-in-out data-closed:animate-out data-open:animate-in data-closed:duration-300 data-open:duration-500",
+        "fixed z-50 flex flex-col gap-4 shadow-lg bg-popover text-popover-foreground transition-transform duration-350 ease-drawer data-ending-style:duration-250",
         side === "right" &&
-          "data-[side=right]:data-closed:slide-out-to-right data-[side=right]:data-open:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm",
+          "data-starting-style:translate-x-full data-ending-style:translate-x-full inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm",
         side === "left" &&
-          "data-[side=left]:data-closed:slide-out-to-left data-[side=left]:data-open:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm",
+          "data-starting-style:-translate-x-full data-ending-style:-translate-x-full inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm",
         side === "top" &&
-          "data-[side=top]:data-closed:slide-out-to-top data-[side=top]:data-open:slide-in-from-top inset-x-0 top-0 h-auto border-b",
+          "data-starting-style:-translate-y-full data-ending-style:-translate-y-full inset-x-0 top-0 h-auto border-b",
         side === "bottom" &&
-          "data-[side=bottom]:data-closed:slide-out-to-bottom data-[side=bottom]:data-open:slide-in-from-bottom inset-x-0 bottom-0 h-auto border-t",
+          "data-starting-style:translate-y-full data-ending-style:translate-y-full inset-x-0 bottom-0 h-auto border-t",
         className,
       )}
       data-side={side}
@@ -104,7 +104,7 @@ const SheetContent = ({
     >
       {children}
       {showCloseButton && (
-        <SheetPrimitive.Close className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 after:absolute after:-inset-3 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none">
+        <SheetPrimitive.Close className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-popover transition-opacity hover:opacity-100 after:absolute after:-inset-3 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none">
           <XIcon className="size-4" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>

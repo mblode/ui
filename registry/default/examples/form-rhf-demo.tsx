@@ -105,7 +105,7 @@ export default function BugReportForm() {
                       aria-invalid={fieldState.invalid}
                       className="min-h-24 resize-none"
                       id="form-rhf-demo-description"
-                      placeholder="I'm having an issue with the login button on mobile."
+                      placeholder="I’m having an issue with the login button on mobile."
                       rows={6}
                     />
                     <InputGroupAddon align="block-end">

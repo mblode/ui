@@ -18,7 +18,7 @@ export const ButtonGroupNested = () => (
     </ButtonGroup>
     <ButtonGroup>
       <InputGroup>
-        <InputGroupInput aria-label="Message" placeholder="Send a message..." />
+        <InputGroupInput aria-label="Message" placeholder="Send a message…" />
         <InputGroupAddon align="inline-end">
           <Tooltip>
             <TooltipTrigger render={<InputGroupButton aria-label="Voice mode" size="icon-xs" />}>

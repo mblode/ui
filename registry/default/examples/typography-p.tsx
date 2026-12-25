@@ -1,6 +1,6 @@
 export const TypographyP = () => (
   <p className="leading-7 [&:not(:first-child)]:mt-6">
-    The king, seeing how much happier his subjects were, realized the error of his ways and repealed
-    the joke tax.
+    We price the first release, not the whole idea. Once it’s live we look at how people use it and
+    price the next one.
   </p>
 );

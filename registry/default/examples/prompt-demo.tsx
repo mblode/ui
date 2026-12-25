@@ -7,7 +7,7 @@ export default function PromptDemo() {
   return (
     <div className="flex flex-col items-start gap-2">
       <p className="text-muted-foreground text-sm">
-        Permanently remove this workspace and all project data.
+        Deletes every project, file and invoice in Studio.
       </p>
       <Prompt>
         <Prompt.Trigger asChild>
@@ -15,14 +15,13 @@ export default function PromptDemo() {
         </Prompt.Trigger>
         <Prompt.Content>
           <Prompt.Header>
-            <Prompt.Title>Delete workspace?</Prompt.Title>
+            <Prompt.Title>Delete Studio?</Prompt.Title>
             <Prompt.Description>
-              This action cannot be undone. This will permanently delete your workspace, members,
-              and billing history.
+              All 6 projects and their invoices will be deleted for everyone. You can’t undo this.
             </Prompt.Description>
           </Prompt.Header>
           <Prompt.Footer>
-            <Prompt.Cancel>Cancel</Prompt.Cancel>
+            <Prompt.Cancel>Keep workspace</Prompt.Cancel>
             <Prompt.Action>Delete workspace</Prompt.Action>
           </Prompt.Footer>
         </Prompt.Content>

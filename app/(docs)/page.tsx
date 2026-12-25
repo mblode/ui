@@ -119,7 +119,7 @@ const pager = getPagerForPath("/");
 
 export default function Home() {
   return (
-    <div className="flex min-w-0 flex-1 flex-col pb-8 text-[1.05rem] sm:text-[15px]">
+    <div className="flex min-w-0 flex-1 flex-col pb-8">
       <JsonLd data={pageJsonLd} />
       <SectionViews ids={sectionIds} />
       <div className="h-(--top-spacing) shrink-0" />

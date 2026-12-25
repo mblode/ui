@@ -55,7 +55,7 @@ const ChatMessage = ({
       layout="position"
       ref={ref}
       style={{ transformOrigin: isUser ? "bottom right" : "bottom left" }}
-      transition={{ bounce: 0.15, duration: 0.16, type: "spring" }}
+      transition={{ bounce: 0, duration: 0.16, type: "spring" }}
       {...props}
     >
       {files && files.length > 0 && (

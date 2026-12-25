@@ -763,6 +763,7 @@ export const ui: Registry["items"] = [
       },
     ],
     name: "resizable",
+    registryDependencies: ["@blode/use-overflow"],
     title: "Resizable",
     type: "registry:ui",
   },

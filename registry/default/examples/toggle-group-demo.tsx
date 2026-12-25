@@ -2,14 +2,14 @@ import { Bold, Italic, Underline } from "blode-icons-react";
 import { ToggleGroup, ToggleGroupItem } from "@/registry/default/ui/toggle-group";
 
 export const ToggleGroupDemo = () => (
-  <ToggleGroup multiple variant="outline">
-    <ToggleGroupItem aria-label="Toggle bold" value="bold">
+  <ToggleGroup aria-label="Text style" multiple variant="outline">
+    <ToggleGroupItem aria-label="Bold" value="bold">
       <Bold />
     </ToggleGroupItem>
-    <ToggleGroupItem aria-label="Toggle italic" value="italic">
+    <ToggleGroupItem aria-label="Italic" value="italic">
       <Italic />
     </ToggleGroupItem>
-    <ToggleGroupItem aria-label="Toggle strikethrough" value="strikethrough">
+    <ToggleGroupItem aria-label="Underline" value="underline">
       <Underline />
     </ToggleGroupItem>
   </ToggleGroup>

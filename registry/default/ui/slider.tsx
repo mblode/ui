@@ -68,7 +68,7 @@ const Slider = ({
             aria-label={
               ariaLabel && thumbCount === 2 ? `${ariaLabel}, ${RANGE_NAMES[index]}` : ariaLabel
             }
-            className="block size-[28px] rounded-full border-[0.5px] border-border bg-white shadow-lg transition-colors hover:border-input-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50"
+            className="block size-[28px] rounded-full border-[0.5px] border-border bg-white shadow-sm transition-colors hover:border-input-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50"
             data-slot="slider-thumb"
             key={index}
           >

@@ -5,7 +5,7 @@ description: Blode UI ships Inter for sans-serif and Geist Mono for monospace, l
 
 ## Font family
 
-Blode UI uses [Inter](https://rsms.me/inter/) as the default sans-serif font, applied with Tailwind's `font-sans` utility class, and [Geist Mono](https://vercel.com/font) as the monospace companion, applied with `font-mono`. Both are variable fonts loaded through `next/font/google`, so there are no font files to download or self-host.
+Blode UI uses [Inter](https://rsms.me/inter/) as the default sans-serif font, applied with Tailwind’s `font-sans` utility class, and [Geist Mono](https://vercel.com/font) as the monospace companion, applied with `font-mono`. Both are variable fonts loaded through `next/font/google`, so there are no font files to download or self-host.
 
 ```tsx
 <p className="font-sans">This text uses Inter</p>
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ## Map the CSS variables in Tailwind
 
-In your global CSS file, map `--font-inter` to Tailwind's `--font-sans` and `--font-geist-mono` to `--font-mono`:
+In your global CSS file, map `--font-inter` to Tailwind’s `--font-sans` and `--font-geist-mono` to `--font-mono`:
 
 ```css showLineNumbers
 @theme inline {

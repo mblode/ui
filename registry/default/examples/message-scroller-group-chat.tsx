@@ -199,7 +199,7 @@ export default function MessageScrollerGroupChat() {
           <p className="text-muted-foreground text-xs">
             {rockyTurn === "idle"
               ? "This will create a marker and make it the anchor"
-              : "Now send Rocky's reply into the conversation"}
+              : "Now send Rocky’s reply into the conversation"}
           </p>
         </CardFooter>
       </Card>

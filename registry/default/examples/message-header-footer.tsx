@@ -20,9 +20,7 @@ export default function MessageHeaderFooterDemo() {
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>
-              Send the report to the team. Ping @shadcn if you need help.
-            </BubbleContent>
+            <BubbleContent>Send the report to the team. Ask Ada if you need help.</BubbleContent>
           </Bubble>
           <MessageFooter>
             <div>

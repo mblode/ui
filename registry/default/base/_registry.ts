@@ -54,11 +54,16 @@ export const base: Registry["items"] = [
       dark: {
         code: "oklch(0.2 0 0)",
         "code-foreground": "oklch(0.708 0 0)",
+        "elevation-ambient": "oklch(0 0 0 / 0.6)",
+        "elevation-key": "oklch(0 0 0 / 0.4)",
         "input-hover": "oklch(1 0 0 / 25%)",
         "muted-foreground": "oklch(0.708 0 0)",
-        overlay: "oklch(0.326 0.03 258.3 / 0.7)",
+        overlay: "oklch(0 0 0 / 0.5)",
         "placeholder-foreground": "oklch(0.708 0 0)",
+        popover: "oklch(0.235 0 0)",
         ring: "oklch(0.556 0 0)",
+        "sidebar-primary": "oklch(0.922 0 0)",
+        "sidebar-primary-foreground": "oklch(0.205 0 0)",
         "sidebar-ring": "oklch(0.556 0 0)",
         success: "oklch(0.723 0.219 149.579)",
         "success-foreground": "oklch(0.266 0.065 152.934)",
@@ -70,6 +75,8 @@ export const base: Registry["items"] = [
       light: {
         code: "oklch(0.98 0 0)",
         "code-foreground": "oklch(0.145 0 0)",
+        "elevation-ambient": "oklch(0 0 0 / 0.14)",
+        "elevation-key": "oklch(0 0 0 / 0.06)",
         "input-hover": "oklch(0.87 0 0)",
         // 4.34:1 on `--muted` at shadcn's 0.556, which fails AA.
         "muted-foreground": "oklch(0.54 0 0)",
@@ -86,6 +93,9 @@ export const base: Registry["items"] = [
         "warning-foreground": "oklch(0.286 0.066 53.813)",
       },
       theme: {
+        "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "ease-enter": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "ease-move": "cubic-bezier(0.25, 1, 0.5, 1)",
         "field-height": "48px",
         "field-height-sm": "40px",
         "field-padding-x": "1rem",
@@ -102,11 +112,11 @@ export const base: Registry["items"] = [
         "radius-xl": "calc(var(--radius) + 4px)",
         "shadow-input": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
         "shadow-lg":
-          "0 0 0 1px rgba(51, 51, 51, 0.04), 0 1px 1px 0.5px rgba(51, 51, 51, 0.04), 0 3px 3px -1.5px rgba(51, 51, 51, 0.02), 0 6px 6px -3px rgba(51, 51, 51, 0.04), 0 12px 12px -6px rgba(51, 51, 51, 0.04), 0 24px 24px -12px rgba(51, 51, 51, 0.04), 0 48px 48px -24px rgba(51, 51, 51, 0.04), 0 96px 96px -32px rgba(51, 51, 51, 0.06), inset 0 -1px 1px -0.5px rgba(51, 51, 51, 0.06)",
+          "0 4px 8px -2px var(--elevation-key), 0 32px 64px -16px var(--elevation-ambient)",
         "shadow-md":
           "0 0 0 1px rgba(51, 51, 51, 0.04), 0 1px 1px 0.5px rgba(51, 51, 51, 0.04), 0 3px 3px -1.5px rgba(51, 51, 51, 0.02), 0 6px 6px -3px rgba(51, 51, 51, 0.04), 0 12px 12px -6px rgba(51, 51, 51, 0.04), 0 24px 24px -12px rgba(51, 51, 51, 0.04), 0 48px 48px -24px rgba(51, 51, 51, 0.04), inset 0 -1px 1px -0.5px rgba(51, 51, 51, 0.06)",
         "shadow-popover":
-          "0 24px 40px -12px oklch(0.255 0.078 116.06 / 0.08), 0 16px 28px -8px oklch(0.255 0.078 116.06 / 0.04), 0 4px 6px -2px oklch(0.255 0.078 116.06 / 0.04), 0 0 2px 0 oklch(0.255 0.078 116.06 / 0.04), 0 0 0 1px oklch(0.255 0.078 116.06 / 0.04)",
+          "0 2px 4px -1px var(--elevation-key), 0 12px 32px -8px var(--elevation-ambient)",
         "shadow-sm":
           "0 0 0 1px rgba(51, 51, 51, 0.04), 0 16px 8px -8px rgba(51, 51, 51, 0.01), 0 12px 6px -6px rgba(51, 51, 51, 0.02), 0 5px 5px -2.5px rgba(51, 51, 51, 0.08), 0 1px 3px -1.5px rgba(51, 51, 51, 0.16), inset 0 -0.5px 0.5px rgba(51, 51, 51, 0.08)",
         "shadow-soft": "0 15px 50px 0 rgba(27, 32, 50, 0.1)",

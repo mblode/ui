@@ -160,7 +160,7 @@ export function ComponentPreview({
             fallback={
               <div className="flex w-full items-center justify-center gap-2 text-muted-foreground text-sm">
                 <Spinner size={16} />
-                Loading...
+                Loading…
               </div>
             }
           >

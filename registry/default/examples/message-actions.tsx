@@ -28,7 +28,7 @@ export default function MessageActionsDemo() {
       <Message align="end">
         <MessageContent>
           <Bubble>
-            <BubbleContent>Okay drop me a link. Taking a look...</BubbleContent>
+            <BubbleContent>Okay drop me a link. Taking a look…</BubbleContent>
           </Bubble>
           <MessageFooter className="gap-2">
             <span className="font-normal text-destructive">Failed to send</span>

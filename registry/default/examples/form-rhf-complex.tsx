@@ -100,7 +100,7 @@ export default function FormRhfComplex() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader className="border-b">
-        <CardTitle>You&apos;re almost there!</CardTitle>
+        <CardTitle>You’re almost there!</CardTitle>
         <CardDescription>Choose your subscription plan and billing period.</CardDescription>
       </CardHeader>
       <CardContent>
@@ -181,7 +181,7 @@ export default function FormRhfComplex() {
                 <FieldSet>
                   <FieldLegend>Add-ons</FieldLegend>
                   <FieldDescription>
-                    Select additional features you&apos;d like to include.
+                    Select additional features you’d like to include.
                   </FieldDescription>
                   <FieldGroup data-slot="checkbox-group">
                     {addons.map((addon) => (

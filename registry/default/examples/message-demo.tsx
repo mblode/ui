@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avatar";
+import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "@/registry/default/ui/bubble";
 import { Marker, MarkerContent } from "@/registry/default/ui/marker";
 import {
@@ -14,8 +14,7 @@ export default function MessageDemo() {
       <Message align="end">
         <MessageAvatar>
           <Avatar>
-            <AvatarImage alt="@me" src="https://avatars.githubusercontent.com/u/124599?v=4" />
-            <AvatarFallback>ME</AvatarFallback>
+            <AvatarFallback>AW</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
@@ -27,26 +26,24 @@ export default function MessageDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage alt="@rabbit" src="https://avatars.githubusercontent.com/u/6880091?v=4" />
-            <AvatarFallback>R</AvatarFallback>
+            <AvatarFallback>BN</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble variant="muted">
-            <BubbleContent>It&apos;s 4:55 PM. On a Friday.</BubbleContent>
+            <BubbleContent>It’s 4:55 PM. On a Friday.</BubbleContent>
           </Bubble>
         </MessageContent>
       </Message>
       <Message align="end">
         <MessageAvatar>
           <Avatar>
-            <AvatarImage alt="@me" src="https://avatars.githubusercontent.com/u/124599?v=4" />
-            <AvatarFallback>ME</AvatarFallback>
+            <AvatarFallback>AW</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <Bubble>
-            <BubbleContent>It&apos;s a one-line change.</BubbleContent>
+            <BubbleContent>It’s a one-line change.</BubbleContent>
           </Bubble>
           <MessageFooter>Delivered</MessageFooter>
         </MessageContent>
@@ -54,14 +51,13 @@ export default function MessageDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage alt="@rabbit" src="https://avatars.githubusercontent.com/u/6880091?v=4" />
-            <AvatarFallback>R</AvatarFallback>
+            <AvatarFallback>BN</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <BubbleGroup>
             <Bubble variant="muted">
-              <BubbleContent>It&apos;s always a one-line change 😭.</BubbleContent>
+              <BubbleContent>It’s always a one-line change 😭.</BubbleContent>
             </Bubble>
             <Bubble variant="muted">
               <BubbleContent>Alright, let me take a look.</BubbleContent>

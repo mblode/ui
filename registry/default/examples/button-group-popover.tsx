@@ -31,7 +31,7 @@ export default function ButtonGroupPopover() {
             <FieldLabel className="sr-only" htmlFor="task">
               Task Description
             </FieldLabel>
-            <Textarea className="resize-none" id="task" placeholder="I need to..." />
+            <Textarea className="resize-none" id="task" placeholder="I need to…" />
             <FieldDescription>Copilot will open a pull request for review.</FieldDescription>
           </Field>
         </PopoverContent>

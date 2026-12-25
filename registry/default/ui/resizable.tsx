@@ -4,6 +4,7 @@ import { GripVerticalIcon } from "blode-icons-react";
 import * as ResizablePrimitive from "react-resizable-panels";
 
 import { cn } from "cn";
+import { useOverflow } from "@/registry/default/hooks/use-overflow";
 
 const ResizablePanelGroup = ({ className, ...props }: ResizablePrimitive.GroupProps) => (
   <ResizablePrimitive.Group
@@ -13,9 +14,34 @@ const ResizablePanelGroup = ({ className, ...props }: ResizablePrimitive.GroupPr
   />
 );
 
-const ResizablePanel = ({ ...props }: ResizablePrimitive.PanelProps) => (
-  <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />
-);
+const ResizablePanel = ({
+  children,
+  className,
+  style,
+  ...props
+}: ResizablePrimitive.PanelProps) => {
+  const { isOverflowing, ref } = useOverflow<HTMLDivElement>();
+
+  return (
+    // The library scrolls a div of its own that takes no props, so it can never
+    // be given a tab stop. This hides that one and scrolls inside it instead.
+    <ResizablePrimitive.Panel data-slot="resizable-panel" style={{ overflow: "hidden" }} {...props}>
+      <div
+        className={cn(
+          "size-full overflow-auto outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          className,
+        )}
+        data-slot="resizable-panel-content"
+        ref={ref}
+        style={style}
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll container needs a tab stop to scroll by keyboard
+        tabIndex={isOverflowing ? 0 : undefined}
+      >
+        {children}
+      </div>
+    </ResizablePrimitive.Panel>
+  );
+};
 
 const ResizableHandle = ({
   withHandle,

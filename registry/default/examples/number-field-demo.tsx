@@ -60,10 +60,10 @@ export const NumberFieldDemo = () => {
   const id = useId();
 
   return (
-    <NumberField defaultValue={100} id={id}>
+    <NumberField defaultValue={5} id={id} max={50} min={1}>
       <NumberFieldScrubArea>
         <label className="cursor-ew-resize font-medium" htmlFor={id}>
-          Amount
+          Seats
         </label>
         <NumberFieldScrubAreaCursor>
           <CursorGrowIcon />
@@ -71,11 +71,11 @@ export const NumberFieldDemo = () => {
       </NumberFieldScrubArea>
 
       <NumberFieldGroup>
-        <NumberFieldDecrement aria-label="Decrement">
+        <NumberFieldDecrement aria-label="Remove a seat">
           <MinusIcon />
         </NumberFieldDecrement>
         <NumberFieldInput />
-        <NumberFieldIncrement aria-label="Increment">
+        <NumberFieldIncrement aria-label="Add a seat">
           <PlusIcon />
         </NumberFieldIncrement>
       </NumberFieldGroup>

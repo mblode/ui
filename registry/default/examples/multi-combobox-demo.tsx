@@ -13,43 +13,19 @@ import type {
   OnMultiChangeParams,
 } from "@/registry/default/ui/multi-combobox";
 
-const frameworks: MultiComboboxOption[] = [
-  {
-    id: "next.js",
-    label: "Next.js",
-  },
-  {
-    id: "sveltekit",
-    label: "SvelteKit",
-  },
-  {
-    id: "nuxt.js",
-    label: "Nuxt.js",
-  },
-  {
-    id: "remix",
-    label: "Remix",
-  },
-  {
-    id: "astro",
-    label: "Astro",
-  },
-  {
-    id: "vue",
-    label: "Vue",
-  },
-  {
-    id: "react",
-    label: "React",
-  },
-  {
-    id: "angular",
-    label: "Angular",
-  },
+const people: MultiComboboxOption[] = [
+  { id: "ada", label: "Ada Whitfield" },
+  { id: "bo", label: "Bo Nakamura" },
+  { id: "cleo", label: "Cleo Marsh" },
+  { id: "dev", label: "Dev Anand" },
+  { id: "esme", label: "Esme Kowalski" },
+  { id: "farid", label: "Farid Haddad" },
+  { id: "greta", label: "Greta Lindqvist" },
+  { id: "hana", label: "Hana Sato" },
 ];
 
 interface MultiComboboxFormValues {
-  frameworks: string[];
+  reviewers: string[];
 }
 
 interface MultiComboboxFieldProps {
@@ -58,7 +34,7 @@ interface MultiComboboxFieldProps {
   create?: boolean;
   disabled?: boolean;
   label?: ReactNode;
-  name: "frameworks";
+  name: "reviewers";
   onChange?: OnMultiChangeParams;
   onInputChange?: (value: string) => void;
   options: MultiComboboxOption[];
@@ -162,24 +138,18 @@ const MultiComboboxField = ({
 export default function MultiComboboxDemo() {
   const { control } = useForm<MultiComboboxFormValues>({
     defaultValues: {
-      frameworks: [],
+      reviewers: [],
     },
   });
 
   return (
-    <div className="flex flex-col gap-4">
-      <MultiComboboxField
-        caption="Choose one or more frameworks"
-        control={control}
-        label="Select Frameworks"
-        name="frameworks"
-        options={frameworks}
-        placeholder="Select frameworks..."
-      />
-
-      <div className="text-muted-foreground text-sm">
-        Multi-select combobox with form integration using react-hook-form.
-      </div>
-    </div>
+    <MultiComboboxField
+      caption="Everyone you add is emailed when you ask for a review."
+      control={control}
+      label="Reviewers"
+      name="reviewers"
+      options={people}
+      placeholder="Add people"
+    />
   );
 }

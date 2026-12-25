@@ -221,7 +221,7 @@ const AccordionTrigger = ({
               animate={{ rotate: isOpen ? 180 : 0 }}
               className="absolute top-1/2 left-1/2 h-px w-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground"
               transition={
-                canAnimate ? { duration: 0.3, ease: [0.645, 0.045, 0.355, 1] } : { duration: 0 }
+                canAnimate ? { duration: 0.25, ease: [0.25, 1, 0.5, 1] } : { duration: 0 }
               }
             />
             <motion.div
@@ -229,7 +229,7 @@ const AccordionTrigger = ({
               className="absolute top-1/2 left-1/2 h-[11px] w-px -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground"
               style={{ transformOrigin: "center" }}
               transition={
-                canAnimate ? { duration: 0.3, ease: [0.645, 0.045, 0.355, 1] } : { duration: 0 }
+                canAnimate ? { duration: 0.25, ease: [0.25, 1, 0.5, 1] } : { duration: 0 }
               }
             />
           </div>
@@ -245,9 +245,8 @@ type AccordionContentProps = ComponentProps<typeof AccordionPrimitive.Panel> &
   };
 
 const DEFAULT_ACCORDION_TRANSITION: Transition = {
-  damping: 22,
-  stiffness: 150,
-  type: "spring",
+  duration: 0.25,
+  ease: [0.25, 1, 0.5, 1],
 };
 
 const AccordionContent = ({

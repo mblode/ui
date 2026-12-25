@@ -4,7 +4,7 @@ export default function BubbleGroupDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-8 py-12">
       <Bubble variant="muted">
-        <BubbleContent>Can you tell me what&apos;s the issue?</BubbleContent>
+        <BubbleContent>Can you tell me what’s the issue?</BubbleContent>
       </Bubble>
       <BubbleGroup>
         <Bubble align="end">
@@ -22,8 +22,7 @@ export default function BubbleGroupDemo() {
       </BubbleGroup>
       <Bubble variant="muted">
         <BubbleContent>
-          Want me to diff yesterday&apos;s you against today&apos;s you? It&apos;s a bit
-          embarrassing.
+          Want me to diff yesterday’s you against today’s you? It’s a bit embarrassing.
         </BubbleContent>
       </Bubble>
     </div>

@@ -1,10 +1,10 @@
 import {
-  CalculatorIcon,
-  Calendar,
-  CreditCard,
-  EmojiSmileIcon,
-  Settings,
-  User,
+  ClockIcon,
+  CreditCardIcon,
+  FileTextIcon,
+  FolderIcon,
+  PeopleAddIcon,
+  SettingsIcon,
 } from "blode-icons-react";
 import {
   Command,
@@ -18,40 +18,40 @@ import {
 } from "@/registry/default/ui/command";
 
 export const CommandDemo = () => (
-  <Command className="max-w-sm rounded-lg border">
-    <CommandInput aria-label="Search commands" placeholder="Type a command or search..." />
+  <Command className="max-w-sm ring-1 ring-foreground/10">
+    <CommandInput aria-label="Search commands" placeholder="Search or run a command…" />
     <CommandList>
-      <CommandEmpty>No results found.</CommandEmpty>
-      <CommandGroup heading="Suggestions">
+      <CommandEmpty>Nothing matches that search.</CommandEmpty>
+      <CommandGroup heading="Actions">
         <CommandItem>
-          <Calendar />
-          <span>Calendar</span>
+          <FileTextIcon />
+          <span>Create invoice</span>
+          <CommandShortcut>⌘I</CommandShortcut>
         </CommandItem>
         <CommandItem>
-          <EmojiSmileIcon />
-          <span>Search Emoji</span>
+          <ClockIcon />
+          <span>Start timer</span>
+          <CommandShortcut>⌘T</CommandShortcut>
         </CommandItem>
-        <CommandItem disabled>
-          <CalculatorIcon />
-          <span>Calculator</span>
+        <CommandItem>
+          <PeopleAddIcon />
+          <span>Invite a teammate</span>
         </CommandItem>
       </CommandGroup>
       <CommandSeparator />
-      <CommandGroup heading="Settings">
+      <CommandGroup heading="Go to">
         <CommandItem>
-          <User />
-          <span>Profile</span>
-          <CommandShortcut>⌘P</CommandShortcut>
+          <FolderIcon />
+          <span>Projects</span>
         </CommandItem>
         <CommandItem>
-          <CreditCard />
+          <CreditCardIcon />
           <span>Billing</span>
-          <CommandShortcut>⌘B</CommandShortcut>
         </CommandItem>
         <CommandItem>
-          <Settings />
+          <SettingsIcon />
           <span>Settings</span>
-          <CommandShortcut>⌘S</CommandShortcut>
+          <CommandShortcut>⌘,</CommandShortcut>
         </CommandItem>
       </CommandGroup>
     </CommandList>

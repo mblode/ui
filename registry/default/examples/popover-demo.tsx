@@ -1,6 +1,12 @@
+"use client";
+
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { toast } from "sonner";
+
 import { Button } from "@/registry/default/ui/button";
+import { Field, FieldDescription, FieldLabel } from "@/registry/default/ui/field";
 import { Input } from "@/registry/default/ui/input";
-import { Label } from "@/registry/default/ui/label";
 import {
   Popover,
   PopoverContent,
@@ -10,34 +16,38 @@ import {
 } from "@/registry/default/ui/popover";
 
 export default function PopoverDemo() {
+  const [open, setOpen] = useState(false);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const email = new FormData(event.currentTarget).get("email");
+    setOpen(false);
+    toast(`Invite sent to ${email}`);
+  };
+
   return (
-    <Popover>
-      <PopoverTrigger render={<Button variant="outline" />}>Open popover</PopoverTrigger>
+    <Popover onOpenChange={setOpen} open={open}>
+      <PopoverTrigger render={<Button variant="outline" />}>Invite</PopoverTrigger>
       <PopoverContent className="w-80">
-        <div className="grid gap-4">
-          <div className="space-y-2">
-            <PopoverTitle className="font-medium leading-none">Dimensions</PopoverTitle>
-            <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
+        <form className="grid gap-4" onSubmit={handleSubmit}>
+          <div className="grid gap-1">
+            <PopoverTitle className="font-medium">Invite to Northwind redesign</PopoverTitle>
+            <PopoverDescription>They’ll see every file and comment.</PopoverDescription>
           </div>
-          <div className="grid gap-2">
-            <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="width">Width</Label>
-              <Input className="col-span-2 h-8" defaultValue="100%" id="width" />
-            </div>
-            <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="maxWidth">Max. width</Label>
-              <Input className="col-span-2 h-8" defaultValue="300px" id="maxWidth" />
-            </div>
-            <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="height">Height</Label>
-              <Input className="col-span-2 h-8" defaultValue="25px" id="height" />
-            </div>
-            <div className="grid grid-cols-3 items-center gap-4">
-              <Label htmlFor="maxHeight">Max. height</Label>
-              <Input className="col-span-2 h-8" defaultValue="none" id="maxHeight" />
-            </div>
-          </div>
-        </div>
+          <Field>
+            <FieldLabel htmlFor="invite-email">Email</FieldLabel>
+            <Input
+              autoComplete="off"
+              id="invite-email"
+              name="email"
+              placeholder="bo@lumenlabs.io"
+              required
+              type="email"
+            />
+            <FieldDescription>The link in the invite lasts 7 days.</FieldDescription>
+          </Field>
+          <Button type="submit">Send invite</Button>
+        </form>
       </PopoverContent>
     </Popover>
   );

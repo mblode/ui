@@ -124,7 +124,7 @@ async function DocBody({ params }: DocPageProps) {
       <div className="flex flex-col gap-2">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-x-4 gap-y-3 max-md:flex-wrap md:items-start">
-            <h1 className="scroll-m-24 font-semibold text-3xl tracking-tight sm:text-3xl">
+            <h1 className="scroll-m-24 text-balance font-semibold text-3xl tracking-tight">
               {doc.title}
             </h1>
             <div className="docs-nav flex items-center gap-2">
@@ -135,9 +135,7 @@ async function DocBody({ params }: DocPageProps) {
             </div>
           </div>
           {doc.description && (
-            <p className="text-[1.05rem] text-muted-foreground sm:text-balance sm:text-base md:max-w-[80%]">
-              {doc.description}
-            </p>
+            <p className="text-pretty text-lg text-muted-foreground">{doc.description}</p>
           )}
         </div>
       </div>
@@ -167,13 +165,10 @@ async function DocToc({ params }: DocPageProps) {
 
 export default function DocPage({ params }: DocPageProps) {
   return (
-    <div
-      className="flex scroll-mt-24 items-stretch pb-8 text-[1.05rem] sm:text-[15px] xl:w-full"
-      data-slot="docs"
-    >
+    <div className="flex scroll-mt-24 items-stretch pb-8 xl:w-full" data-slot="docs">
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="h-(--top-spacing) shrink-0" />
-        <div className="mx-auto flex w-full min-w-0 max-w-[40rem] flex-1 flex-col gap-6 px-4 py-6 text-neutral-800 md:px-0 lg:py-8 dark:text-neutral-300">
+        <div className="mx-auto flex w-full min-w-0 max-w-[40rem] flex-1 flex-col gap-6 px-4 py-6 text-foreground/85 md:px-0 lg:py-8">
           <Suspense
             fallback={
               <>

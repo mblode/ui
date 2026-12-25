@@ -46,7 +46,7 @@ const FileThumbnail = ({ file, size = 64, className, ...props }: FileThumbnailPr
       ) : (
         <>
           <FileIcon className="size-5 text-muted-foreground" />
-          <span className="max-w-full truncate px-1.5 text-[10px] text-muted-foreground leading-none">
+          <span className="max-w-full truncate px-1.5 text-xs text-muted-foreground leading-none">
             {file.name}
           </span>
         </>

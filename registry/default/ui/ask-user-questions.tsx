@@ -10,8 +10,8 @@ import { Kbd, KbdGroup } from "@/registry/default/ui/kbd";
 
 const springs = {
   fast: { bounce: 0, duration: 0.08, type: "spring" as const },
-  moderate: { bounce: 0.15, duration: 0.16, type: "spring" as const },
-  slow: { bounce: 0.15, duration: 0.24, type: "spring" as const },
+  moderate: { bounce: 0, duration: 0.16, type: "spring" as const },
+  slow: { bounce: 0, duration: 0.24, type: "spring" as const },
 };
 
 interface AskUserOption {
@@ -167,7 +167,7 @@ const AskUserOptionButton = ({
       <span className="relative inline-flex size-7 shrink-0 items-center justify-center">
         <span
           className={cn(
-            "inline-flex size-5 items-center justify-center text-[11px] transition-opacity",
+            "inline-flex size-5 items-center justify-center text-xs transition-opacity",
             getChipClassName(isMulti, selected),
             showArrow && "opacity-0",
           )}
@@ -238,7 +238,7 @@ const AskUserOtherInput = ({
     />
     <span
       className={cn(
-        "inline-flex size-5 shrink-0 items-center justify-center self-center text-[11px]",
+        "inline-flex size-5 shrink-0 items-center justify-center self-center text-xs",
         otherText.length > 0 ? "font-semibold text-foreground" : "text-muted-foreground",
       )}
     >

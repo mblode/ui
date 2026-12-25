@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@/registry/default/ui/card";
 import {
   Carousel,
   CarouselContent,
@@ -7,19 +6,27 @@ import {
   CarouselPrevious,
 } from "@/registry/default/ui/carousel";
 
+const palettes = [
+  { colors: ["#1f3a3d", "#4f7a74", "#a9c4b4", "#f0ead8"], name: "Eucalyptus" },
+  { colors: ["#3b2a35", "#8a4b52", "#dd8f6b", "#f6dfc3"], name: "Late sun" },
+  { colors: ["#17324d", "#3f6f93", "#9cc0d3", "#eef3f2"], name: "Harbour" },
+  { colors: ["#34302b", "#7d6f5c", "#c2b49b", "#f3eee3"], name: "Sandstone" },
+];
+
 export default function CarouselDemo() {
   return (
-    <Carousel className="w-full max-w-[12rem] sm:max-w-xs">
+    <Carousel aria-label="Palette options" className="w-full max-w-[12rem] sm:max-w-xs">
       <CarouselContent>
-        {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index}>
-            <div className="p-1">
-              <Card>
-                <CardContent className="flex aspect-16/9 items-center justify-center p-6">
-                  <span className="font-semibold text-4xl">{index + 1}</span>
-                </CardContent>
-              </Card>
-            </div>
+        {palettes.map(({ colors, name }) => (
+          <CarouselItem key={name}>
+            <figure>
+              <div className="flex aspect-16/9 overflow-hidden rounded-xl ring-1 ring-foreground/10">
+                {colors.map((color) => (
+                  <div className="flex-1" key={color} style={{ backgroundColor: color }} />
+                ))}
+              </div>
+              <figcaption className="mt-3 text-center font-medium text-sm">{name}</figcaption>
+            </figure>
           </CarouselItem>
         ))}
       </CarouselContent>

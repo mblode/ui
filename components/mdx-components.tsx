@@ -69,7 +69,10 @@ const components = {
   ),
   Step: ({ className, children, ...props }: React.ComponentProps<"h3">) => (
     <h3
-      className={cn("mt-8 scroll-m-32 font-heading font-medium text-lg tracking-tight", className)}
+      className={cn(
+        "mt-8 scroll-m-32 text-balance font-heading font-medium text-lg tracking-tight",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -146,7 +149,10 @@ const components = {
   ),
   h1: ({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1
-      className={cn("mt-2 scroll-m-28 font-bold font-heading text-3xl tracking-tight", className)}
+      className={cn(
+        "mt-2 scroll-m-28 text-balance font-bold font-heading text-3xl tracking-tight",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -155,7 +161,7 @@ const components = {
   h2: ({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       className={cn(
-        "[&+.steps]:!mt-0 [&+.steps>h3]:!mt-4 [&+h3]:!mt-6 [&+p]:!mt-4 mt-10 scroll-m-28 font-heading font-medium text-xl tracking-tight first:mt-0 lg:mt-12",
+        "[&+.steps]:!mt-0 [&+.steps>h3]:!mt-4 [&+h3]:!mt-6 [&+p]:!mt-4 mt-10 scroll-m-28 text-balance font-heading font-medium text-xl tracking-tight first:mt-0 lg:mt-12",
         className,
       )}
       {...props}
@@ -166,7 +172,7 @@ const components = {
   h3: ({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       className={cn(
-        "[&+p]:!mt-4 mt-12 scroll-m-28 font-heading font-medium text-lg tracking-tight",
+        "[&+p]:!mt-4 mt-12 scroll-m-28 text-balance font-heading font-medium text-lg tracking-tight",
         className,
       )}
       {...props}
@@ -177,7 +183,7 @@ const components = {
   h4: ({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h4
       className={cn(
-        "mt-8 scroll-m-28 font-heading font-medium text-base tracking-tight",
+        "mt-8 scroll-m-28 text-balance font-heading font-medium text-base tracking-tight",
         className,
       )}
       {...props}
@@ -187,7 +193,10 @@ const components = {
   ),
   h5: ({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h5
-      className={cn("mt-8 scroll-m-28 font-medium text-base tracking-tight", className)}
+      className={cn(
+        "mt-8 scroll-m-28 text-balance font-medium text-base tracking-tight",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -195,7 +204,10 @@ const components = {
   ),
   h6: ({ className, children, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h6
-      className={cn("mt-8 scroll-m-28 font-medium text-base tracking-tight", className)}
+      className={cn(
+        "mt-8 scroll-m-28 text-balance font-medium text-base tracking-tight",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -228,7 +240,10 @@ const components = {
     <ol className={cn("my-6 ml-6 list-decimal", className)} {...props} />
   ),
   p: ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
-    <p className={cn("leading-relaxed [&:not(:first-child)]:mt-6", className)} {...props} />
+    <p
+      className={cn("text-pretty leading-relaxed [&:not(:first-child)]:mt-6", className)}
+      {...props}
+    />
   ),
   pre: ({
     className,

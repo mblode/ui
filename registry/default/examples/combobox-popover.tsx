@@ -56,7 +56,7 @@ export default function ComboboxPopover() {
         </PopoverTrigger>
         <PopoverContent aria-label="Change status" align="start" className="p-0" side="right">
           <Command>
-            <CommandInput aria-label="Status" placeholder="Change status..." />
+            <CommandInput aria-label="Status" placeholder="Change status…" />
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup>

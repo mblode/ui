@@ -1198,7 +1198,7 @@ export const Index: Record<string, unknown> = {
       name: "resizable",
       description: "A layout component with draggable handles for resizing panels.",
       type: "registry:ui",
-      registryDependencies: undefined,
+      registryDependencies: ["@blode/use-overflow"],
       files: [
         {
           path: "registry/default/ui/resizable.tsx",
@@ -2633,7 +2633,7 @@ export const Index: Record<string, unknown> = {
       name: "breadcrumb-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["breadcrumb"],
+      registryDependencies: ["breadcrumb", "button", "dropdown-menu"],
       files: [
         {
           path: "registry/default/examples/breadcrumb-demo.tsx",
@@ -3074,7 +3074,7 @@ export const Index: Record<string, unknown> = {
       name: "button-group-nested",
       description: "",
       type: "registry:example",
-      registryDependencies: ["button-group"],
+      registryDependencies: ["button-group", "button", "input-group", "tooltip"],
       files: [
         {
           path: "registry/default/examples/button-group-nested.tsx",
@@ -3158,7 +3158,7 @@ export const Index: Record<string, unknown> = {
       name: "button-group-input",
       description: "",
       type: "registry:example",
-      registryDependencies: ["button-group"],
+      registryDependencies: ["button-group", "button", "input"],
       files: [
         {
           path: "registry/default/examples/button-group-input.tsx",
@@ -3221,7 +3221,7 @@ export const Index: Record<string, unknown> = {
       name: "button-group-popover",
       description: "",
       type: "registry:example",
-      registryDependencies: ["button-group"],
+      registryDependencies: ["button-group", "button", "field", "popover", "textarea"],
       files: [
         {
           path: "registry/default/examples/button-group-popover.tsx",
@@ -3242,7 +3242,7 @@ export const Index: Record<string, unknown> = {
       name: "button-group-input-group",
       description: "",
       type: "registry:example",
-      registryDependencies: ["button-group"],
+      registryDependencies: ["button-group", "button", "input-group", "tooltip"],
       files: [
         {
           path: "registry/default/examples/button-group-input-group.tsx",
@@ -3305,7 +3305,7 @@ export const Index: Record<string, unknown> = {
       name: "card-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["card", "button", "switch"],
+      registryDependencies: ["card", "button", "badge"],
       files: [
         {
           path: "registry/default/examples/card-demo.tsx",
@@ -3473,7 +3473,7 @@ export const Index: Record<string, unknown> = {
       name: "checkbox-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["checkbox"],
+      registryDependencies: ["checkbox", "field"],
       files: [
         {
           path: "registry/default/examples/checkbox-demo.tsx",
@@ -3725,7 +3725,7 @@ export const Index: Record<string, unknown> = {
       name: "combobox-popover",
       description: "",
       type: "registry:example",
-      registryDependencies: ["combobox", "popover"],
+      registryDependencies: ["popover", "button", "command"],
       files: [
         {
           path: "registry/default/examples/combobox-popover.tsx",
@@ -3746,7 +3746,7 @@ export const Index: Record<string, unknown> = {
       name: "combobox-responsive",
       description: "",
       type: "registry:example",
-      registryDependencies: ["combobox", "popover", "drawer"],
+      registryDependencies: ["popover", "drawer", "button", "command"],
       files: [
         {
           path: "registry/default/examples/combobox-responsive.tsx",
@@ -3788,7 +3788,7 @@ export const Index: Record<string, unknown> = {
       name: "command-dialog",
       description: "",
       type: "registry:example",
-      registryDependencies: ["command", "dialog"],
+      registryDependencies: ["command"],
       files: [
         {
           path: "registry/default/examples/command-dialog.tsx",
@@ -3851,7 +3851,7 @@ export const Index: Record<string, unknown> = {
       name: "data-table-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["data-table"],
+      registryDependencies: ["button", "checkbox", "dropdown-menu", "input", "table"],
       files: [
         {
           path: "registry/default/examples/data-table-demo.tsx",
@@ -3956,7 +3956,7 @@ export const Index: Record<string, unknown> = {
       name: "dialog-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["dialog"],
+      registryDependencies: ["dialog", "button", "field", "input"],
       files: [
         {
           path: "registry/default/examples/dialog-demo.tsx",
@@ -3977,7 +3977,7 @@ export const Index: Record<string, unknown> = {
       name: "dialog-close-button",
       description: "",
       type: "registry:example",
-      registryDependencies: ["dialog", "button"],
+      registryDependencies: ["dialog", "button", "input", "label"],
       files: [
         {
           path: "registry/default/examples/dialog-close-button.tsx",
@@ -3998,7 +3998,7 @@ export const Index: Record<string, unknown> = {
       name: "drawer-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["drawer"],
+      registryDependencies: ["drawer", "button"],
       files: [
         {
           path: "registry/default/examples/drawer-demo.tsx",
@@ -4124,7 +4124,7 @@ export const Index: Record<string, unknown> = {
       name: "empty-input-group",
       description: "",
       type: "registry:example",
-      registryDependencies: ["empty", "button", "input"],
+      registryDependencies: ["empty", "input-group", "kbd"],
       files: [
         {
           path: "registry/default/examples/empty-input-group.tsx",
@@ -4166,7 +4166,7 @@ export const Index: Record<string, unknown> = {
       name: "empty-background",
       description: "",
       type: "registry:example",
-      registryDependencies: ["empty"],
+      registryDependencies: ["empty", "button"],
       files: [
         {
           path: "registry/default/examples/empty-background.tsx",
@@ -4187,7 +4187,7 @@ export const Index: Record<string, unknown> = {
       name: "field-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["field"],
+      registryDependencies: ["field", "input"],
       files: [
         {
           path: "registry/default/examples/field-demo.tsx",
@@ -4229,7 +4229,7 @@ export const Index: Record<string, unknown> = {
       name: "field-textarea",
       description: "",
       type: "registry:example",
-      registryDependencies: ["field"],
+      registryDependencies: ["field", "textarea"],
       files: [
         {
           path: "registry/default/examples/field-textarea.tsx",
@@ -4397,7 +4397,7 @@ export const Index: Record<string, unknown> = {
       name: "field-group",
       description: "",
       type: "registry:example",
-      registryDependencies: ["field"],
+      registryDependencies: ["field", "checkbox"],
       files: [
         {
           path: "registry/default/examples/field-group.tsx",
@@ -4418,7 +4418,7 @@ export const Index: Record<string, unknown> = {
       name: "field-responsive",
       description: "",
       type: "registry:example",
-      registryDependencies: ["field"],
+      registryDependencies: ["field", "button", "input"],
       files: [
         {
           path: "registry/default/examples/field-responsive.tsx",
@@ -4896,7 +4896,7 @@ export const Index: Record<string, unknown> = {
       name: "drawer-dialog",
       description: "",
       type: "registry:example",
-      registryDependencies: ["drawer", "dialog"],
+      registryDependencies: ["drawer", "dialog", "button", "input", "label"],
       files: [
         {
           path: "registry/default/examples/drawer-dialog.tsx",
@@ -4917,7 +4917,7 @@ export const Index: Record<string, unknown> = {
       name: "dropdown-menu-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["dropdown-menu"],
+      registryDependencies: ["dropdown-menu", "button"],
       files: [
         {
           path: "registry/default/examples/dropdown-menu-demo.tsx",
@@ -4980,7 +4980,15 @@ export const Index: Record<string, unknown> = {
       name: "dropdown-menu-dialog",
       description: "",
       type: "registry:example",
-      registryDependencies: ["dropdown-menu", "dialog", "button", "input", "label"],
+      registryDependencies: [
+        "dropdown-menu",
+        "dialog",
+        "button",
+        "input",
+        "label",
+        "field",
+        "textarea",
+      ],
       files: [
         {
           path: "registry/default/examples/dropdown-menu-dialog.tsx",
@@ -5001,7 +5009,7 @@ export const Index: Record<string, unknown> = {
       name: "hover-card-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["hover-card"],
+      registryDependencies: ["hover-card", "avatar"],
       files: [
         {
           path: "registry/default/examples/hover-card-demo.tsx",
@@ -5064,7 +5072,7 @@ export const Index: Record<string, unknown> = {
       name: "input-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["input"],
+      registryDependencies: ["input", "field"],
       files: [
         {
           path: "registry/default/examples/input-demo.tsx",
@@ -5148,7 +5156,7 @@ export const Index: Record<string, unknown> = {
       name: "input-with-label",
       description: "",
       type: "registry:example",
-      registryDependencies: ["input", "button", "label"],
+      registryDependencies: ["label", "input-group", "tooltip"],
       files: [
         {
           path: "registry/default/examples/input-with-label.tsx",
@@ -5211,7 +5219,7 @@ export const Index: Record<string, unknown> = {
       name: "input-group-label",
       description: "",
       type: "registry:example",
-      registryDependencies: ["input-group", "label"],
+      registryDependencies: ["input-group", "label", "tooltip"],
       files: [
         {
           path: "registry/default/examples/input-group-label.tsx",
@@ -5274,7 +5282,7 @@ export const Index: Record<string, unknown> = {
       name: "input-group-button",
       description: "",
       type: "registry:example",
-      registryDependencies: ["input-group"],
+      registryDependencies: ["input-group", "popover"],
       files: [
         {
           path: "registry/default/examples/input-group-button.tsx",
@@ -5400,7 +5408,7 @@ export const Index: Record<string, unknown> = {
       name: "input-group-custom",
       description: "",
       type: "registry:example",
-      registryDependencies: ["input-group", "badge", "progress", "dropdown-menu", "tooltip"],
+      registryDependencies: ["input-group"],
       files: [
         {
           path: "registry/default/examples/input-group-custom.tsx",
@@ -5505,7 +5513,7 @@ export const Index: Record<string, unknown> = {
       name: "item-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["item"],
+      registryDependencies: ["item", "button"],
       files: [
         {
           path: "registry/default/examples/item-demo.tsx",
@@ -5610,7 +5618,7 @@ export const Index: Record<string, unknown> = {
       name: "item-avatar",
       description: "",
       type: "registry:example",
-      registryDependencies: ["item"],
+      registryDependencies: ["item", "avatar", "button"],
       files: [
         {
           path: "registry/default/examples/item-avatar.tsx",
@@ -5631,7 +5639,7 @@ export const Index: Record<string, unknown> = {
       name: "item-group",
       description: "",
       type: "registry:example",
-      registryDependencies: ["item"],
+      registryDependencies: ["item", "avatar", "button"],
       files: [
         {
           path: "registry/default/examples/item-group.tsx",
@@ -5673,7 +5681,7 @@ export const Index: Record<string, unknown> = {
       name: "item-dropdown",
       description: "",
       type: "registry:example",
-      registryDependencies: ["item"],
+      registryDependencies: ["item", "avatar", "button", "dropdown-menu"],
       files: [
         {
           path: "registry/default/examples/item-dropdown.tsx",
@@ -5757,7 +5765,7 @@ export const Index: Record<string, unknown> = {
       name: "kbd-input-group",
       description: "",
       type: "registry:example",
-      registryDependencies: ["kbd", "input", "button", "label"],
+      registryDependencies: ["kbd", "input-group"],
       files: [
         {
           path: "registry/default/examples/kbd-input-group.tsx",
@@ -5820,7 +5828,7 @@ export const Index: Record<string, unknown> = {
       name: "label-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["label"],
+      registryDependencies: ["label", "checkbox"],
       files: [
         {
           path: "registry/default/examples/label-demo.tsx",
@@ -6051,7 +6059,7 @@ export const Index: Record<string, unknown> = {
       name: "popover-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["popover"],
+      registryDependencies: ["popover", "button", "field", "input"],
       files: [
         {
           path: "registry/default/examples/popover-demo.tsx",
@@ -6114,7 +6122,7 @@ export const Index: Record<string, unknown> = {
       name: "radio-group-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["radio-group"],
+      registryDependencies: ["radio-group", "label"],
       files: [
         {
           path: "registry/default/examples/radio-group-demo.tsx",
@@ -6492,7 +6500,7 @@ export const Index: Record<string, unknown> = {
       name: "sheet-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["sheet"],
+      registryDependencies: ["sheet", "button", "field", "input", "textarea"],
       files: [
         {
           path: "registry/default/examples/sheet-demo.tsx",
@@ -6513,7 +6521,7 @@ export const Index: Record<string, unknown> = {
       name: "sheet-side",
       description: "",
       type: "registry:example",
-      registryDependencies: ["sheet"],
+      registryDependencies: ["sheet", "button"],
       files: [
         {
           path: "registry/default/examples/sheet-side.tsx",
@@ -6597,7 +6605,7 @@ export const Index: Record<string, unknown> = {
       name: "sonner-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["sonner"],
+      registryDependencies: ["button"],
       files: [
         {
           path: "registry/default/examples/sonner-demo.tsx",
@@ -6618,7 +6626,7 @@ export const Index: Record<string, unknown> = {
       name: "sonner-types",
       description: "",
       type: "registry:example",
-      registryDependencies: ["sonner"],
+      registryDependencies: ["button"],
       files: [
         {
           path: "registry/default/examples/sonner-types.tsx",
@@ -6639,7 +6647,7 @@ export const Index: Record<string, unknown> = {
       name: "spinner-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["spinner"],
+      registryDependencies: ["spinner", "item"],
       files: [
         {
           path: "registry/default/examples/spinner-demo.tsx",
@@ -6660,7 +6668,7 @@ export const Index: Record<string, unknown> = {
       name: "spinner-basic",
       description: "",
       type: "registry:example",
-      registryDependencies: ["spinner", "button"],
+      registryDependencies: ["spinner", "item"],
       files: [
         {
           path: "registry/default/examples/spinner-basic.tsx",
@@ -6723,7 +6731,7 @@ export const Index: Record<string, unknown> = {
       name: "spinner-input-group",
       description: "",
       type: "registry:example",
-      registryDependencies: ["spinner", "button", "input"],
+      registryDependencies: ["spinner", "input-group"],
       files: [
         {
           path: "registry/default/examples/spinner-input-group.tsx",
@@ -6765,7 +6773,7 @@ export const Index: Record<string, unknown> = {
       name: "spinner-color",
       description: "",
       type: "registry:example",
-      registryDependencies: ["spinner"],
+      registryDependencies: ["spinner", "item"],
       files: [
         {
           path: "registry/default/examples/spinner-color.tsx",
@@ -7017,7 +7025,7 @@ export const Index: Record<string, unknown> = {
       name: "switch-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["switch"],
+      registryDependencies: ["switch", "field"],
       files: [
         {
           path: "registry/default/examples/switch-demo.tsx",
@@ -7038,7 +7046,7 @@ export const Index: Record<string, unknown> = {
       name: "table-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["table"],
+      registryDependencies: ["table", "status"],
       files: [
         {
           path: "registry/default/examples/table-demo.tsx",
@@ -7080,7 +7088,7 @@ export const Index: Record<string, unknown> = {
       name: "textarea-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["textarea"],
+      registryDependencies: ["textarea", "field"],
       files: [
         {
           path: "registry/default/examples/textarea-demo.tsx",
@@ -7668,7 +7676,7 @@ export const Index: Record<string, unknown> = {
       name: "tooltip-demo",
       description: "",
       type: "registry:example",
-      registryDependencies: ["tooltip"],
+      registryDependencies: ["tooltip", "button"],
       files: [
         {
           path: "registry/default/examples/tooltip-demo.tsx",
@@ -8403,7 +8411,7 @@ export const Index: Record<string, unknown> = {
       name: "bubble-reactions",
       description: "",
       type: "registry:example",
-      registryDependencies: ["bubble", "button", "sonner"],
+      registryDependencies: ["bubble", "button"],
       files: [
         {
           path: "registry/default/examples/bubble-reactions.tsx",

@@ -199,7 +199,7 @@ export const DataTableDemo = () => {
           aria-label="Filter by email"
           className="max-w-sm"
           onChange={(event) => table.getColumn("email")?.setFilterValue(event.target.value)}
-          placeholder="Filter emails..."
+          placeholder="Filter emails…"
           value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
         />
         <DropdownMenu>

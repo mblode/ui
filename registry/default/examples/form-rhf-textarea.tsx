@@ -78,7 +78,7 @@ export default function FormRhfTextarea() {
                     aria-invalid={fieldState.invalid}
                     className="min-h-[120px]"
                     id="form-rhf-textarea-about"
-                    placeholder="I'm a software engineer..."
+                    placeholder="I’m a software engineer…"
                   />
                   <FieldDescription>
                     Tell us more about yourself. This will be used to help us personalize your

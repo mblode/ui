@@ -1,4 +1,4 @@
-import { BadgeCheckIcon, ChevronRightIcon } from "blode-icons-react";
+import { ChevronRightIcon, FileTextIcon } from "blode-icons-react";
 import { Button } from "@/registry/default/ui/button";
 import {
   Item,
@@ -10,25 +10,25 @@ import {
 } from "@/registry/default/ui/item";
 
 export const ItemDemo = () => (
-  <div className="flex w-full max-w-md flex-col gap-6">
+  <div className="flex w-full max-w-md flex-col gap-4">
     <Item variant="outline">
       <ItemContent>
-        <ItemTitle>Basic Item</ItemTitle>
-        <ItemDescription>A simple item with title and description.</ItemDescription>
+        <ItemTitle>Invoice 1038 is 6 days late</ItemTitle>
+        <ItemDescription>Fern &amp; Co owes $960.00</ItemDescription>
       </ItemContent>
       <ItemActions>
         <Button size="sm" variant="outline">
-          Action
+          Send reminder
         </Button>
       </ItemActions>
     </Item>
     <Item asChild size="sm" variant="outline">
-      <a href="#profile">
+      <a href="#review">
         <ItemMedia>
-          <BadgeCheckIcon className="size-5" />
+          <FileTextIcon className="size-5" />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>Your profile has been verified.</ItemTitle>
+          <ItemTitle>3 files need your review</ItemTitle>
         </ItemContent>
         <ItemActions>
           <ChevronRightIcon className="size-4" />

@@ -9,14 +9,14 @@ import {
   ComboboxList,
 } from "@/registry/default/ui/combobox";
 
-const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const;
+const clients = ["Fern & Co", "Halyard", "Juniper Coffee", "Lumen Labs", "Northwind"] as const;
 
 export default function ComboboxBasic() {
   return (
-    <Combobox items={frameworks}>
-      <ComboboxInput aria-label="Framework" placeholder="Select a framework" />
+    <Combobox items={clients}>
+      <ComboboxInput aria-label="Client" placeholder="Select a client" />
       <ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
+        <ComboboxEmpty>No clients match. Check the spelling.</ComboboxEmpty>
         <ComboboxList>
           {(item) => (
             <ComboboxItem key={item} value={item}>

@@ -1,5 +1,5 @@
 import { PlusIcon } from "blode-icons-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avatar";
+import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
 import { Button } from "@/registry/default/ui/button";
 import {
   Item,
@@ -12,40 +12,27 @@ import {
 } from "@/registry/default/ui/item";
 
 const people = [
-  {
-    avatar: "https://avatars.githubusercontent.com/u/124599?v=4",
-    email: "shadcn@vercel.com",
-    username: "shadcn",
-  },
-  {
-    avatar: "https://avatars.githubusercontent.com/u/8675906?v=4",
-    email: "maxleiter@vercel.com",
-    username: "maxleiter",
-  },
-  {
-    avatar: "https://avatars.githubusercontent.com/u/6880091?v=4",
-    email: "evilrabbit@vercel.com",
-    username: "evilrabbit",
-  },
+  { email: "ada@northwind.com", initials: "AW", name: "Ada Whitfield" },
+  { email: "bo@lumenlabs.io", initials: "BN", name: "Bo Nakamura" },
+  { email: "cleo@fernco.com", initials: "CM", name: "Cleo Marsh" },
 ];
 
 export const ItemGroupExample = () => (
   <ItemGroup className="max-w-sm">
     {people.map((person, _index) => (
-      <Item key={person.username} variant="outline">
+      <Item key={person.name} variant="outline">
         <ItemMedia>
           <Avatar>
-            <AvatarImage alt="" className="grayscale" src={person.avatar} />
-            <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
+            <AvatarFallback>{person.initials}</AvatarFallback>
           </Avatar>
         </ItemMedia>
         <ItemContent className="gap-1">
-          <ItemTitle>{person.username}</ItemTitle>
+          <ItemTitle>{person.name}</ItemTitle>
           <ItemDescription>{person.email}</ItemDescription>
         </ItemContent>
         <ItemActions>
           <Button
-            aria-label={`Add ${person.username}`}
+            aria-label={`Add ${person.name}`}
             className="rounded-full"
             size="icon"
             variant="ghost"

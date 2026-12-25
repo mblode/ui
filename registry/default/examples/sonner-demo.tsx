@@ -6,16 +6,16 @@ import { Button } from "@/registry/default/ui/button";
 export const SonnerDemo = () => (
   <Button
     onClick={() =>
-      toast("Event has been created", {
+      toast("Invoice 1042 archived", {
         action: {
           label: "Undo",
-          onClick: () => console.log("Undo"),
+          onClick: () => toast("Invoice 1042 is back in your list"),
         },
-        description: "Sunday, December 03, 2023 at 9:00 AM",
+        description: "You can restore it from Archive at any time.",
       })
     }
     variant="outline"
   >
-    Show Toast
+    Archive invoice
   </Button>
 );

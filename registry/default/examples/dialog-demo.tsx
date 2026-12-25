@@ -1,3 +1,8 @@
+"use client";
+
+import { useState } from "react";
+import type { FormEvent } from "react";
+
 import { Button } from "@/registry/default/ui/button";
 import {
   Dialog,
@@ -9,36 +14,51 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/default/ui/dialog";
-import { Field, FieldGroup } from "@/registry/default/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/registry/default/ui/field";
 import { Input } from "@/registry/default/ui/input";
-import { Label } from "@/registry/default/ui/label";
 
-export const DialogDemo = () => (
-  <Dialog>
-    <form>
-      <DialogTrigger render={<Button variant="outline" />}>Open Dialog</DialogTrigger>
-      <DialogContent className="sm:max-w-sm">
-        <DialogHeader>
-          <DialogTitle>Edit profile</DialogTitle>
-          <DialogDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
-          </DialogDescription>
-        </DialogHeader>
-        <FieldGroup>
-          <Field>
-            <Label htmlFor="name-1">Name</Label>
-            <Input defaultValue="Pedro Duarte" id="name-1" name="name" />
-          </Field>
-          <Field>
-            <Label htmlFor="username-1">Username</Label>
-            <Input defaultValue="@peduarte" id="username-1" name="username" />
-          </Field>
-        </FieldGroup>
-        <DialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-          <Button type="submit">Save changes</Button>
-        </DialogFooter>
-      </DialogContent>
-    </form>
-  </Dialog>
-);
+export const DialogDemo = () => {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("Northwind redesign");
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setName(String(new FormData(event.currentTarget).get("project")));
+    setOpen(false);
+  };
+
+  return (
+    <div className="flex w-full max-w-sm items-center justify-between gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+      <div className="min-w-0 truncate font-medium text-sm">{name}</div>
+      <Dialog onOpenChange={setOpen} open={open}>
+        <DialogTrigger render={<Button size="sm" variant="outline" />}>Rename</DialogTrigger>
+        <DialogContent className="sm:max-w-sm">
+          {/* The form sits inside the content. Around the trigger it would be left
+              behind when the dialog portals, and Save would submit nothing. */}
+          <form className="grid gap-6" onSubmit={handleSubmit}>
+            <DialogHeader>
+              <DialogTitle>Rename project</DialogTitle>
+              <DialogDescription>Links to the project keep working.</DialogDescription>
+            </DialogHeader>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="project-name">Project name</FieldLabel>
+                <Input
+                  autoComplete="off"
+                  defaultValue={name}
+                  id="project-name"
+                  name="project"
+                  required
+                />
+              </Field>
+            </FieldGroup>
+            <DialogFooter>
+              <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+              <Button type="submit">Save</Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};

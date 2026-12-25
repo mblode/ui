@@ -3,28 +3,25 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/registry/default/ui/select";
 
 const items = [
-  { label: "Select a fruit", value: null },
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
-  { label: "Grapes", value: "grapes" },
-  { label: "Pineapple", value: "pineapple" },
+  { label: "Due on receipt", value: "0" },
+  { label: "Due in 7 days", value: "7" },
+  { label: "Due in 14 days", value: "14" },
+  { label: "Due in 30 days", value: "30" },
+  { label: "Due in 60 days", value: "60" },
 ];
 
 export const SelectDemo = () => (
-  <Select items={items}>
-    <SelectTrigger aria-label="Fruit" className="w-full max-w-48">
+  <Select defaultValue="14" items={items}>
+    <SelectTrigger aria-label="Payment terms" className="w-full max-w-56">
       <SelectValue />
     </SelectTrigger>
     <SelectContent>
       <SelectGroup>
-        <SelectLabel>Fruits</SelectLabel>
         {items.map((item) => (
           <SelectItem key={item.value} value={item.value}>
             {item.label}

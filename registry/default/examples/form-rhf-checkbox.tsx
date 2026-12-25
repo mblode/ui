@@ -121,7 +121,7 @@ export default function FormRhfCheckbox() {
                   <FieldSet data-invalid={fieldState.invalid}>
                     <FieldLegend variant="label">Tasks</FieldLegend>
                     <FieldDescription>
-                      Get notified when tasks you&apos;ve created have updates.
+                      Get notified when tasks you’ve created have updates.
                     </FieldDescription>
                     <FieldGroup data-slot="checkbox-group">
                       {tasks.map((task) => (

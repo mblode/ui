@@ -106,7 +106,7 @@ const CountrySelect = ({
       </PopoverTrigger>
       <PopoverContent className="w-[300px] p-0">
         <Command>
-          <CommandInput aria-label="Search country" placeholder="Search country..." />
+          <CommandInput aria-label="Search country" placeholder="Search country…" />
           <CommandList className="max-h-72" onWheel={(event) => event.stopPropagation()}>
             <CommandEmpty>No country found.</CommandEmpty>
             <CommandGroup>

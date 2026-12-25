@@ -177,7 +177,7 @@ export default function FormTanstackComplex() {
                   <FieldSet>
                     <FieldLegend>Add-ons</FieldLegend>
                     <FieldDescription>
-                      Select additional features you&apos;d like to include.
+                      Select additional features you’d like to include.
                     </FieldDescription>
                     <FieldGroup data-slot="checkbox-group">
                       {addons.map((addon) => (

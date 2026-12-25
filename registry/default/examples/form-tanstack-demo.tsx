@@ -121,7 +121,7 @@ export default function BugReportForm() {
                         name={field.name}
                         onBlur={field.handleBlur}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        placeholder="I'm having an issue with the login button on mobile."
+                        placeholder="I’m having an issue with the login button on mobile."
                         rows={6}
                         value={field.state.value}
                       />

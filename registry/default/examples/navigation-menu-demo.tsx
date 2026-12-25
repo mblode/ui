@@ -1,8 +1,9 @@
 "use client";
 
-import { CircleAlertIcon, CircleCheckIcon, CircleDashedIcon } from "blode-icons-react";
+import { BookIcon, ClockIcon, FileTextIcon, FolderIcon, MailIcon } from "blode-icons-react";
 import Link from "next/link";
-import type * as React from "react";
+import type { ReactNode } from "react";
+
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -13,55 +14,29 @@ import {
   navigationMenuTriggerStyle,
 } from "@/registry/default/ui/navigation-menu";
 
-const components: { title: string; href: string; description: string }[] = [
-  {
-    description:
-      "A modal dialog that interrupts the user with important content and expects a response.",
-    href: "/docs/primitives/alert-dialog",
-    title: "Alert Dialog",
-  },
-  {
-    description: "For sighted users to preview content available behind a link.",
-    href: "/docs/primitives/hover-card",
-    title: "Hover Card",
-  },
-  {
-    description:
-      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
-    href: "/docs/primitives/progress",
-    title: "Progress",
-  },
-  {
-    description: "Visually or semantically separates content.",
-    href: "/docs/primitives/scroll-area",
-    title: "Scroll-area",
-  },
-  {
-    description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
-    href: "/docs/primitives/tabs",
-    title: "Tabs",
-  },
-  {
-    description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
-    href: "/docs/primitives/tooltip",
-    title: "Tooltip",
-  },
+const products = [
+  { description: "Files, feedback and approvals in one place.", title: "Projects" },
+  { description: "Log hours from the work itself.", title: "Time tracking" },
+  { description: "Turn hours into an invoice and get paid.", title: "Invoicing" },
+  { description: "See which projects make money.", title: "Reports" },
 ];
 
-const ListItem = ({
-  title,
-  children,
-  href,
-  ...props
-}: React.ComponentPropsWithoutRef<"li"> & { href: string }) => (
-  <li {...props}>
-    <NavigationMenuLink render={<Link href={href} />}>
-      <div className="flex flex-col gap-1 text-sm">
-        <div className="font-medium leading-none">{title}</div>
-        <div className="line-clamp-2 text-muted-foreground">{children}</div>
+const ProductLink = ({ children, title }: { children: ReactNode; title: string }) => (
+  <li>
+    <NavigationMenuLink render={<Link href="#" />}>
+      <div className="flex flex-col gap-1">
+        <div className="font-medium">{title}</div>
+        <div className="text-muted-foreground">{children}</div>
       </div>
+    </NavigationMenuLink>
+  </li>
+);
+
+const ResourceLink = ({ children, icon }: { children: ReactNode; icon: ReactNode }) => (
+  <li>
+    <NavigationMenuLink render={<Link href="#" />}>
+      {icon}
+      {children}
     </NavigationMenuLink>
   </li>
 );
@@ -71,66 +46,32 @@ export default function NavigationMenuDemo() {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Getting Started</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Product</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="w-96">
-              <ListItem href="/docs" title="Introduction">
-                Re-usable components built with Tailwind CSS.
-              </ListItem>
-              <ListItem href="/docs/installation" title="Installation">
-                How to install dependencies and structure your app.
-              </ListItem>
-              <ListItem href="/docs/primitives/typography" title="Typography">
-                Styles for headings, paragraphs, lists...etc
-              </ListItem>
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        <NavigationMenuItem className="hidden md:flex">
-          <NavigationMenuTrigger>Components</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-              {components.map((component) => (
-                <ListItem href={component.href} key={component.title} title={component.title}>
-                  {component.description}
-                </ListItem>
+            <ul className="grid w-72 gap-1 md:w-[30rem] md:grid-cols-2">
+              {products.map(({ description, title }) => (
+                <ProductLink key={title} title={title}>
+                  {description}
+                </ProductLink>
               ))}
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-[200px]">
-              <li>
-                <NavigationMenuLink
-                  render={<Link className="flex-row items-center gap-2" href="#" />}
-                >
-                  <CircleAlertIcon />
-                  Backlog
-                </NavigationMenuLink>
-                <NavigationMenuLink
-                  render={<Link className="flex-row items-center gap-2" href="#" />}
-                >
-                  <CircleDashedIcon />
-                  To Do
-                </NavigationMenuLink>
-                <NavigationMenuLink
-                  render={<Link className="flex-row items-center gap-2" href="#" />}
-                >
-                  <CircleCheckIcon />
-                  Done
-                </NavigationMenuLink>
-              </li>
+            <ul className="grid w-52">
+              <ResourceLink icon={<BookIcon />}>Guides</ResourceLink>
+              <ResourceLink icon={<FolderIcon />}>Templates</ResourceLink>
+              <ResourceLink icon={<ClockIcon />}>What’s new</ResourceLink>
+              <ResourceLink icon={<FileTextIcon />}>API reference</ResourceLink>
+              <ResourceLink icon={<MailIcon />}>Contact support</ResourceLink>
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink
-            className={navigationMenuTriggerStyle()}
-            render={<Link href="/docs" />}
-          >
-            Docs
+          <NavigationMenuLink className={navigationMenuTriggerStyle()} render={<Link href="#" />}>
+            Pricing
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>

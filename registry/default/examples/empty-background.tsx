@@ -17,7 +17,7 @@ export const EmptyMuted = () => (
       </EmptyMedia>
       <EmptyTitle>No Notifications</EmptyTitle>
       <EmptyDescription className="max-w-xs text-pretty">
-        You&apos;re all caught up. New notifications will appear here.
+        You’re all caught up. New notifications will appear here.
       </EmptyDescription>
     </EmptyHeader>
     <EmptyContent>

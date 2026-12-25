@@ -15,7 +15,7 @@ export default function AlertDemo() {
         <CircleInfoIcon />
         <AlertTitle>New feature available</AlertTitle>
         <AlertDescription>
-          We&apos;ve added dark mode support. You can enable it in your account settings.
+          We’ve added dark mode support. You can enable it in your account settings.
         </AlertDescription>
       </Alert>
     </div>

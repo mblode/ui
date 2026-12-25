@@ -10,21 +10,34 @@ import { Input } from "@/registry/default/ui/input";
 
 export default function FieldDemo() {
   return (
-    <div className="w-full max-w-md">
-      <form>
+    <form className="w-full max-w-md">
+      <FieldSet>
+        <FieldLegend>Bill to</FieldLegend>
+        <FieldDescription>Printed at the top of every invoice for this client.</FieldDescription>
         <FieldGroup>
-          <FieldSet>
-            <FieldLegend>Payment Method</FieldLegend>
-            <FieldDescription>All transactions are secure and encrypted</FieldDescription>
-            <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="checkout-7j9-card-name-43j">Name on Card</FieldLabel>
-                <Input id="checkout-7j9-card-name-43j" placeholder="Evil Rabbit" required />
-              </Field>
-            </FieldGroup>
-          </FieldSet>
+          <Field>
+            <FieldLabel htmlFor="bill-to-company">Company</FieldLabel>
+            <Input
+              autoComplete="organization"
+              defaultValue="Northwind"
+              id="bill-to-company"
+              name="company"
+              required
+            />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="bill-to-email">Accounts email</FieldLabel>
+            <Input
+              autoComplete="email"
+              id="bill-to-email"
+              name="email"
+              placeholder="accounts@northwind.com"
+              type="email"
+            />
+            <FieldDescription>Reminders go here too.</FieldDescription>
+          </Field>
         </FieldGroup>
-      </form>
-    </div>
+      </FieldSet>
+    </form>
   );
 }

@@ -12,13 +12,13 @@ export default function InputGroupLabel() {
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
-        <InputGroupInput id="email" placeholder="shadcn" />
+        <InputGroupInput id="email" placeholder="ada" />
         <InputGroupAddon>
           <Label htmlFor="email">@</Label>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput id="email-2" placeholder="shadcn@vercel.com" />
+        <InputGroupInput id="email-2" placeholder="ada@northwind.com" />
         <InputGroupAddon align="block-start">
           <Label className="text-foreground" htmlFor="email-2">
             Email
@@ -37,7 +37,7 @@ export default function InputGroupLabel() {
               <CircleInfoIcon />
             </TooltipTrigger>
             <TooltipContent>
-              <p>We&apos;ll use this to send you notifications</p>
+              <p>We’ll use this to send you notifications</p>
             </TooltipContent>
           </Tooltip>
         </InputGroupAddon>

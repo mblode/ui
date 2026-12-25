@@ -16,7 +16,7 @@ const Switch = ({ className, ...props }: React.ComponentProps<typeof SwitchPrimi
   >
     <SwitchPrimitive.Thumb
       className={cn(
-        "pointer-events-none block size-[18px] rounded-full bg-card shadow-lg ring-0 transition-transform data-checked:translate-x-[21px] data-unchecked:translate-x-[3px] dark:bg-card-foreground",
+        "pointer-events-none block size-[18px] rounded-full bg-card shadow-sm ring-0 transition-transform data-checked:translate-x-[21px] data-unchecked:translate-x-[3px] dark:bg-card-foreground",
       )}
       data-slot="switch-thumb"
     />

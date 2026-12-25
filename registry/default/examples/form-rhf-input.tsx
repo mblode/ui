@@ -76,7 +76,7 @@ export default function FormRhfInput() {
                     aria-invalid={fieldState.invalid}
                     autoComplete="username"
                     id="form-rhf-input-username"
-                    placeholder="shadcn"
+                    placeholder="ada-whitfield"
                   />
                   <FieldDescription>
                     This is your public display name. Must be between 3 and 10 characters. Must only

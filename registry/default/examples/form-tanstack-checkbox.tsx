@@ -134,7 +134,7 @@ export default function FormTanstackCheckbox() {
                     <FieldSet data-invalid={isInvalid}>
                       <FieldLegend variant="label">Tasks</FieldLegend>
                       <FieldDescription>
-                        Get notified when tasks you&apos;ve created have updates.
+                        Get notified when tasks you’ve created have updates.
                       </FieldDescription>
                       <FieldGroup data-slot="checkbox-group">
                         {tasks.map((task) => (

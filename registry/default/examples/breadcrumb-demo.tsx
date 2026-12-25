@@ -22,7 +22,7 @@ export const BreadcrumbDemo = () => (
     <BreadcrumbList>
       <BreadcrumbItem>
         <BreadcrumbLink asChild>
-          <Link href="#">Home</Link>
+          <Link href="#">Projects</Link>
         </BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
@@ -31,14 +31,13 @@ export const BreadcrumbDemo = () => (
           <DropdownMenuTrigger asChild>
             <Button size="icon-sm" variant="ghost">
               <BreadcrumbEllipsis />
-              <span className="sr-only">Toggle menu</span>
+              <span className="sr-only">Show hidden folders</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
             <DropdownMenuGroup>
-              <DropdownMenuItem>Documentation</DropdownMenuItem>
-              <DropdownMenuItem>Themes</DropdownMenuItem>
-              <DropdownMenuItem>GitHub</DropdownMenuItem>
+              <DropdownMenuItem>Client work</DropdownMenuItem>
+              <DropdownMenuItem>Active</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -46,12 +45,12 @@ export const BreadcrumbDemo = () => (
       <BreadcrumbSeparator />
       <BreadcrumbItem>
         <BreadcrumbLink asChild>
-          <Link href="#">Components</Link>
+          <Link href="#">Northwind redesign</Link>
         </BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        <BreadcrumbPage>Sitemap</BreadcrumbPage>
       </BreadcrumbItem>
     </BreadcrumbList>
   </Breadcrumb>

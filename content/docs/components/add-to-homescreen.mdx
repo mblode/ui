@@ -70,7 +70,7 @@ There is no browser API that tells you how to install a web app, so the componen
 
 Three tiers, resolved in order.
 
-**1. The browser's own prompt.** On Chromium, `beforeinstallprompt` offers a real one-tap install, so the sheet shows an **Install** button and no instructions. It only fires if your site meets Chromium's install criteria, which [still require a service worker with a fetch handler](https://developer.chrome.com/blog/update-install-criteria); a manifest alone is not enough. The event is [non-standard and Chromium-only](https://developer.mozilla.org/en-US/docs/Web/API/BeforeInstallPromptEvent), so treat it as an enhancement, never the plan.
+**1. The browser’s own prompt.** On Chromium, `beforeinstallprompt` offers a real one-tap install, so the sheet shows an **Install** button and no instructions. It only fires if your site meets Chromium’s install criteria, which [still require a service worker with a fetch handler](https://developer.chrome.com/blog/update-install-criteria); a manifest alone is not enough. The event is [non-standard and Chromium-only](https://developer.mozilla.org/en-US/docs/Web/API/BeforeInstallPromptEvent), so treat it as an enhancement, never the plan.
 
 **2. Written instructions**, for everything that can be installed by hand.
 
@@ -89,7 +89,7 @@ Three tiers, resolved in order.
 
 ## Arrows
 
-An arrow is drawn only where the control's position is knowable. iOS Chrome keeps Share beside an address bar [the reader can move to either end](https://support.google.com/chrome/answer/14181646), so that recipe names the landmark and draws nothing.
+An arrow is drawn only where the control’s position is knowable. iOS Chrome keeps Share beside an address bar [the reader can move to either end](https://support.google.com/chrome/answer/14181646), so that recipe names the landmark and draws nothing.
 
 `showArrow` can only remove an arrow. It cannot add one where the position is unknown, so the component cannot be configured into pointing at the wrong place.
 
@@ -122,6 +122,6 @@ Anything the component cannot place falls through to a short explanation and the
 
 ## Accessibility
 
-The instructions are a real `<ol>`, so a screen reader announces the step count and position. The step glyphs and the arrow are `aria-hidden`, and the numbers are decorative: each step's text carries the whole instruction on its own.
+The instructions are a real `<ol>`, so a screen reader announces the step count and position. The step glyphs and the arrow are `aria-hidden`, and the numbers are decorative: each step’s text carries the whole instruction on its own.
 
-Focus trapping, `Escape`, and the labelled dialog come from the underlying sheet. The arrow's bounce is a CSS animation, already covered by the global reduced-motion rule in `@blode/ui`.
+Focus trapping, `Escape`, and the labelled dialog come from the underlying sheet. The arrow’s bounce is a CSS animation, already covered by the global reduced-motion rule in `@blode/ui`.

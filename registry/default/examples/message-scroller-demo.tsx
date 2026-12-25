@@ -25,7 +25,7 @@ const initialMessages: ChatMessage[] = [
   {
     id: "m-2",
     role: "assistant",
-    text: "It only moves when you ask it to. If you're at the live edge it follows the reply, and the moment you scroll away it holds your place.",
+    text: "It only moves when you ask it to. If you’re at the live edge it follows the reply, and the moment you scroll away it holds your place.",
   },
   { id: "m-3", role: "user", text: "Show me what streaming looks like." },
 ];

@@ -36,7 +36,7 @@ const AvatarImage = ({ className, ...props }: AvatarPrimitive.Image.Props) => (
 const AvatarFallback = ({ className, ...props }: AvatarPrimitive.Fallback.Props) => (
   <AvatarPrimitive.Fallback
     className={cn(
-      "absolute inset-0 flex size-full items-center justify-center rounded-full bg-muted text-muted-foreground text-sm transition-opacity data-[ending-style]:opacity-0 group-data-[size=sm]/avatar:text-xs",
+      "absolute inset-0 flex size-full items-center justify-center rounded-full bg-muted font-medium text-muted-foreground text-xs transition-opacity data-[ending-style]:opacity-0 group-data-[size=lg]/avatar:text-sm",
       className,
     )}
     data-slot="avatar-fallback"
@@ -61,7 +61,7 @@ const AvatarBadge = ({ className, ...props }: React.ComponentProps<"span">) => (
 const AvatarGroup = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div
     className={cn(
-      "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
+      "group/avatar-group flex -space-x-1 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
       className,
     )}
     data-slot="avatar-group"
@@ -72,7 +72,7 @@ const AvatarGroup = ({ className, ...props }: React.ComponentProps<"div">) => (
 const AvatarGroupCount = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div
     className={cn(
-      "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground text-sm ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+      "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground text-xs ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
       className,
     )}
     data-slot="avatar-group-count"

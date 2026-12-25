@@ -21,13 +21,13 @@ npm install tailwindcss-animate class-variance-authority cn
 
 ### Add icon library
 
-If you're using the `default` style, install `blode-icons-react`:
+If you’re using the `default` style, install `blode-icons-react`:
 
 ```bash
 npm install blode-icons-react
 ```
 
-If you're using the `new-york` style, install `blode-icons-react`:
+If you’re using the `new-york` style, install `blode-icons-react`:
 
 ```bash
 npm install blode-icons-react
@@ -50,11 +50,11 @@ I use the `@` alias. This is how I configure it in tsconfig.json:
 
 The `@` alias is a preference. You can use other aliases if you want.
 
-**If you use a different alias such as ~, you'll need to update import statements when adding components.**
+**If you use a different alias such as ~, you’ll need to update import statements when adding components.**
 
 ### Configure tailwind.config.js
 
-Here's what my `tailwind.config.js` file looks like:
+Here’s what my `tailwind.config.js` file looks like:
 
 ```js title="tailwind.config.js"
 const { fontFamily } = require("tailwindcss/defaultTheme");
@@ -227,7 +227,7 @@ Add the following to your styles/globals.css file. You can learn more about usin
 
 ### Add a cn helper
 
-I use a `cn` helper to make it easier to conditionally add Tailwind CSS classes. Here's how I define it in `lib/utils.ts`:
+I use a `cn` helper to make it easier to conditionally add Tailwind CSS classes. Here’s how I define it in `lib/utils.ts`:
 
 ```ts title="lib/utils.ts"
 export { cn } from "cn";
@@ -236,7 +236,7 @@ export { cn } from "cn";
 [`cn`](https://github.com/shadcn-ui/cn) does the conditional joining and the Tailwind conflict
 resolution in one function, so it replaces `clsx` and `tailwind-merge`.
 
-### That's it
+### That’s it
 
 You can now start adding components to your project.
 

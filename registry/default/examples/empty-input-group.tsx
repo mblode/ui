@@ -15,13 +15,12 @@ export default function EmptyInputGroup() {
       <EmptyHeader>
         <EmptyTitle>404 - Not Found</EmptyTitle>
         <EmptyDescription>
-          The page you&apos;re looking for doesn&apos;t exist. Try searching for what you need
-          below.
+          The page you’re looking for doesn’t exist. Try searching for what you need below.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <InputGroup className="sm:w-3/4">
-          <InputGroupInput aria-label="Search pages" placeholder="Try searching for pages..." />
+          <InputGroupInput aria-label="Search pages" placeholder="Try searching for pages…" />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
