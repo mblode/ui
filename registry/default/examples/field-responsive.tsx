@@ -15,17 +15,17 @@ export const FieldResponsive = () => (
     <form>
       <FieldSet>
         <FieldLegend>Profile</FieldLegend>
-        <FieldDescription>Fill in your profile information.</FieldDescription>
+        <FieldDescription>Shown next to your comments.</FieldDescription>
         <FieldGroup>
           <Field orientation="responsive">
             <FieldContent>
               <FieldLabel htmlFor="name">Name</FieldLabel>
-              <FieldDescription>Provide your full name for identification</FieldDescription>
+              <FieldDescription>As you’d like clients to see it</FieldDescription>
             </FieldContent>
-            <Input id="name" placeholder="Evil Rabbit" required />
+            <Input id="name" placeholder="Ada Whitfield" required />
           </Field>
           <Field orientation="responsive">
-            <Button type="submit">Submit</Button>
+            <Button type="submit">Save</Button>
             <Button type="button" variant="outline">
               Cancel
             </Button>

@@ -30,11 +30,11 @@ const ProfileForm = ({ className }: React.ComponentProps<"form">) => (
   <form className={cn("grid items-start gap-6", className)}>
     <div className="grid gap-3">
       <Label htmlFor="email">Email</Label>
-      <Input defaultValue="shadcn@example.com" id="email" type="email" />
+      <Input defaultValue="ada@northwind.com" id="email" type="email" />
     </div>
     <div className="grid gap-3">
       <Label htmlFor="username">Username</Label>
-      <Input defaultValue="@shadcn" id="username" />
+      <Input defaultValue="@ada" id="username" />
     </div>
     <Button type="submit">Save changes</Button>
   </form>
@@ -51,9 +51,7 @@ export const DrawerDialogDemo = () => {
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
-            <DialogDescription>
-              Make changes to your profile here. Click save when you&apos;re done.
-            </DialogDescription>
+            <DialogDescription>Shown next to your comments and approvals.</DialogDescription>
           </DialogHeader>
           <ProfileForm />
         </DialogContent>
@@ -69,9 +67,7 @@ export const DrawerDialogDemo = () => {
       <DrawerContent>
         <DrawerHeader className="text-left">
           <DrawerTitle>Edit profile</DrawerTitle>
-          <DrawerDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
-          </DrawerDescription>
+          <DrawerDescription>Shown next to your comments and approvals.</DrawerDescription>
         </DrawerHeader>
         <ProfileForm className="px-4" />
         <DrawerFooter className="pt-2">

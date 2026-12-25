@@ -207,7 +207,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "breadcrumb-demo",
-    registryDependencies: ["breadcrumb"],
+    registryDependencies: ["breadcrumb", "button", "dropdown-menu"],
     type: "registry:example",
   },
   {
@@ -439,7 +439,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "button-group-nested",
-    registryDependencies: ["button-group"],
+    registryDependencies: ["button-group", "button", "input-group", "tooltip"],
     type: "registry:example",
   },
   {
@@ -483,7 +483,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "button-group-input",
-    registryDependencies: ["button-group"],
+    registryDependencies: ["button-group", "button", "input"],
     type: "registry:example",
   },
   {
@@ -516,7 +516,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "button-group-popover",
-    registryDependencies: ["button-group"],
+    registryDependencies: ["button-group", "button", "field", "popover", "textarea"],
     type: "registry:example",
   },
   {
@@ -527,7 +527,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "button-group-input-group",
-    registryDependencies: ["button-group"],
+    registryDependencies: ["button-group", "button", "input-group", "tooltip"],
     type: "registry:example",
   },
   {
@@ -560,7 +560,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "card-demo",
-    registryDependencies: ["card", "button", "switch"],
+    registryDependencies: ["card", "button", "badge"],
     type: "registry:example",
   },
   {
@@ -648,7 +648,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "checkbox-demo",
-    registryDependencies: ["checkbox"],
+    registryDependencies: ["checkbox", "field"],
     type: "registry:example",
   },
   {
@@ -780,7 +780,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "combobox-popover",
-    registryDependencies: ["combobox", "popover"],
+    registryDependencies: ["popover", "button", "command"],
     type: "registry:example",
   },
   {
@@ -791,7 +791,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "combobox-responsive",
-    registryDependencies: ["combobox", "popover", "drawer"],
+    registryDependencies: ["popover", "drawer", "button", "command"],
     type: "registry:example",
   },
   {
@@ -813,7 +813,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "command-dialog",
-    registryDependencies: ["command", "dialog"],
+    registryDependencies: ["command"],
     type: "registry:example",
   },
   {
@@ -846,7 +846,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "data-table-demo",
-    registryDependencies: ["data-table"],
+    registryDependencies: ["button", "checkbox", "dropdown-menu", "input", "table"],
     type: "registry:example",
   },
   {
@@ -905,7 +905,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "dialog-demo",
-    registryDependencies: ["dialog"],
+    registryDependencies: ["dialog", "button", "field", "input"],
     type: "registry:example",
   },
   {
@@ -916,7 +916,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "dialog-close-button",
-    registryDependencies: ["dialog", "button"],
+    registryDependencies: ["dialog", "button", "input", "label"],
     type: "registry:example",
   },
   {
@@ -927,7 +927,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "drawer-demo",
-    registryDependencies: ["drawer"],
+    registryDependencies: ["drawer", "button"],
     type: "registry:example",
   },
   {
@@ -993,7 +993,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "empty-input-group",
-    registryDependencies: ["empty", "button", "input"],
+    registryDependencies: ["empty", "input-group", "kbd"],
     type: "registry:example",
   },
   {
@@ -1015,7 +1015,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "empty-background",
-    registryDependencies: ["empty"],
+    registryDependencies: ["empty", "button"],
     type: "registry:example",
   },
   {
@@ -1026,7 +1026,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "field-demo",
-    registryDependencies: ["field"],
+    registryDependencies: ["field", "input"],
     type: "registry:example",
   },
   {
@@ -1048,7 +1048,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "field-textarea",
-    registryDependencies: ["field"],
+    registryDependencies: ["field", "textarea"],
     type: "registry:example",
   },
   {
@@ -1136,7 +1136,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "field-group",
-    registryDependencies: ["field"],
+    registryDependencies: ["field", "checkbox"],
     type: "registry:example",
   },
   {
@@ -1147,7 +1147,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "field-responsive",
-    registryDependencies: ["field"],
+    registryDependencies: ["field", "button", "input"],
     type: "registry:example",
   },
   {
@@ -1424,7 +1424,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "drawer-dialog",
-    registryDependencies: ["drawer", "dialog"],
+    registryDependencies: ["drawer", "dialog", "button", "input", "label"],
     type: "registry:example",
   },
   {
@@ -1435,7 +1435,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "dropdown-menu-demo",
-    registryDependencies: ["dropdown-menu"],
+    registryDependencies: ["dropdown-menu", "button"],
     type: "registry:example",
   },
   {
@@ -1468,7 +1468,15 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "dropdown-menu-dialog",
-    registryDependencies: ["dropdown-menu", "dialog", "button", "input", "label"],
+    registryDependencies: [
+      "dropdown-menu",
+      "dialog",
+      "button",
+      "input",
+      "label",
+      "field",
+      "textarea",
+    ],
     type: "registry:example",
   },
   {
@@ -1479,7 +1487,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "hover-card-demo",
-    registryDependencies: ["hover-card"],
+    registryDependencies: ["hover-card", "avatar"],
     type: "registry:example",
   },
   {
@@ -1512,7 +1520,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "input-demo",
-    registryDependencies: ["input"],
+    registryDependencies: ["input", "field"],
     type: "registry:example",
   },
   {
@@ -1556,7 +1564,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "input-with-label",
-    registryDependencies: ["input", "button", "label"],
+    registryDependencies: ["label", "input-group", "tooltip"],
     type: "registry:example",
   },
   {
@@ -1589,7 +1597,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "input-group-label",
-    registryDependencies: ["input-group", "label"],
+    registryDependencies: ["input-group", "label", "tooltip"],
     type: "registry:example",
   },
   {
@@ -1622,7 +1630,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "input-group-button",
-    registryDependencies: ["input-group"],
+    registryDependencies: ["input-group", "popover"],
     type: "registry:example",
   },
   {
@@ -1688,7 +1696,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "input-group-custom",
-    registryDependencies: ["input-group", "badge", "progress", "dropdown-menu", "tooltip"],
+    registryDependencies: ["input-group"],
     type: "registry:example",
   },
   {
@@ -1743,7 +1751,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "item-demo",
-    registryDependencies: ["item"],
+    registryDependencies: ["item", "button"],
     type: "registry:example",
   },
   {
@@ -1798,7 +1806,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "item-avatar",
-    registryDependencies: ["item"],
+    registryDependencies: ["item", "avatar", "button"],
     type: "registry:example",
   },
   {
@@ -1809,7 +1817,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "item-group",
-    registryDependencies: ["item"],
+    registryDependencies: ["item", "avatar", "button"],
     type: "registry:example",
   },
   {
@@ -1831,7 +1839,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "item-dropdown",
-    registryDependencies: ["item"],
+    registryDependencies: ["item", "avatar", "button", "dropdown-menu"],
     type: "registry:example",
   },
   {
@@ -1875,7 +1883,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "kbd-input-group",
-    registryDependencies: ["kbd", "input", "button", "label"],
+    registryDependencies: ["kbd", "input-group"],
     type: "registry:example",
   },
   {
@@ -1908,7 +1916,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "label-demo",
-    registryDependencies: ["label"],
+    registryDependencies: ["label", "checkbox"],
     type: "registry:example",
   },
   {
@@ -2029,7 +2037,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "popover-demo",
-    registryDependencies: ["popover"],
+    registryDependencies: ["popover", "button", "field", "input"],
     type: "registry:example",
   },
   {
@@ -2062,7 +2070,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "radio-group-demo",
-    registryDependencies: ["radio-group"],
+    registryDependencies: ["radio-group", "label"],
     type: "registry:example",
   },
   {
@@ -2260,7 +2268,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "sheet-demo",
-    registryDependencies: ["sheet"],
+    registryDependencies: ["sheet", "button", "field", "input", "textarea"],
     type: "registry:example",
   },
   {
@@ -2271,7 +2279,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "sheet-side",
-    registryDependencies: ["sheet"],
+    registryDependencies: ["sheet", "button"],
     type: "registry:example",
   },
   {
@@ -2315,7 +2323,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "sonner-demo",
-    registryDependencies: ["sonner"],
+    registryDependencies: ["button"],
     type: "registry:example",
   },
   {
@@ -2326,7 +2334,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "sonner-types",
-    registryDependencies: ["sonner"],
+    registryDependencies: ["button"],
     type: "registry:example",
   },
   {
@@ -2337,7 +2345,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "spinner-demo",
-    registryDependencies: ["spinner"],
+    registryDependencies: ["spinner", "item"],
     type: "registry:example",
   },
   {
@@ -2348,7 +2356,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "spinner-basic",
-    registryDependencies: ["spinner", "button"],
+    registryDependencies: ["spinner", "item"],
     type: "registry:example",
   },
   {
@@ -2381,7 +2389,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "spinner-input-group",
-    registryDependencies: ["spinner", "button", "input"],
+    registryDependencies: ["spinner", "input-group"],
     type: "registry:example",
   },
   {
@@ -2403,7 +2411,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "spinner-color",
-    registryDependencies: ["spinner"],
+    registryDependencies: ["spinner", "item"],
     type: "registry:example",
   },
   {
@@ -2535,7 +2543,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "switch-demo",
-    registryDependencies: ["switch"],
+    registryDependencies: ["switch", "field"],
     type: "registry:example",
   },
   {
@@ -2546,7 +2554,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "table-demo",
-    registryDependencies: ["table"],
+    registryDependencies: ["table", "status"],
     type: "registry:example",
   },
   {
@@ -2568,7 +2576,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "textarea-demo",
-    registryDependencies: ["textarea"],
+    registryDependencies: ["textarea", "field"],
     type: "registry:example",
   },
   {
@@ -2876,7 +2884,7 @@ export const examples: Registry["items"] = [
       },
     ],
     name: "tooltip-demo",
-    registryDependencies: ["tooltip"],
+    registryDependencies: ["tooltip", "button"],
     type: "registry:example",
   },
   {
@@ -3222,7 +3230,7 @@ export const examples: Registry["items"] = [
   {
     files: [{ path: "examples/bubble-reactions.tsx", type: "registry:example" }],
     name: "bubble-reactions",
-    registryDependencies: ["bubble", "button", "sonner"],
+    registryDependencies: ["bubble", "button"],
     type: "registry:example",
   },
   {

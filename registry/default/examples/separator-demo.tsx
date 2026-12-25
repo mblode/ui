@@ -2,14 +2,18 @@ import { Separator } from "@/registry/default/ui/separator";
 
 export default function SeparatorDemo() {
   return (
-    <div className="flex max-w-sm flex-col gap-4 text-sm">
-      <div className="flex flex-col gap-1.5">
-        <div className="font-medium leading-none">shadcn/ui</div>
-        <div className="text-muted-foreground">The Foundation for your Design System</div>
+    <div className="flex w-full max-w-sm flex-col gap-4 text-sm">
+      <div className="flex flex-col gap-1">
+        <div className="font-medium">Northwind redesign</div>
+        <div className="text-muted-foreground">New site, launching on 2 April</div>
       </div>
       <Separator />
-      <div>
-        A set of beautifully designed components that you can customise, extend, and build on.
+      <div className="flex h-5 items-center gap-4 text-muted-foreground">
+        <span>14 files</span>
+        <Separator orientation="vertical" />
+        <span>3 members</span>
+        <Separator orientation="vertical" />
+        <span>62 hours</span>
       </div>
     </div>
   );

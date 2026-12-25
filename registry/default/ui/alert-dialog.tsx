@@ -41,7 +41,7 @@ const AlertDialogPortal = ({ ...props }: AlertDialogPrimitive.Portal.Props) => (
 const AlertDialogOverlay = ({ className, ...props }: AlertDialogPrimitive.Backdrop.Props) => (
   <AlertDialogPrimitive.Backdrop
     className={cn(
-      "data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 bg-overlay backdrop-blur-[10px] data-closed:animate-out data-open:animate-in duration-200",
+      "fixed inset-0 z-50 bg-overlay backdrop-blur-[10px] transition-opacity duration-200 ease-enter data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-150",
       className,
     )}
     data-slot="alert-dialog-overlay"
@@ -60,7 +60,7 @@ const AlertDialogContent = ({
     <AlertDialogOverlay />
     <AlertDialogPrimitive.Popup
       className={cn(
-        "group/alert-dialog-content data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border bg-background p-6 shadow-lg duration-200 data-[size=sm]:max-w-xs data-closed:animate-out data-open:animate-in overflow-y-auto overscroll-contain data-[size=default]:sm:max-w-lg",
+        "group/alert-dialog-content fixed top-[50%] left-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 p-6 data-[size=sm]:max-w-xs overflow-y-auto overscroll-contain data-[size=default]:sm:max-w-lg rounded-2xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/10 transition-[opacity,scale] duration-200 ease-enter data-starting-style:scale-95 data-ending-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-150",
         className,
       )}
       data-size={size}

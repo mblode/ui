@@ -34,15 +34,14 @@ export default function ChatMessageDemo() {
         What does &ldquo;good design&rdquo; actually mean? Everyone says it, no one defines it.
       </ChatMessage>
       <ChatMessage actions={<MessageActions from="assistant" />} from="assistant">
-        Good design is mostly invisible — you only notice it when it&apos;s missing. It&apos;s less
-        about how something looks and more about how effortlessly it lets you do what you came to
-        do.
+        Good design is mostly invisible: you only notice it when it’s missing. It’s less about how
+        something looks and more about how effortlessly it lets you do what you came to do.
       </ChatMessage>
       <ChatMessage actions={<MessageActions from="user" />} from="user" time="Wednesday 6:07 PM">
         So function over form?
       </ChatMessage>
       <ChatMessage actions={<MessageActions from="assistant" />} from="assistant">
-        Not quite. Form is part of function — something that feels good to use is, in a real sense,
+        Not quite. Form is part of function. Something that feels good to use is, in a real sense,
         working better. The split between the two is mostly a myth.
       </ChatMessage>
       <ChatMessage actions={<MessageActions from="user" />} from="user" time="Wednesday 6:08 PM">

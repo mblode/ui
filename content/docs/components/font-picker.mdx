@@ -143,7 +143,7 @@ Every state the picker can reach is designed:
 
 ## Previews
 
-Each family renders in its own typeface. Every preview is a `<link>` in `<head>`, so the component loads only what is on screen: an `IntersectionObserver` requests a family's stylesheet as its row scrolls into view (240px ahead of it) and releases it once the row leaves. The number of injected stylesheets therefore tracks the height of the list, not the size of the catalogue, and a row is previewed just as well at position 900 as at position 3. The selected family is always loaded, so the closed input reads in its own typeface too.
+Each family renders in its own typeface. Every preview is a `<link>` in `<head>`, so the component loads only what is on screen: an `IntersectionObserver` requests a family’s stylesheet as its row scrolls into view (240px ahead of it) and releases it once the row leaves. The number of injected stylesheets therefore tracks the height of the list, not the size of the catalogue, and a row is previewed just as well at position 900 as at position 3. The selected family is always loaded, so the closed input reads in its own typeface too.
 
 Injected stylesheets are reference counted, deduplicated across pickers, and released on unmount, so closing one picker cannot pull a stylesheet out from under another.
 

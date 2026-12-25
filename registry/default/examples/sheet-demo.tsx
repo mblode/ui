@@ -1,6 +1,6 @@
 import { Button } from "@/registry/default/ui/button";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/registry/default/ui/field";
 import { Input } from "@/registry/default/ui/input";
-import { Label } from "@/registry/default/ui/label";
 import {
   Sheet,
   SheetClose,
@@ -11,31 +11,37 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/registry/default/ui/sheet";
+import { Textarea } from "@/registry/default/ui/textarea";
 
 export default function SheetDemo() {
   return (
     <Sheet>
-      <SheetTrigger render={<Button variant="outline" />}>Open</SheetTrigger>
+      <SheetTrigger render={<Button variant="outline" />}>Edit invoice 1042</SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>Edit profile</SheetTitle>
+          <SheetTitle>Invoice 1042</SheetTitle>
           <SheetDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
+            Northwind has already seen this. Changes send a new copy.
           </SheetDescription>
         </SheetHeader>
-        <div className="grid flex-1 auto-rows-min gap-6 px-4">
-          <div className="grid gap-3">
-            <Label htmlFor="sheet-demo-name">Name</Label>
-            <Input defaultValue="Pedro Duarte" id="sheet-demo-name" />
-          </div>
-          <div className="grid gap-3">
-            <Label htmlFor="sheet-demo-username">Username</Label>
-            <Input defaultValue="@peduarte" id="sheet-demo-username" />
-          </div>
-        </div>
+        <FieldGroup className="flex-1 overflow-y-auto px-4 py-1">
+          <Field>
+            <FieldLabel htmlFor="invoice-po">Purchase order</FieldLabel>
+            <Input defaultValue="NW-2207" id="invoice-po" name="purchase-order" />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="invoice-note">Note to client</FieldLabel>
+            <Textarea
+              defaultValue="Covers design and build through February."
+              id="invoice-note"
+              name="note"
+            />
+            <FieldDescription>Shown above the total.</FieldDescription>
+          </Field>
+        </FieldGroup>
         <SheetFooter>
-          <Button type="submit">Save changes</Button>
-          <SheetClose render={<Button variant="outline" />}>Close</SheetClose>
+          <Button>Save and resend</Button>
+          <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>

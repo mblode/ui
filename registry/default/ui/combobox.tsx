@@ -107,7 +107,7 @@ const ComboboxContent = ({
     >
       <ComboboxPrimitive.Popup
         className={cn(
-          "data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=inline-end]:slide-in-from-left-2 cn-menu-target group/combobox-content relative flex max-h-(--available-height) w-(--anchor-width) min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-soft ring-1 ring-foreground/10 data-closed:animate-out data-open:animate-in data-closed:duration-75 data-open:duration-100 data-closed:ease-in data-open:ease-out *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none",
+          "cn-menu-target group/combobox-content relative flex max-h-(--available-height) w-(--anchor-width) min-w-(--anchor-width) max-w-(--available-width) flex-col overflow-hidden *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none rounded-xl bg-popover text-popover-foreground shadow-popover ring-1 ring-foreground/10 origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-enter data-starting-style:scale-95 data-ending-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-100 data-instant:transition-none",
           className,
         )}
         data-slot="combobox-content"
@@ -228,7 +228,7 @@ const ComboboxList = ({ className, ...props }: ComboboxPrimitive.List.Props) => 
           {rect && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 ease-out will-change-transform"
+              className="pointer-events-none absolute top-0 left-0 ease-move will-change-transform"
               data-slot="combobox-highlight"
               style={{
                 height: rect.height,
@@ -240,7 +240,7 @@ const ComboboxList = ({ className, ...props }: ComboboxPrimitive.List.Props) => 
             >
               <div
                 className={cn(
-                  "size-full rounded-md bg-accent transition-opacity duration-100 ease-out",
+                  "size-full rounded-lg bg-accent transition-opacity duration-100 ease-enter",
                   visible ? "opacity-100" : "opacity-0",
                 )}
               />
@@ -257,7 +257,7 @@ const ComboboxList = ({ className, ...props }: ComboboxPrimitive.List.Props) => 
 const ComboboxItem = ({ className, children, ...props }: ComboboxPrimitive.Item.Props) => (
   <ComboboxPrimitive.Item
     className={cn(
-      "relative flex w-full cursor-default select-none items-center gap-2 rounded-md py-1.5 pr-8 pl-2 text-sm outline-hidden data-disabled:pointer-events-none data-highlighted:text-accent-foreground data-disabled:opacity-50 not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+      "relative flex w-full cursor-default select-none items-center gap-2 rounded-lg py-1.5 pr-8 pl-2 text-sm outline-hidden data-disabled:pointer-events-none data-highlighted:text-accent-foreground data-disabled:opacity-50 not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
       className,
     )}
     data-slot="combobox-item"
@@ -266,7 +266,7 @@ const ComboboxItem = ({ className, children, ...props }: ComboboxPrimitive.Item.
     {children}
     <ComboboxPrimitive.ItemIndicator
       render={
-        <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center transition-[opacity,transform] duration-100 ease-out data-ending-style:scale-75 data-starting-style:scale-75 data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center transition-[opacity,transform] duration-100 ease-enter data-ending-style:scale-75 data-starting-style:scale-75 data-ending-style:opacity-0 data-starting-style:opacity-0" />
       }
     >
       <CheckIcon className="pointer-events-none" />

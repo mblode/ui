@@ -17,9 +17,9 @@ Requires shadcn ≥ 4.12.0 for the `scroll-fade` and `shimmer` utilities.
 
 ## About
 
-Streaming breaks the simple "append at the bottom and scroll" model. Messages
+Streaming breaks the simple “append at the bottom and scroll” model. Messages
 arrive in chunks while you may still be reading, scrolling, or looking somewhere
-else. The challenge is preserving the reader's place while the conversation
+else. The challenge is preserving the reader’s place while the conversation
 keeps changing. Get it wrong and the experience feels jumpy: people are pulled
 to the bottom, lose context, and have to find their way back.
 
@@ -139,8 +139,8 @@ container.
 
 ### Group Chat
 
-In a group chat, the turn boundary is often a marker like "Rocky joined the
-chat" rather than the user message. Because anchoring is role-independent, you
+In a group chat, the turn boundary is often a marker like “Rocky joined the
+chat” rather than the user message. Because anchoring is role-independent, you
 can mark any row with `scrollAnchor`, including a marker.
 
 <ComponentPreview

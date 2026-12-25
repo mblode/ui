@@ -44,7 +44,7 @@ const AutocompletePopup = ({
 }: React.ComponentProps<typeof AutocompletePrimitive.Popup>) => (
   <AutocompletePrimitive.Popup
     className={cn(
-      "fade-in-80 relative z-50 flex max-h-[250px] flex-col w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) animate-in overflow-hidden rounded-xl border border-border bg-popover p-0 text-popover-foreground shadow-soft",
+      "relative z-50 flex max-h-[250px] flex-col w-(--anchor-width) max-w-(--available-width) overflow-hidden p-0 rounded-xl bg-popover text-popover-foreground shadow-popover ring-1 ring-foreground/10 origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-enter data-starting-style:scale-95 data-ending-style:scale-95 data-starting-style:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-100 data-instant:transition-none",
       className,
     )}
     data-slot="autocomplete-popup"

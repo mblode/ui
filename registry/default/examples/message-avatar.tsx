@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avatar";
+import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
 import { Bubble, BubbleContent, BubbleGroup } from "@/registry/default/ui/bubble";
 import { Message, MessageAvatar, MessageContent } from "@/registry/default/ui/message";
 
@@ -8,8 +8,7 @@ export default function MessageAvatarDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage alt="@avatar" src="https://avatars.githubusercontent.com/u/6880091?v=4" />
-            <AvatarFallback>R</AvatarFallback>
+            <AvatarFallback>BN</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
@@ -21,8 +20,7 @@ export default function MessageAvatarDemo() {
       <Message align="end">
         <MessageAvatar>
           <Avatar>
-            <AvatarImage alt="@avatar" src="https://avatars.githubusercontent.com/u/124599?v=4" />
-            <AvatarFallback>R</AvatarFallback>
+            <AvatarFallback>AW</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
@@ -34,14 +32,13 @@ export default function MessageAvatarDemo() {
       <Message>
         <MessageAvatar>
           <Avatar>
-            <AvatarImage alt="@avatar" src="https://avatars.githubusercontent.com/u/6880091?v=4" />
-            <AvatarFallback>R</AvatarFallback>
+            <AvatarFallback>BN</AvatarFallback>
           </Avatar>
         </MessageAvatar>
         <MessageContent>
           <BubbleGroup>
             <Bubble variant="muted">
-              <BubbleContent>Here&apos;s the error from the logs</BubbleContent>
+              <BubbleContent>Here’s the error from the logs</BubbleContent>
             </Bubble>
             <Bubble variant="muted">
               <BubbleContent>

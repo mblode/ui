@@ -7,39 +7,34 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldTitle,
+  FieldLegend,
+  FieldSet,
 } from "@/registry/default/ui/field";
-import { Label } from "@/registry/default/ui/label";
 
 export default function CheckboxDemo() {
   return (
-    <FieldGroup className="max-w-sm">
-      <Field orientation="horizontal">
-        <Checkbox id="terms-checkbox" name="terms-checkbox" />
-        <Label htmlFor="terms-checkbox">Accept terms and conditions</Label>
-      </Field>
-      <Field orientation="horizontal">
-        <Checkbox defaultChecked id="terms-checkbox-2" name="terms-checkbox-2" />
-        <FieldContent>
-          <FieldLabel htmlFor="terms-checkbox-2">Accept terms and conditions</FieldLabel>
-          <FieldDescription>By clicking this checkbox, you agree to the terms.</FieldDescription>
-        </FieldContent>
-      </Field>
-      <Field data-disabled orientation="horizontal">
-        <Checkbox disabled id="toggle-checkbox" name="toggle-checkbox" />
-        <FieldLabel htmlFor="toggle-checkbox">Enable notifications</FieldLabel>
-      </Field>
-      <FieldLabel>
+    <FieldSet className="w-full max-w-sm">
+      <FieldLegend>Email me when</FieldLegend>
+      <FieldGroup className="gap-5">
         <Field orientation="horizontal">
-          <Checkbox id="toggle-checkbox-2" name="toggle-checkbox-2" />
+          <Checkbox defaultChecked id="notify-paid" name="notify-paid" />
+          <FieldLabel htmlFor="notify-paid">An invoice is paid</FieldLabel>
+        </Field>
+        <Field orientation="horizontal">
+          <Checkbox defaultChecked id="notify-comment" name="notify-comment" />
           <FieldContent>
-            <FieldTitle>Enable notifications</FieldTitle>
-            <FieldDescription>
-              You can enable or disable notifications at any time.
-            </FieldDescription>
+            <FieldLabel htmlFor="notify-comment">Someone comments on my files</FieldLabel>
+            <FieldDescription>One email an hour at most, however many comments.</FieldDescription>
           </FieldContent>
         </Field>
-      </FieldLabel>
-    </FieldGroup>
+        <Field data-disabled orientation="horizontal">
+          <Checkbox disabled id="notify-budget" name="notify-budget" />
+          <FieldContent>
+            <FieldLabel htmlFor="notify-budget">A project nears its budget</FieldLabel>
+            <FieldDescription>Set a budget on a project to turn this on.</FieldDescription>
+          </FieldContent>
+        </Field>
+      </FieldGroup>
+    </FieldSet>
   );
 }

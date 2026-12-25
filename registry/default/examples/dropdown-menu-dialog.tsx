@@ -41,8 +41,8 @@ export default function DropdownMenuDialog() {
         <DropdownMenuContent align="end" className="w-40">
           <DropdownMenuGroup>
             <DropdownMenuLabel>File Actions</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => setShowNewDialog(true)}>New File...</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setShowShareDialog(true)}>Share...</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setShowNewDialog(true)}>New File…</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setShowShareDialog(true)}>Share…</DropdownMenuItem>
             <DropdownMenuItem disabled>Download</DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
@@ -52,7 +52,7 @@ export default function DropdownMenuDialog() {
           <DialogHeader>
             <DialogTitle>Create New File</DialogTitle>
             <DialogDescription>
-              Provide a name for your new file. Click create when you&apos;re done.
+              Provide a name for your new file. Click create when you’re done.
             </DialogDescription>
           </DialogHeader>
           <FieldGroup className="pb-3">
@@ -84,7 +84,7 @@ export default function DropdownMenuDialog() {
                 autoComplete="off"
                 id="email"
                 name="email"
-                placeholder="shadcn@vercel.com"
+                placeholder="ada@northwind.com"
                 type="email"
               />
             </Field>

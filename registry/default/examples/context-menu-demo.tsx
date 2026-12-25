@@ -1,12 +1,10 @@
+import { FileTextIcon } from "blode-icons-react";
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
   ContextMenuContent,
   ContextMenuGroup,
   ContextMenuItem,
-  ContextMenuLabel,
-  ContextMenuRadioGroup,
-  ContextMenuRadioItem,
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuSub,
@@ -17,56 +15,49 @@ import {
 
 export const ContextMenuDemo = () => (
   <ContextMenu>
-    <ContextMenuTrigger className="flex aspect-video w-full max-w-xs items-center justify-center rounded-xl border border-dashed text-sm">
-      <span className="pointer-fine:inline-block hidden">Right click here</span>
-      <span className="pointer-coarse:inline-block hidden">Long press here</span>
+    <ContextMenuTrigger className="flex w-full max-w-xs select-none items-center gap-3 rounded-xl bg-card p-4 text-sm ring-1 ring-foreground/10 data-popup-open:bg-muted">
+      <FileTextIcon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+      <div className="min-w-0">
+        <div className="truncate font-medium">Homepage brief</div>
+        <div className="text-muted-foreground">
+          <span className="pointer-coarse:hidden">Right-click for actions</span>
+          <span className="pointer-coarse:inline hidden">Touch and hold for actions</span>
+        </div>
+      </div>
     </ContextMenuTrigger>
-    <ContextMenuContent className="w-48">
+    <ContextMenuContent className="w-52">
       <ContextMenuGroup>
         <ContextMenuItem>
-          Back
-          <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuItem disabled>
-          Forward
-          <ContextMenuShortcut>⌘]</ContextMenuShortcut>
+          Open
+          <ContextMenuShortcut>⏎</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem>
-          Reload
-          <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+          Copy link
+          <ContextMenuShortcut>⌘L</ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuItem>
+          Duplicate
+          <ContextMenuShortcut>⌘D</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuSub>
-          <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
+          <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
           <ContextMenuSubContent className="w-44">
             <ContextMenuGroup>
-              <ContextMenuItem>Save Page...</ContextMenuItem>
-              <ContextMenuItem>Create Shortcut...</ContextMenuItem>
-              <ContextMenuItem>Name Window...</ContextMenuItem>
+              <ContextMenuItem>Northwind redesign</ContextMenuItem>
+              <ContextMenuItem>Halyard launch</ContextMenuItem>
             </ContextMenuGroup>
             <ContextMenuSeparator />
-            <ContextMenuGroup>
-              <ContextMenuItem>Developer Tools</ContextMenuItem>
-            </ContextMenuGroup>
-            <ContextMenuSeparator />
-            <ContextMenuGroup>
-              <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
-            </ContextMenuGroup>
+            <ContextMenuItem>New project…</ContextMenuItem>
           </ContextMenuSubContent>
         </ContextMenuSub>
       </ContextMenuGroup>
       <ContextMenuSeparator />
-      <ContextMenuGroup>
-        <ContextMenuCheckboxItem checked>Show Bookmarks</ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
-      </ContextMenuGroup>
+      <ContextMenuCheckboxItem defaultChecked>Available offline</ContextMenuCheckboxItem>
       <ContextMenuSeparator />
-      <ContextMenuGroup>
-        <ContextMenuRadioGroup value="pedro">
-          <ContextMenuLabel>People</ContextMenuLabel>
-          <ContextMenuRadioItem value="pedro">Pedro Duarte</ContextMenuRadioItem>
-          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
-        </ContextMenuRadioGroup>
-      </ContextMenuGroup>
+      <ContextMenuItem variant="destructive">
+        Move to trash
+        <ContextMenuShortcut>⌫</ContextMenuShortcut>
+      </ContextMenuItem>
     </ContextMenuContent>
   </ContextMenu>
 );

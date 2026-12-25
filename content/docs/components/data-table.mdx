@@ -10,13 +10,13 @@ links:
 
 ## Introduction
 
-Every data table or datagrid I've created has been unique. They all behave differently, have specific sorting and filtering requirements, and work with different data sources.
+Every data table or datagrid I’ve created has been unique. They all behave differently, have specific sorting and filtering requirements, and work with different data sources.
 
-It doesn't make sense to combine all of these variations into a single component. If we do that, we'll lose the flexibility that [headless UI](https://tanstack.com/table/v9/docs/introduction#what-is-headless-ui) provides.
+It doesn’t make sense to combine all of these variations into a single component. If we do that, we’ll lose the flexibility that [headless UI](https://tanstack.com/table/v9/docs/introduction#what-is-headless-ui) provides.
 
 So instead of a data-table component, I thought it would be more helpful to provide a guide on how to build your own.
 
-We'll start with the basic `<Table />` component and build a complex data table from scratch.
+We’ll start with the basic `<Table />` component and build a complex data table from scratch.
 
 <Callout className="mt-4">
 
@@ -26,7 +26,7 @@ We'll start with the basic `<Table />` component and build a complex data table 
 
 ## Table of Contents
 
-This guide will show you how to use [TanStack Table](https://tanstack.com/table/v9) and the `<Table />` component to build your own custom data table. We'll cover the following topics:
+This guide will show you how to use [TanStack Table](https://tanstack.com/table/v9) and the `<Table />` component to build your own custom data table. We’ll cover the following topics:
 
 - [Basic Table](#basic-table)
 - [Row Actions](#row-actions)
@@ -59,7 +59,7 @@ npm install @tanstack/react-table
 
 ## Prerequisites
 
-We are going to build a table to show recent payments. Here's what our data looks like:
+We are going to build a table to show recent payments. Here’s what our data looks like:
 
 ```tsx showLineNumbers
 type Payment = {
@@ -99,18 +99,18 @@ app
     └── page.tsx
 ```
 
-I'm using a Next.js example here but this works for any other React framework.
+I’m using a Next.js example here but this works for any other React framework.
 
 - `data-table-features.ts` declares which table features this table uses.
 - `columns.tsx` (client component) will contain our column definitions.
 - `data-table.tsx` (client component) will contain our `<DataTable />` component.
-- `page.tsx` (server component) is where we'll fetch data and render our table.
+- `page.tsx` (server component) is where we’ll fetch data and render our table.
 
 ## Features
 
-In v9 you declare the features your table uses up front, and anything you don't declare is tree-shaken out of your bundle. That declaration lives in its own file because both `columns.tsx` and `data-table.tsx` need to refer to its type.
+In v9 you declare the features your table uses up front, and anything you don’t declare is tree-shaken out of your bundle. That declaration lives in its own file because both `columns.tsx` and `data-table.tsx` need to refer to its type.
 
-We'll start with an empty set and add to it as the guide goes on. The core row model is always built, so a basic table needs no features at all.
+We’ll start with an empty set and add to it as the guide goes on. The core row model is always built, so a basic table needs no features at all.
 
 ```tsx showLineNumbers title="app/payments/data-table-features.ts"
 import { tableFeatures } from "@tanstack/react-table";
@@ -122,19 +122,19 @@ export type DataTableFeatures = typeof features;
 
 <Callout className="mt-4">
 
-**Note:** Every section below adds one feature to this file. Each one is opt-in — a table that never sorts never pays for the sorting code.
+**Note:** Every section below adds one feature to this file. Each one is opt-in: a table that never sorts never pays for the sorting code.
 
 </Callout>
 
 ## Basic Table
 
-Let's start by building a basic table.
+Let’s start by building a basic table.
 
 <Steps>
 
 ### Column Definitions
 
-First, we'll define our columns. Column definitions take the features type as their first type argument, so the table knows which per-column options are available.
+First, we’ll define our columns. Column definitions take the features type as their first type argument, so the table knows which per-column options are available.
 
 ```tsx showLineNumbers title="app/payments/columns.tsx" {3-4,15-28}
 "use client";
@@ -177,9 +177,9 @@ formatted, sorted and filtered.
 
 ### `<DataTable />` component
 
-Next, we'll create a `<DataTable />` component to render our table.
+Next, we’ll create a `<DataTable />` component to render our table.
 
-Headers and cells render through `<table.FlexRender />`, which replaces v8's standalone `flexRender` call.
+Headers and cells render through `<table.FlexRender />`, which replaces v8’s standalone `flexRender` call.
 
 ```tsx showLineNumbers title="app/payments/data-table.tsx"
 "use client";
@@ -253,7 +253,7 @@ export function DataTable<TData extends RowData>({ columns, data }: DataTablePro
 
 <Callout className="mt-4">
 
-**Note:** We use `row.getAllCells()` here because column visibility isn't registered yet. Once you add it in the [Visibility](#visibility) section, switch to `row.getVisibleCells()` so hidden columns drop out.
+**Note:** We use `row.getAllCells()` here because column visibility isn’t registered yet. Once you add it in the [Visibility](#visibility) section, switch to `row.getVisibleCells()` so hidden columns drop out.
 
 </Callout>
 
@@ -267,7 +267,7 @@ export function DataTable<TData extends RowData>({ columns, data }: DataTablePro
 
 ### Render the table
 
-Finally, we'll render our table in our page component.
+Finally, we’ll render our table in our page component.
 
 ```tsx showLineNumbers title="app/payments/page.tsx" {22}
 import { Payment, columns } from "./columns";
@@ -301,7 +301,7 @@ export default async function DemoPage() {
 
 ## Cell Formatting
 
-Let's format the amount cell to display the dollar amount. We'll also align the cell to the right.
+Let’s format the amount cell to display the dollar amount. We’ll also align the cell to the right.
 
 <Steps>
 
@@ -333,7 +333,7 @@ You can use the same approach to format other cells and headers.
 
 ## Row Actions
 
-Let's add row actions to our table. We'll use a `<Dropdown />` component for this.
+Let’s add row actions to our table. We’ll use a `<Dropdown />` component for this.
 
 <Steps>
 
@@ -402,7 +402,7 @@ You can access the row data using `row.original` in the `cell` function. Use thi
 
 ## Pagination
 
-Next, we'll add pagination to our table.
+Next, we’ll add pagination to our table.
 
 <Steps>
 
@@ -478,7 +478,7 @@ See [Reusable Components](#reusable-components) section for a more advanced pagi
 
 ## Sorting
 
-Let's make the email column sortable.
+Let’s make the email column sortable.
 
 <Steps>
 
@@ -577,7 +577,7 @@ This will automatically sort the table (asc and desc) when the user toggles on t
 
 ## Filtering
 
-Let's add a search input to filter emails in our table.
+Let’s add a search input to filter emails in our table.
 
 <Steps>
 
@@ -676,7 +676,7 @@ Adding column visibility is fairly simple using the `@tanstack/react-table` visi
 
 ### Register the visibility feature
 
-Column visibility needs no row model of its own — just the feature.
+Column visibility needs no row model of its own, just the feature.
 
 ```tsx showLineNumbers title="app/payments/data-table-features.ts" {3,17}
 import {
@@ -810,7 +810,7 @@ This adds a dropdown menu that you can use to toggle column visibility.
 
 ## Row Selection
 
-Next, we're going to add row selection to our table.
+Next, we’re going to add row selection to our table.
 
 <Steps>
 

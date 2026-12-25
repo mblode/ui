@@ -39,7 +39,7 @@ export function CopyButton({
       {...props}
     >
       <span className="sr-only">
-        {state === "error" ? "Couldn't copy. Select the code and copy it by hand." : "Copy"}
+        {state === "error" ? "Couldn’t copy. Select the code and copy it by hand." : "Copy"}
       </span>
       <CopyIcon state={state} />
     </Button>
@@ -73,7 +73,7 @@ export function CopyWithClassNames({
         >
           <CopyIcon state={state} />
           <span className="sr-only">
-            {state === "error" ? "Couldn't copy. Select the code and copy it by hand." : "Copy"}
+            {state === "error" ? "Couldn’t copy. Select the code and copy it by hand." : "Copy"}
           </span>
         </Button>
       </DropdownMenuTrigger>

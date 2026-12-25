@@ -82,10 +82,8 @@ const BulkActionBar = ({
             // bar to half the container and the actions wrap for no visible reason.
             "-translate-x-1/2 absolute bottom-4 left-1/2 z-20 w-max max-w-[calc(100%-2rem)]",
             "flex items-center gap-2 rounded-xl bg-popover p-1.5 pl-3",
-            // A ring rather than a border: `shadow-soft` all but disappears in
-            // dark mode, and the ring is what carries the edge there.
-            "text-popover-foreground shadow-soft ring-1 ring-foreground/10",
-            "fade-in-0 slide-in-from-bottom-2 animate-in duration-150",
+            "text-popover-foreground shadow-popover ring-1 ring-foreground/10",
+            "transition-[opacity,translate] duration-200 ease-enter starting:translate-y-2 starting:opacity-0",
             className,
           )}
           data-slot="bulk-action-bar"

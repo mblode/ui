@@ -1,3 +1,4 @@
+import { Badge } from "@/registry/default/ui/badge";
 import { Button } from "@/registry/default/ui/button";
 import {
   Card,
@@ -8,33 +9,38 @@ import {
   CardHeader,
   CardTitle,
 } from "@/registry/default/ui/card";
-import { Input } from "@/registry/default/ui/input";
-import { Label } from "@/registry/default/ui/label";
+
+const details = [
+  { label: "Client", value: "Northwind" },
+  { label: "Due", value: "14 March" },
+  { label: "Amount", value: "$4,200.00" },
+];
 
 export default function CardDemo() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>Login to your account</CardTitle>
-        <CardDescription>Enter your email below to login to your account</CardDescription>
+        <CardTitle>Invoice 1042</CardTitle>
+        <CardDescription>Sent on 14 February. Opened twice.</CardDescription>
         <CardAction>
-          <Button variant="link">Sign Up</Button>
+          <Badge variant="secondary">Awaiting payment</Badge>
         </CardAction>
       </CardHeader>
       <CardContent>
-        <form>
-          <div className="flex flex-col gap-6">
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" placeholder="m@example.com" required type="email" />
+        <dl className="grid gap-2">
+          {details.map(({ label, value }) => (
+            <div className="flex justify-between gap-4" key={label}>
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="font-medium">{value}</dd>
             </div>
-          </div>
-        </form>
+          ))}
+        </dl>
       </CardContent>
-      <CardFooter className="flex-col gap-2">
-        <Button className="w-full" type="submit">
-          Login
+      <CardFooter className="justify-end gap-2">
+        <Button size="sm" variant="ghost">
+          Mark as paid
         </Button>
+        <Button size="sm">Send reminder</Button>
       </CardFooter>
     </Card>
   );

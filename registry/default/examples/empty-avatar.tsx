@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avatar";
+import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
 import { Button } from "@/registry/default/ui/button";
 import {
   Empty,
@@ -15,21 +15,14 @@ export default function EmptyAvatar() {
       <EmptyHeader>
         <EmptyMedia variant="default">
           <Avatar className="size-12">
-            <AvatarImage
-              alt=""
-              className="grayscale"
-              src="https://avatars.githubusercontent.com/u/124599?v=4"
-            />
-            <AvatarFallback>LR</AvatarFallback>
+            <AvatarFallback>AW</AvatarFallback>
           </Avatar>
         </EmptyMedia>
-        <EmptyTitle>User Offline</EmptyTitle>
-        <EmptyDescription>
-          This user is currently offline. You can leave a message to notify them or try again later.
-        </EmptyDescription>
+        <EmptyTitle>Ada is offline</EmptyTitle>
+        <EmptyDescription>They’ll see your message when they’re next online.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button size="sm">Leave Message</Button>
+        <Button size="sm">Leave a message</Button>
       </EmptyContent>
     </Empty>
   );

@@ -26,7 +26,7 @@ import {
 } from "blode-icons-react";
 import { useState } from "react";
 import type { ComponentProps, ElementType } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avatar";
+import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
 import {
   Collapsible,
   CollapsibleContent,
@@ -171,24 +171,23 @@ const data = {
   teams: [
     {
       logo: GalleryVerticalEndIcon,
-      name: "Acme Inc",
+      name: "Northwind",
       plan: "Enterprise",
     },
     {
       logo: AudioLinesIcon,
-      name: "Acme Corp.",
+      name: "Lumen Labs",
       plan: "Startup",
     },
     {
       logo: CommandIcon,
-      name: "Evil Corp.",
+      name: "Halyard",
       plan: "Free",
     },
   ],
   user: {
-    avatar: "https://avatars.githubusercontent.com/u/124599?v=4",
-    email: "m@example.com",
-    name: "shadcn",
+    email: "ada@northwind.com",
+    name: "Ada Whitfield",
   },
 };
 
@@ -384,7 +383,6 @@ const NavUser = ({
   user: {
     name: string;
     email: string;
-    avatar: string;
   };
 }) => {
   const { isMobile } = useSidebar();
@@ -403,8 +401,7 @@ const NavUser = ({
               }
             >
               <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage alt={user.name} src={user.avatar} />
-                <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                <AvatarFallback className="rounded-lg">AW</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
@@ -422,8 +419,7 @@ const NavUser = ({
                 <DropdownMenuLabel className="p-0 font-normal">
                   <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                     <Avatar className="h-8 w-8 rounded-lg">
-                      <AvatarImage alt={user.name} src={user.avatar} />
-                      <AvatarFallback className="rounded-lg">CN</AvatarFallback>
+                      <AvatarFallback className="rounded-lg">AW</AvatarFallback>
                     </Avatar>
                     <div className="grid flex-1 text-left text-sm leading-tight">
                       <span className="truncate font-medium">{user.name}</span>

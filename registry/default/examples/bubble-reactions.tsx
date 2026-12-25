@@ -9,7 +9,7 @@ export default function BubbleReactionsExample() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-12 py-12">
       <Bubble align="end" variant="muted">
-        <BubbleContent>I don&apos;t need tests, I know my code works.</BubbleContent>
+        <BubbleContent>I don’t need tests, I know my code works.</BubbleContent>
         <BubbleReactions align="start" aria-label="Reactions: thumbs up, surprised">
           <span>👍</span>
           <span>😮</span>
@@ -17,7 +17,7 @@ export default function BubbleReactionsExample() {
       </Bubble>
       <Bubble variant="muted">
         <BubbleContent>
-          Bold. Fine I&apos;ll add some tests. I&apos;ll let you know when they&apos;re done.
+          Bold. Fine I’ll add some tests. I’ll let you know when they’re done.
         </BubbleContent>
         <BubbleReactions aria-label="Reactions: eyes, rocket, and 2 more">
           <span>👀</span>
@@ -40,7 +40,7 @@ export default function BubbleReactionsExample() {
         <BubbleContent>Are you sure I can run this command?</BubbleContent>
         <BubbleReactions>
           <Button
-            onClick={() => toast.success("You clicked yes, running command...")}
+            onClick={() => toast.success("You clicked yes, running command…")}
             size="xs"
             variant="ghost"
           >

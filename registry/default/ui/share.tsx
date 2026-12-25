@@ -41,7 +41,7 @@ const isDismissal = (error: unknown) => {
 
 const Share = ({
   className,
-  copyFailedMessage = "Couldn't copy the link. Select it to copy:",
+  copyFailedMessage = "Couldn’t copy the link. Select it to copy:",
   copyMessage = "Link copied to clipboard",
   label = "Share",
   onShare,

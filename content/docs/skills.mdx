@@ -14,7 +14,7 @@ For example, you can ask your AI assistant to:
 - _"Show me the right `@blode` command for this component."_
 - _"Help me update a Blode component without overwriting my local edits."_
 
-The skill keeps your assistant anchored in the Blode UI defaults: the `@blode` namespace, the hosted registry at [blode.co/ui](https://blode.co/ui), and the product's design and composition patterns.
+The skill keeps your assistant anchored in the Blode UI defaults: the `@blode` namespace, the hosted registry at [blode.co/ui](https://blode.co/ui), and the product’s design and composition patterns.
 
 This repository ships one public skill: `blode-ui`.
 
@@ -28,7 +28,7 @@ This installs the `blode-ui` skill from this repository. Once installed, your AI
 
 Learn more about skills at [skills.sh](https://www.skills.sh).
 
-## What's Included
+## What’s Included
 
 ### Design System
 
@@ -49,7 +49,7 @@ npx shadcn@latest add @blode/ui
 npx shadcn@latest add @blode/button
 ```
 
-`@blode` is listed in shadcn's registry directory, so the CLI resolves the namespace on its own. The skill only reaches for `registry add` or raw registry URLs when an older shadcn CLI can't resolve `@blode`, or for manual, low-level workflows.
+`@blode` is listed in shadcn’s registry directory, so the CLI resolves the namespace on its own. The skill only reaches for `registry add` or raw registry URLs when an older shadcn CLI can’t resolve `@blode`, or for manual, low-level workflows.
 
 ### Registry Workflows
 
@@ -72,7 +72,7 @@ The skill includes Blode-specific rules for:
 1. The skill activates when your task is clearly about Blode UI, `@blode`, or `blode.co/ui`.
 2. It loads only the focused references needed for the task: install flow, registry workflows, or design-system guidance.
 3. It applies the Blode defaults before generating commands, examples, or code.
-4. It uses the bundled rules to keep examples aligned with the registry's composition and styling patterns.
+4. It uses the bundled rules to keep examples aligned with the registry’s composition and styling patterns.
 
 ## When To Use It
 

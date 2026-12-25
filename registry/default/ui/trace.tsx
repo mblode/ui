@@ -134,7 +134,7 @@ const TraceCollapsibleContent = ({
   className?: string;
 }) => (
   <CollapsibleContent
-    className="h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0"
+    className="h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] duration-200 ease-move data-ending-style:h-0 data-starting-style:h-0"
     data-slot="trace-collapsible-content"
     {...props}
   >

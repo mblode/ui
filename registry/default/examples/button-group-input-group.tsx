@@ -27,7 +27,7 @@ export default function ButtonGroupInputGroup() {
           <InputGroupInput
             aria-label="Message"
             disabled={voiceEnabled}
-            placeholder={voiceEnabled ? "Record and send audio..." : "Send a message..."}
+            placeholder={voiceEnabled ? "Record and send audio…" : "Send a message…"}
           />
           <InputGroupAddon align="inline-end">
             <Tooltip>

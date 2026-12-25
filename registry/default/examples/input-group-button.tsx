@@ -24,12 +24,12 @@ export default function InputGroupButtonExample() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput aria-label="Profile link" placeholder="https://x.com/shadcn" readOnly />
+        <InputGroupInput aria-label="Profile link" placeholder="https://example.com/ada" readOnly />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             aria-label="Copy"
             onClick={() => {
-              copyToClipboard("https://x.com/shadcn");
+              copyToClipboard("https://example.com/ada");
             }}
             size="icon-xs"
             title="Copy"
@@ -77,7 +77,7 @@ export default function InputGroupButtonExample() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput aria-label="Search" placeholder="Type to search..." />
+        <InputGroupInput aria-label="Search" placeholder="Type to search…" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton variant="secondary">Search</InputGroupButton>
         </InputGroupAddon>

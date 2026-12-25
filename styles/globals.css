@@ -29,11 +29,10 @@
   --radius-4xl: calc(var(--radius) + 16px);
   --shadow-soft: 0 15px 50px 0 rgba(27, 32, 50, 0.1);
   --shadow-input: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-popover:
-    0 24px 40px -12px oklch(0.255 0.078 116.06 / 0.08),
-    0 16px 28px -8px oklch(0.255 0.078 116.06 / 0.04),
-    0 4px 6px -2px oklch(0.255 0.078 116.06 / 0.04), 0 0 2px 0 oklch(0.255 0.078 116.06 / 0.04),
-    0 0 0 1px oklch(0.255 0.078 116.06 / 0.04);
+  /* Floating panels and modals. The colours are variables because `@theme inline`
+     bakes a literal into the utility, which left dark mode with a shadow too
+     faint to see. Neither draws its own hairline: the panel's ring does that. */
+  --shadow-popover: 0 2px 4px -1px var(--elevation-key), 0 12px 32px -8px var(--elevation-ambient);
   --shadow-xs:
     0 0 0 1px rgba(51, 51, 51, 0.04), 0 4px 8px -2px rgba(51, 51, 51, 0.06),
     0 2px 4px rgba(51, 51, 51, 0.04), 0 1px 2px rgba(51, 51, 51, 0.04),
@@ -47,12 +46,12 @@
     0 3px 3px -1.5px rgba(51, 51, 51, 0.02), 0 6px 6px -3px rgba(51, 51, 51, 0.04),
     0 12px 12px -6px rgba(51, 51, 51, 0.04), 0 24px 24px -12px rgba(51, 51, 51, 0.04),
     0 48px 48px -24px rgba(51, 51, 51, 0.04), inset 0 -1px 1px -0.5px rgba(51, 51, 51, 0.06);
-  --shadow-lg:
-    0 0 0 1px rgba(51, 51, 51, 0.04), 0 1px 1px 0.5px rgba(51, 51, 51, 0.04),
-    0 3px 3px -1.5px rgba(51, 51, 51, 0.02), 0 6px 6px -3px rgba(51, 51, 51, 0.04),
-    0 12px 12px -6px rgba(51, 51, 51, 0.04), 0 24px 24px -12px rgba(51, 51, 51, 0.04),
-    0 48px 48px -24px rgba(51, 51, 51, 0.04), 0 96px 96px -32px rgba(51, 51, 51, 0.06),
-    inset 0 -1px 1px -0.5px rgba(51, 51, 51, 0.06);
+  --shadow-lg: 0 4px 8px -2px var(--elevation-key), 0 32px 64px -16px var(--elevation-ambient);
+  /* `enter` for anything arriving or leaving, `move` for anything already on
+     screen that changes place, `drawer` for panels attached to a screen edge. */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -164,6 +163,8 @@
   --selection: oklch(0.145 0 0);
   --selection-foreground: oklch(1 0 0);
   --overlay: oklch(0.832 0.015 251.2 / 0.7);
+  --elevation-key: oklch(0 0 0 / 0.06);
+  --elevation-ambient: oklch(0 0 0 / 0.14);
 }
 
 .dark {
@@ -171,7 +172,7 @@
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.235 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
@@ -202,8 +203,8 @@
   --chart-5: var(--color-blue-800);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.922 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
@@ -216,7 +217,11 @@
   --code-number: oklch(0.72 0 0);
   --selection: oklch(0.922 0 0);
   --selection-foreground: oklch(0.205 0 0);
-  --overlay: oklch(0.326 0.03 258.3 / 0.7);
+  /* Black, so the page recedes. The old slate was lighter than the page and
+     made an open dialog look like a hole in it. */
+  --overlay: oklch(0 0 0 / 0.5);
+  --elevation-key: oklch(0 0 0 / 0.4);
+  --elevation-ambient: oklch(0 0 0 / 0.6);
 }
 
 .no-transition *,
@@ -451,11 +456,5 @@
     font-family: var(--font-mono);
     font-size: 0.8rem;
     border-radius: var(--radius-sm);
-  }
-}
-
-@layer components {
-  .dialog-ring {
-    @apply rounded-xl border-none bg-clip-padding shadow-2xl ring-4 ring-neutral-200/80 dark:bg-neutral-900 dark:ring-neutral-800;
   }
 }

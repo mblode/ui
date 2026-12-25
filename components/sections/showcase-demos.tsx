@@ -18,7 +18,7 @@ import {
   AccordionTrigger,
 } from "@/registry/default/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/registry/default/ui/alert";
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avatar";
+import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
 import { Badge } from "@/registry/default/ui/badge";
 import {
   Breadcrumb,
@@ -113,7 +113,6 @@ function AlertShowcase() {
 function AvatarShowcase() {
   return (
     <Avatar className="size-12">
-      <AvatarImage alt="@shadcn" src="https://avatars.githubusercontent.com/u/124599?v=4" />
       <AvatarFallback>CN</AvatarFallback>
     </Avatar>
   );
@@ -214,7 +213,7 @@ function CollapsibleShowcase() {
 function CommandShowcase() {
   return (
     <Command className="w-64 rounded-lg border">
-      <CommandInput placeholder="Search..." />
+      <CommandInput placeholder="Search…" />
       <CommandList>
         <CommandEmpty>No results.</CommandEmpty>
         <CommandGroup heading="Suggestions">
@@ -311,7 +310,7 @@ const MULTI_COMBOBOX_FRAMEWORKS: MultiComboboxOption[] = [
 function MultiComboboxShowcase() {
   return (
     <div className="w-64">
-      <MultiCombobox options={MULTI_COMBOBOX_FRAMEWORKS} placeholder="Select frameworks..." />
+      <MultiCombobox options={MULTI_COMBOBOX_FRAMEWORKS} placeholder="Select frameworks…" />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Status } from "@/registry/default/ui/status";
 import {
   Table,
   TableBody,
@@ -10,51 +11,50 @@ import {
 } from "@/registry/default/ui/table";
 
 const invoices = [
+  { amount: 4200, client: "Northwind", number: "1042", status: "Due 14 March", variant: "neutral" },
+  { amount: 1850, client: "Lumen Labs", number: "1041", status: "Paid", variant: "success" },
   {
-    invoice: "INV001",
-    paymentMethod: "Credit Card",
-    paymentStatus: "Paid",
-    totalAmount: "$250.00",
+    amount: 960,
+    client: "Fern & Co",
+    number: "1038",
+    status: "6 days late",
+    variant: "destructive",
   },
-  {
-    invoice: "INV002",
-    paymentMethod: "PayPal",
-    paymentStatus: "Pending",
-    totalAmount: "$150.00",
-  },
-  {
-    invoice: "INV003",
-    paymentMethod: "Bank Transfer",
-    paymentStatus: "Unpaid",
-    totalAmount: "$350.00",
-  },
-];
+  { amount: 12_400, client: "Halyard", number: "1036", status: "Paid", variant: "success" },
+] as const;
+
+const total = invoices.reduce((sum, { amount }) => sum + amount, 0);
+
+const formatAmount = (amount: number) =>
+  amount.toLocaleString("en-US", { currency: "USD", style: "currency" });
 
 export const TableDemo = () => (
   <Table>
-    <TableCaption>A list of your recent invoices.</TableCaption>
+    <TableCaption>Invoices sent since 1 February</TableCaption>
     <TableHeader>
       <TableRow>
-        <TableHead className="w-[100px]">Invoice</TableHead>
+        <TableHead>Invoice</TableHead>
+        <TableHead>Client</TableHead>
         <TableHead>Status</TableHead>
-        <TableHead>Method</TableHead>
         <TableHead className="text-right">Amount</TableHead>
       </TableRow>
     </TableHeader>
     <TableBody>
-      {invoices.map((invoice) => (
-        <TableRow key={invoice.invoice}>
-          <TableCell className="font-medium">{invoice.invoice}</TableCell>
-          <TableCell>{invoice.paymentStatus}</TableCell>
-          <TableCell>{invoice.paymentMethod}</TableCell>
-          <TableCell className="text-right">{invoice.totalAmount}</TableCell>
+      {invoices.map(({ amount, client, number, status, variant }) => (
+        <TableRow key={number}>
+          <TableCell className="tabular-figures">{number}</TableCell>
+          <TableCell className="font-medium">{client}</TableCell>
+          <TableCell>
+            <Status variant={variant}>{status}</Status>
+          </TableCell>
+          <TableCell className="tabular-figures text-right">{formatAmount(amount)}</TableCell>
         </TableRow>
       ))}
     </TableBody>
     <TableFooter>
       <TableRow>
         <TableCell colSpan={3}>Total</TableCell>
-        <TableCell className="text-right">$2,500.00</TableCell>
+        <TableCell className="tabular-figures text-right">{formatAmount(total)}</TableCell>
       </TableRow>
     </TableFooter>
   </Table>

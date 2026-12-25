@@ -67,11 +67,11 @@ export function CommandMenu({ ...props }: CommandMenuProps) {
         variant="outline"
         {...props}
       >
-        <span className="hidden lg:inline-flex">Search documentation...</span>
-        <span className="inline-flex lg:hidden">Search...</span>
+        <span className="hidden lg:inline-flex">Search documentation…</span>
+        <span className="inline-flex lg:hidden">Search…</span>
       </Button>
       <CommandDialog onOpenChange={setOpen} open={open}>
-        <CommandInput placeholder="Type a command or search..." />
+        <CommandInput placeholder="Type a command or search…" />
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Links">

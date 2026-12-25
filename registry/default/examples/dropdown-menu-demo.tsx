@@ -1,12 +1,13 @@
 "use client";
 
+import { ChevronDownIcon } from "blode-icons-react";
+
 import { Button } from "@/registry/default/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuPortal,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
@@ -18,54 +19,44 @@ import {
 
 export const DropdownMenuDemo = () => (
   <DropdownMenu>
-    <DropdownMenuTrigger render={<Button variant="outline" />}>Open</DropdownMenuTrigger>
-    <DropdownMenuContent align="start" className="w-40">
+    <DropdownMenuTrigger render={<Button variant="outline" />}>
+      Northwind redesign
+      <ChevronDownIcon data-icon="inline-end" />
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="start" className="w-52">
       <DropdownMenuGroup>
-        <DropdownMenuLabel>My Account</DropdownMenuLabel>
         <DropdownMenuItem>
-          Profile
-          <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+          Rename
+          <DropdownMenuShortcut>F2</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem>
-          Billing
-          <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
+          Duplicate
+          <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
         </DropdownMenuItem>
-        <DropdownMenuItem>
-          Settings
-          <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
-        </DropdownMenuItem>
-      </DropdownMenuGroup>
-      <DropdownMenuSeparator />
-      <DropdownMenuGroup>
-        <DropdownMenuItem>Team</DropdownMenuItem>
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger>Move to</DropdownMenuSubTrigger>
           <DropdownMenuPortal>
             <DropdownMenuSubContent>
-              <DropdownMenuItem>Email</DropdownMenuItem>
-              <DropdownMenuItem>Message</DropdownMenuItem>
+              <DropdownMenuItem>Client work</DropdownMenuItem>
+              <DropdownMenuItem>Internal</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>More...</DropdownMenuItem>
+              <DropdownMenuItem>New folder…</DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuPortal>
         </DropdownMenuSub>
+      </DropdownMenuGroup>
+      <DropdownMenuSeparator />
+      <DropdownMenuGroup>
+        <DropdownMenuItem>Invite people…</DropdownMenuItem>
         <DropdownMenuItem>
-          New Team
-          <DropdownMenuShortcut>⌘+T</DropdownMenuShortcut>
+          Copy link
+          <DropdownMenuShortcut>⌘L</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        <DropdownMenuItem>GitHub</DropdownMenuItem>
-        <DropdownMenuItem>Support</DropdownMenuItem>
-        <DropdownMenuItem disabled>API</DropdownMenuItem>
-      </DropdownMenuGroup>
-      <DropdownMenuSeparator />
-      <DropdownMenuGroup>
-        <DropdownMenuItem>
-          Log out
-          <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
-        </DropdownMenuItem>
+        <DropdownMenuItem>Archive</DropdownMenuItem>
+        <DropdownMenuItem variant="destructive">Delete project…</DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenuContent>
   </DropdownMenu>

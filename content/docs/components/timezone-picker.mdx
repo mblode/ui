@@ -70,9 +70,9 @@ Engines without `Intl.supportedValuesOf` fall back to a short built-in list. Pas
 
 The clock ticks on a one-minute interval aligned to the next wall-clock minute, not sixty seconds after mount, so the displayed times never sit up to a minute behind. It runs only while the list is open, and is cleared on unmount.
 
-Times take the viewer's own locale, so a US reader sees `7:23 PM` and a British one `19:23`. The hour is zero-padded where the locale is twenty-four hour, which is what keeps the column aligned.
+Times take the viewer’s own locale, so a US reader sees `7:23 PM` and a British one `19:23`. The hour is zero-padded where the locale is twenty-four hour, which is what keeps the column aligned.
 
-Left uncontrolled, the picker resolves `Intl.DateTimeFormat().resolvedOptions().timeZone` on the client only. The server renders empty, because the host's zone is not the viewer's, and resolving it during SSR would either mismatch on hydration or quietly show the wrong answer. Pass `defaultValue` or `value` when you know the zone up front.
+Left uncontrolled, the picker resolves `Intl.DateTimeFormat().resolvedOptions().timeZone` on the client only. The server renders empty, because the host’s zone is not the viewer’s, and resolving it during SSR would either mismatch on hydration or quietly show the wrong answer. Pass `defaultValue` or `value` when you know the zone up front.
 
 The resolved zone is adopted as a real selection: it fills the field, ticks its row in the list, and is reported once through `onValueChange`. A form left untouched submits the zone the user can see, not nothing at all.
 

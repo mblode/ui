@@ -12,7 +12,7 @@ export default function ChatMessageWithAttachments() {
         Here are the files for review.
       </ChatMessage>
       <ChatMessage from="assistant">
-        Got them — I&apos;ll go through the brief and pull out the open questions.
+        Got them. I’ll go through the brief and pull out the open questions.
       </ChatMessage>
     </div>
   );

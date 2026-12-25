@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/registry/default/ui/avatar";
+import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
 import { Bubble, BubbleContent } from "@/registry/default/ui/bubble";
 import {
   Message,
@@ -22,11 +22,7 @@ export default function MessageGroupDemo() {
         <Message>
           <MessageAvatar>
             <Avatar>
-              <AvatarImage
-                alt="@avatar"
-                src="https://avatars.githubusercontent.com/u/6880091?v=4"
-              />
-              <AvatarFallback>CN</AvatarFallback>
+              <AvatarFallback>BN</AvatarFallback>
             </Avatar>
           </MessageAvatar>
           <MessageContent>

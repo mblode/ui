@@ -12,6 +12,15 @@ import {
 
 const SHEET_SIDES = ["top", "right", "bottom", "left"] as const;
 
+const terms = [
+  "We’ll design and build a five-page site. Copywriting and photography are yours to supply.",
+  "You’ll see work every Friday. Two rounds of changes are included at each stage.",
+  "A third of the fee is due before we start, a third when you approve the design and the rest at launch.",
+  "Invoices are due in 14 days. Work pauses if one is more than 30 days late.",
+  "Everything we make for you becomes yours when the last invoice is paid.",
+  "Either of us can end the project with 14 days’ notice. You pay for the work done up to then.",
+];
+
 export default function SheetSide() {
   return (
     <div className="flex flex-wrap gap-2">
@@ -25,26 +34,19 @@ export default function SheetSide() {
             side={side}
           >
             <SheetHeader>
-              <SheetTitle>Edit profile</SheetTitle>
-              <SheetDescription>
-                Make changes to your profile here. Click save when you&apos;re done.
-              </SheetDescription>
+              <SheetTitle>Terms of work</SheetTitle>
+              <SheetDescription>Northwind redesign, sent to Ada on 24 February.</SheetDescription>
             </SheetHeader>
             <div className="no-scrollbar overflow-y-auto px-4">
-              {Array.from({ length: 10 }).map((_, index) => (
-                <p className="mb-2 leading-relaxed" key={index}>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                  incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-                  exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-                  irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-                  pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-                  officia deserunt mollit anim id est laborum.
+              {terms.map((term) => (
+                <p className="mb-4 text-sm leading-relaxed" key={term}>
+                  {term}
                 </p>
               ))}
             </div>
             <SheetFooter>
-              <Button type="submit">Save changes</Button>
-              <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
+              <Button>Accept terms</Button>
+              <SheetClose render={<Button variant="outline" />}>Close</SheetClose>
             </SheetFooter>
           </SheetContent>
         </Sheet>

@@ -156,7 +156,7 @@ const ThinkingStep = ({
       animate={{ height: "auto" }}
       className={cn("relative z-10 overflow-hidden", className)}
       initial={{ height: 0 }}
-      transition={{ bounce: 0.15, duration: 0.24, type: "spring" }}
+      transition={{ bounce: 0, duration: 0.24, type: "spring" }}
     >
       {/* Inner fades content in once the space starts opening. */}
       <motion.div
@@ -283,7 +283,7 @@ const ThinkingStepSource = ({
     animate={{ filter: "blur(0px)", opacity: 1, scale: 1 }}
     initial={{ filter: "blur(4px)", opacity: 0, scale: 0.85 }}
     transition={{
-      bounce: 0.15,
+      bounce: 0,
       delay,
       duration: 0.16,
       filter: { delay, duration: 0.12 },
@@ -324,7 +324,7 @@ const ThinkingStepImage = ({
   >
     {/* eslint-disable-next-line next/no-img-element -- caller-supplied source, may be a data/blob URL */}
     <img alt={alt} className="w-full max-w-[200px] rounded-xl object-cover" src={src} />
-    {caption && <span className="mt-1 block text-[11px] text-muted-foreground">{caption}</span>}
+    {caption && <span className="mt-1 block text-xs text-muted-foreground">{caption}</span>}
   </motion.div>
 );
 

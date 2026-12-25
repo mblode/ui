@@ -36,7 +36,7 @@ export const SonnerTypes = () => (
           },
           {
             error: "Error",
-            loading: "Loading...",
+            loading: "Loading…",
             success: (data) => `${data.name} has been created`,
           },
         );

@@ -192,12 +192,12 @@ components:
   popover-surface:
     backgroundColor: "{colors.popover}"
     textColor: "{colors.popover-foreground}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.xl}"
     padding: "{spacing.lg}"
   dialog-surface:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.foreground}"
-    rounded: "{rounded.lg}"
+    backgroundColor: "{colors.popover}"
+    textColor: "{colors.popover-foreground}"
+    rounded: "{rounded.2xl}"
     padding: "{spacing.xl}"
   tabs-list:
     backgroundColor: "{colors.muted}"
@@ -215,7 +215,7 @@ components:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.accent-foreground}"
     typography: "{typography.body-sm}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.lg}"
     padding: 6px
   sidebar-item-hover:
     backgroundColor: "{colors.sidebar-accent}"
@@ -345,7 +345,7 @@ The palette is built on neutral contrast, not brand chroma. Hierarchy comes from
 - **`border`, `input` (#E5E5E5):** Quiet hairlines and field edges. `input-hover` (#D4D4D4) is the field's hover edge.
 - **`placeholder-foreground` (#6F6F6F):** Placeholder text. Distinct from `muted-foreground` so the two can diverge without touching every field.
 - **`ring` (#737373):** Focus ring. A solid 2px line, separated from the control by a 2px gap where the control is filled. Never drawn at partial opacity: half-strength grey drops under the 3:1 a focus indicator needs.
-- **`code` surfaces (#F8F8F8, `code-highlight` #F2F2F2, `code-number` #747474):** Source previews sit slightly off the page background so they read as inset.
+- **`code` surfaces (#F8F8F8, `code-highlight` #F2F2F2, `code-number` #6F6F6F):** Source previews sit slightly off the page background so they read as inset.
 - **`selection` (#0A0A0A on #FFFFFF):** Inverts on text selection.
 - **`overlay` (#C1C9D2 at 70%):** Scrim behind dialogs and sheets, paired with a 10px blur.
 - **`chart-1` through `chart-5`:** Tailwind's blue ramp, #8EC5FF to #193CB8. Use sequentially. Never repurpose as brand accents. These are the only tokens with no component of their own, which is deliberate.
@@ -434,9 +434,10 @@ The shape language is soft, disciplined, and consistent. Warmth without cuteness
 
 - Base radius `10px`, exposed as `--radius`. The scale is linear: `calc(var(--radius) - 4px / - 2px / +0 / + 4px / + 8px / + 12px / + 16px)`, landing on 6, 8, 10, 14, 18, 22, and 26px.
 - The linear offset is deliberate, and diverges from shadcn's multiplicative scale. Both agree at the default radius; they separate as soon as a consumer changes it. At `--radius: 16px` shadcn's ratios inflate `4xl` to 41.6px while Blode holds it at 32px. A restrained system should not let large surfaces balloon because fields got rounder, so `@blode/ui` ships this scale and overrides what the CLI wrote at init.
-- Buttons, dialogs, alerts, and the tabs rail use `10px`.
-- Menus, popovers, tabs triggers, and sidebar items use `8px`.
-- Cards use `14px`.
+- Buttons, menu items, alerts, and the tabs rail use `10px`.
+- Tabs triggers and sidebar items use `8px`.
+- Cards, menus, popovers, and tooltips use `14px`. A menu insets its items by 4px, so the item's `10px` corner runs parallel to the panel's.
+- Dialogs, and the free corners of a drawer, use `18px`.
 - Fields use `18px` through `--field-radius`, which makes them the roundest thing on the page and is what marks an interface as Blode at a glance.
 - Full pills are reserved for badges, chips, and tightly bounded status.
 
@@ -444,29 +445,42 @@ Do not mix hard and soft corners in one cluster unless the contrast is structura
 
 ## Elevation and depth
 
-Blode is border-led and tone-led before it is shadow-led. Shadows are declared once in `@theme inline` and applied through `shadow-*`.
+Blode is border-led and tone-led before it is shadow-led. Everything sits at one of three heights, and the height decides the whole recipe: fill, corner, edge, and shadow travel together.
 
-| Token                    | Used by                                                  |
-| ------------------------ | -------------------------------------------------------- |
-| `shadow-input`           | Fields and the `input` button variant                    |
-| `shadow-xs`, `shadow-sm` | Quiet chips, the active tabs indicator, floating sidebar |
-| `shadow-md`              | Menus and tooltips                                       |
-| `shadow-lg`              | Dialog panels                                            |
-| `shadow-popover`         | The dedicated popover and dropdown stack                 |
-| `shadow-soft`            | Popover content and generous marketing surfaces          |
+| Level        | Used by                                                                 | Recipe                                                              |
+| ------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **On page**  | Cards, fields, the active tabs indicator                                | `bg-card` with a ring, or `shadow-input` / `shadow-sm` on a control |
+| **Floating** | Menus, popovers, selects, comboboxes, hover cards, toasts, action bars  | `rounded-xl bg-popover shadow-popover ring-1 ring-foreground/10`    |
+| **Modal**    | Dialogs, alert dialogs, prompts; sheets and drawers with an edge border | `rounded-2xl bg-popover shadow-lg ring-1 ring-foreground/10`        |
 
-Cards are the deliberate exception. They define their edge with `ring-1 ring-foreground/10` rather than a border or a shadow, which keeps a grid of cards from accumulating visual weight.
+A new floating component copies its row. It does not pick its own shadow.
 
-Overlays use `overlay` as a tinted scrim with a 10px blur. Dialogs feel solid and quiet, not glassy. Focus always relies on the visible `ring`, never an oversized glow.
+Shadows take their colour from `--elevation-key` (the tight contact shadow) and `--elevation-ambient` (the wide soft one). A shadow tuned for a white page vanishes on a near-black one, so dark mode raises both, from 6% and 14% black to 40% and 60%. It also lifts `--popover` above `--card`, because on a dark page a lighter surface is what reads as closer. Write a new shadow against those two variables: `@theme inline` bakes a literal colour into the utility, and `.dark` can then no longer change it.
+
+Cards define their edge with `ring-1 ring-foreground/10` rather than a border or a shadow, which keeps a grid of cards from accumulating visual weight.
+
+Overlays use `overlay` as a scrim with a 10px blur. It is a light slate veil in light mode and black in dark, because a scrim lighter than the page makes the dialog look like a hole in it. Focus always relies on the visible `ring`, never an oversized glow.
+
+`shadow-xs`, `shadow-md` and `shadow-soft` ship for your own surfaces. No component uses `shadow-soft`.
 
 ## Motion
 
 Motion confirms a state change and nothing else.
 
-- Hover and press stay between `100ms` and `150ms` and feel immediate.
-- Dialogs open and close at `200ms`. They travel almost no distance, so anything slower reads as lag, and the overlay must share the panel's timing or the scrim is still darkening after the dialog has landed.
-- Sheets and drawers open at `500ms` and close at `300ms`. They earn the longer duration by sliding the full width or height of the viewport, and closing is faster because a dismissal should never feel like waiting.
-- Components honour `motion-reduce`. Keep the base experience complete without animation.
+| What moves                                 | Enter   | Exit    | Curve         |
+| ------------------------------------------ | ------- | ------- | ------------- |
+| Menus, popovers, tooltips, selects         | `150ms` | `100ms` | `ease-enter`  |
+| Dialogs, alert dialogs, prompts            | `200ms` | `150ms` | `ease-enter`  |
+| Sheets and drawers                         | `350ms` | `250ms` | `ease-drawer` |
+| Something already on screen changing place | `200ms` | `200ms` | `ease-move`   |
+
+- **Exit is faster than enter.** The person has already decided. An overlay always shares its panel's timing, or the scrim is still darkening after the dialog has landed.
+- **Floating panels grow from their trigger.** They scale from 95% with `origin-(--transform-origin)`, so the motion says where the panel came from.
+- **The keyboard skips it.** Opening a menu with a key, or moving between open menus, is instant (`data-instant`). Someone working at that speed is waiting for the menu, not watching it.
+- **A drawer follows the finger.** Base UI writes the drag position itself, so never add a second transform for it. The scrim fades with the drag.
+- **Buttons press to 97%.** Menu triggers, link buttons and grouped buttons do not: a trigger that shrinks moves the menu it anchors.
+- Hover stays between `100ms` and `150ms` and feels immediate.
+- Reduced motion is handled once, in the stylesheet. Keep the base experience complete without animation.
 
 No parallax, no decorative pulsing, no bounce.
 
@@ -512,9 +526,9 @@ Interiors breathe. Dense padding is the exception, not the default.
 
 Popovers, dropdowns, dialogs, sheets, and navigation popups share one quiet shell language.
 
-- Popover content is `8px` radius with 16px padding and `shadow-soft`, defaulting to a 288px width.
-- Dialog panels are `10px` radius with 24px padding, a border, and `shadow-lg`, capped at 512px on small screens and up.
-- Menu items are `8px` radius with tight padding, and use `accent` for focus rather than a hover-only style, so keyboard and pointer land in the same place. Destructive items tint their focus fill to `destructive/10`.
+- Popover content is `14px` radius with 16px padding and `shadow-popover`, defaulting to a 288px width.
+- Dialog panels are `18px` radius with 24px padding, a ring, and `shadow-lg`, capped at 512px on small screens and up.
+- Menu items are `10px` radius with tight padding, and use `accent` for focus rather than a hover-only style, so keyboard and pointer land in the same place. Destructive items tint their focus fill to `destructive/10`.
 - Tabs use a `muted` rail at `10px` radius with a 3px inset, and a `background` indicator at `8px` radius carrying `shadow-sm`. Inactive triggers sit at `foreground/60` and resolve to full `foreground` on hover.
 
 ### Badges
@@ -553,7 +567,7 @@ import { SearchIcon } from "blode-icons-react";
 
 ## Dark mode
 
-Dark mode mirrors the same system rather than introducing a second visual language. The relative hierarchy holds: background darker than card, card darker than accent, foreground near-white, destructive slightly softer.
+Dark mode mirrors the same system rather than introducing a second visual language. The relative hierarchy holds: background darker than card, card darker than popover, popover darker than accent, foreground near-white, destructive slightly softer.
 
 Borders and inputs switch to alpha-white so they read consistently against varying card tones, which is the one structural difference between the themes.
 
@@ -562,7 +576,7 @@ Borders and inputs switch to alpha-white so they read consistently against varyi
   --background: oklch(0.145 0 0); /* #0A0A0A */
   --foreground: oklch(0.985 0 0); /* #FAFAFA */
   --card: oklch(0.205 0 0); /* #171717 */
-  --popover: oklch(0.205 0 0); /* #171717 */
+  --popover: oklch(0.235 0 0); /* #1E1E1E */
   --primary: oklch(0.922 0 0); /* #E5E5E5 */
   --primary-foreground: oklch(0.205 0 0); /* #171717 */
   --secondary: oklch(0.269 0 0); /* #262626 */
@@ -575,7 +589,9 @@ Borders and inputs switch to alpha-white so they read consistently against varyi
   --input-hover: oklch(1 0 0 / 25%); /* white at 25% */
   --ring: oklch(0.556 0 0); /* #737373 */
   --surface: oklch(0.2 0 0); /* #161616 */
-  --overlay: oklch(0.326 0.03 258.3 / 0.7); /* #2B3544 at 70% */
+  --overlay: oklch(0 0 0 / 0.5); /* black at 50% */
+  --elevation-key: oklch(0 0 0 / 0.4);
+  --elevation-ambient: oklch(0 0 0 / 0.6);
 }
 ```
 

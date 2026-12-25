@@ -83,7 +83,7 @@ export function CodeBlockCommand({
         variant="ghost"
       >
         <span className="sr-only">
-          {state === "error" ? "Couldn't copy. Select the command and copy it by hand." : "Copy"}
+          {state === "error" ? "Couldn’t copy. Select the command and copy it by hand." : "Copy"}
         </span>
         <CopyIcon state={state} />
       </Button>

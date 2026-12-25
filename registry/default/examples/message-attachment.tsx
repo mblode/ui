@@ -32,7 +32,7 @@ export default function MessageAttachmentDemo() {
           </Attachment>
           <Bubble>
             <BubbleContent>
-              Here&apos;s the image. Can you add it to the PDF? Use it for the cover page.
+              Here’s the image. Can you add it to the PDF? Use it for the cover page.
             </BubbleContent>
           </Bubble>
         </MessageContent>
@@ -41,7 +41,7 @@ export default function MessageAttachmentDemo() {
         <MessageContent>
           <Bubble variant="muted">
             <BubbleContent>
-              Done. Here&apos;s the PDF with the image added as the cover page.
+              Done. Here’s the PDF with the image added as the cover page.
             </BubbleContent>
           </Bubble>
           <Attachment>

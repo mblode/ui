@@ -12,7 +12,7 @@ export default function InputGroupIcon() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput aria-label="Search" placeholder="Search..." />
+        <InputGroupInput aria-label="Search" placeholder="Search…" />
         <InputGroupAddon>
           <SearchIcon />
         </InputGroupAddon>

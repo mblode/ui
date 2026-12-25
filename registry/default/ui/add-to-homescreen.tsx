@@ -284,7 +284,7 @@ const getRecipe = (
     arrow: null,
     edge: "top",
     steps: [
-      { glyph: <MenuGlyph />, text: "Tap the menu in this app's browser bar." },
+      { glyph: <MenuGlyph />, text: "Tap the menu in this app’s browser bar." },
       { text: "Choose Open in browser, then install it from there." },
     ],
   };
@@ -304,7 +304,7 @@ const getRecipe = (
         steps: [
           {
             glyph: <ShareGlyph />,
-            text: "Tap Share in the toolbar below. In the compact layout, tap the ... button first.",
+            text: "Tap Share in the toolbar below. In the compact layout, tap the … button first.",
           },
           { glyph: <AddSquareGlyph />, text: `Choose Add to Home Screen. ${MENU_HINT}` },
         ],

@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, FolderIcon } from "blode-icons-react";
+import { FileTextIcon } from "blode-icons-react";
 import { Button } from "@/registry/default/ui/button";
 import {
   Empty,
@@ -14,22 +14,18 @@ export default function EmptyDemo() {
     <Empty>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <FolderIcon />
+          <FileTextIcon />
         </EmptyMedia>
-        <EmptyTitle>No Projects Yet</EmptyTitle>
+        <EmptyTitle>No invoices yet</EmptyTitle>
         <EmptyDescription>
-          You haven&apos;t created any projects yet. Get started by creating your first project.
+          Turn the hours you’ve logged into your first invoice, or bring in the ones you’ve already
+          sent.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent className="flex-row justify-center gap-2">
-        <Button>Create Project</Button>
-        <Button variant="outline">Import Project</Button>
+        <Button>Create invoice</Button>
+        <Button variant="outline">Import invoices</Button>
       </EmptyContent>
-      <Button asChild className="text-muted-foreground" size="sm" variant="link">
-        <button type="button">
-          Learn More <ArrowUpRightIcon />
-        </button>
-      </Button>
     </Empty>
   );
 }
