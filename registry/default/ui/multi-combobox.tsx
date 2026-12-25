@@ -173,12 +173,23 @@ const MultiCombobox = ({
       }
     },
     selectedItem: null,
-    stateReducer: (state, { changes, type }) =>
-      // Picking several in a row is the point, so a selection keeps the list open.
-      type === useCombobox.stateChangeTypes.InputKeyDownEnter ||
-      type === useCombobox.stateChangeTypes.ItemClick
-        ? { ...changes, highlightedIndex: 0, isOpen: state.isOpen }
-        : changes,
+    stateReducer: (state, { changes, type }) => {
+      switch (type) {
+        // Picking several in a row is the point, so a selection keeps the list open.
+        case useCombobox.stateChangeTypes.InputKeyDownEnter:
+        case useCombobox.stateChangeTypes.ItemClick: {
+          return { ...changes, highlightedIndex: 0, isOpen: state.isOpen };
+        }
+        // Downshift toggles on click, but the focus that came with the click has
+        // already opened the list, so a toggle would close it again.
+        case useCombobox.stateChangeTypes.InputClick: {
+          return state.isOpen ? state : changes;
+        }
+        default: {
+          return changes;
+        }
+      }
+    },
   });
 
   React.useImperativeHandle(ref, () => ({ clearInput: () => updateInputValue("") }), [
@@ -236,7 +247,7 @@ const MultiCombobox = ({
             data-slot="multi-combobox-input"
             placeholder={selectedItems.length === 0 ? placeholder : ""}
             {...getInputProps(
-              // oxlint-disable-next-line react/react-compiler -- Downshift takes the ref here and reads it only in handlers
+              // oxlint-disable-next-line react/refs -- Downshift takes the ref here and reads it only in handlers
               getDropdownProps({
                 "aria-label": ariaLabel,
                 // Downshift points this at a label it expects to render. Without
@@ -246,12 +257,6 @@ const MultiCombobox = ({
                 ...(id ? { id } : {}),
                 onChange: (event: React.ChangeEvent<HTMLInputElement>) =>
                   updateInputValue(event.target.value),
-                onClick: (event: React.MouseEvent<HTMLInputElement>) => {
-                  // Downshift toggles on click; the focus that came with this
-                  // click already opened the list, so a toggle would close it.
-                  Object.assign(event.nativeEvent, { preventDownshiftDefault: true });
-                  openMenu();
-                },
                 onFocus: openMenu,
                 preventKeyAction: isOpen,
                 ref: inputRef,

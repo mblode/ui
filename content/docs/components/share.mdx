@@ -62,6 +62,9 @@ the desktop. Everywhere else it copies `value` to the clipboard and raises a toa
 button always does something. Add a `<Toaster />` to your layout for the fallback to be
 visible.
 
+`copyMessage` sets that toast. If the clipboard is blocked too, `copyFailedMessage` is shown
+with the value after it, so the reader can still copy it by hand.
+
 Dismissing the share sheet is not a failure. `AbortError` and `NotAllowedError` reset the
 button silently: no confirmation tick, no error toast. Any other failure falls through to
 the copy path.

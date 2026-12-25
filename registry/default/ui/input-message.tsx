@@ -347,7 +347,7 @@ const InputMessage = ({
       ref={ref}
       role="presentation"
       {...mergeProps<"div">(
-        // oxlint-disable-next-line react/react-compiler -- the handlers read the ref, and only when they run
+        // oxlint-disable-next-line react/refs -- the handlers read the ref, and only when they run
         {
           onDragLeave: handleDragLeave,
           onDragOver: handleDragOver,

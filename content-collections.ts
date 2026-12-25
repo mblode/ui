@@ -143,11 +143,11 @@ const documents = defineCollection({
     // meta description and the Markdown mirror all follow the registry.
     const document = {
       ...source,
-      content: source.content.replace(COMPONENT_COUNT_REGEX, String(componentCount)),
-      description: source.description.replace(COMPONENT_COUNT_REGEX, String(componentCount)),
+      content: source.content.replaceAll(COMPONENT_COUNT_REGEX, String(componentCount)),
+      description: source.description.replaceAll(COMPONENT_COUNT_REGEX, String(componentCount)),
     };
     const slugAsParams = document._meta.path
-      .replace(WINDOWS_PATH_SEPARATOR_REGEX, "/")
+      .replaceAll(WINDOWS_PATH_SEPARATOR_REGEX, "/")
       .replace(INDEX_PATH_SUFFIX_REGEX, "");
     const body = await compileMDX(context, document, {
       rehypePlugins: [

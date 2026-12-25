@@ -39,12 +39,18 @@ import { Kbd } from "@/components/ui/kbd";
 ```
 
 ```tsx
-<Kbd>{/* Example usage */}</Kbd>
+<Kbd icon="mod" />
+<Kbd>K</Kbd>
 ```
+
+## Shortcut modifier
+
+`icon="mod"` follows the platform: ⌘ on Apple devices and Ctrl everywhere else. Use it for any shortcut that listens for either key, so nobody is shown a key their keyboard does not have.
 
 ## Props
 
-| Prop        | Type        | Default | Description                               |
-| ----------- | ----------- | ------- | ----------------------------------------- |
-| `className` | `string`    | `-`     | The class name to apply to the component. |
-| `children`  | `ReactNode` | `-`     | The content to display in the component.  |
+| Prop        | Type        | Default | Description                                    |
+| ----------- | ----------- | ------- | ---------------------------------------------- |
+| `className` | `string`    | `-`     | The class name to apply to the component.      |
+| `children`  | `ReactNode` | `-`     | The content to display in the component.       |
+| `icon`      | `string`    | `-`     | Draws a named key, such as `shift` or `enter`. |

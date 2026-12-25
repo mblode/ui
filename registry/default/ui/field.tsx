@@ -92,6 +92,7 @@ const FieldContent = ({ className, ...props }: React.ComponentProps<"div">) => (
 );
 
 const FieldLabel = ({ className, ...props }: React.ComponentProps<typeof Label>) => (
+  // oxlint-disable-next-line jsx-a11y/label-has-associated-control -- the caller passes `htmlFor` or wraps the control
   <Label
     className={cn(
       "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",

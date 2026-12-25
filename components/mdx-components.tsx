@@ -329,7 +329,7 @@ export function Mdx({ code }: MdxProps) {
 
   return (
     <div className="mdx">
-      {/* oxlint-disable-next-line react/react-compiler -- useMDXComponent compiles the MDX source into a component at runtime; that is the library's API, and it memoises on `code` itself */}
+      {/* oxlint-disable-next-line react/static-components -- useMDXComponent compiles the MDX source into a component at runtime; that is the library's API, and it memoises on `code` itself */}
       <Component components={components} />
     </div>
   );

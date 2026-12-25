@@ -13,7 +13,7 @@ Node 22.12 or later (vitest and oxlint's floor; Next 16 alone needs 20.9); verif
 - `npm run check`: registry dependency check, then `ultracite check`
 - `npm run fix`: `ultracite fix` over the whole repo; the pre-commit hook already formats staged files
 - `npm test`: vitest (`npx vitest run <file> --reporter=dot` for one file)
-- `npm run test:instant`: Playwright against a production build on port 3200: instant navigation, and axe over the demos on every component page in light at desktop width and dark at phone width
+- `npm run test:instant`: Playwright against a production build on port 3200: instant navigation, `behaviour.spec.ts` for faults that once shipped, and axe over the demos on every component page in light at desktop width and dark at phone width
 - `npm run build:registry`: rebuild `public/r/` and `__registry__/` only
 
 ## Verification

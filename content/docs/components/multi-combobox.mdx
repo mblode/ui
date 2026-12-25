@@ -51,7 +51,7 @@ const frameworks = [
   { id: "angular", label: "Angular" },
 ];
 
-<MultiCombobox options={frameworks} placeholder="Select frameworks..." />;
+<MultiCombobox aria-label="Frameworks" options={frameworks} placeholder="Select frameworks..." />;
 ```
 
 ## Features
@@ -76,3 +76,9 @@ const frameworks = [
 | `inputClassName`    | `string`                                             | `-`      | Additional class names for the root input container. |
 | `disabled`          | `boolean`                                            | `false`  | Whether the component is disabled.                   |
 | `maxDropdownHeight` | `number`                                             | `250`    | Maximum dropdown height in pixels before scrolling.  |
+| `aria-label`        | `string`                                             | `-`      | Names the field when no visible label does.          |
+| `id`                | `string`                                             | `-`      | Id of the input, for a `<Label htmlFor>`.            |
+
+## Accessibility
+
+Name the field with `aria-label`, `aria-labelledby`, or an `id` that a `<Label>` points at. Each selected item has its own remove button, named after the item, and Backspace in an empty field removes the last one.

@@ -71,6 +71,8 @@ export interface ImageComparisonProps extends Omit<React.ComponentProps<"div">, 
   ratio?: number;
 }
 
+const DEFAULT_RATIO = 16 / 9;
+
 const ImageComparison = ({
   after,
   before,
@@ -80,7 +82,7 @@ const ImageComparison = ({
   onPositionChange,
   orientation = "horizontal",
   position,
-  ratio = 16 / 9,
+  ratio = DEFAULT_RATIO,
   ref,
   ...props
 }: ImageComparisonProps) => {
