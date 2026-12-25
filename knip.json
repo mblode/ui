@@ -1,5 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["content-collections.ts"],
-  "ignoreDependencies": ["critters"]
+  "ignoreDependencies": ["critters"],
+  "ignoreIssues": {
+    "registry/default/**": ["exports", "types"]
+  }
 }
