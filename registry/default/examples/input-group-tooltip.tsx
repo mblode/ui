@@ -11,7 +11,7 @@ export default function InputGroupTooltip() {
   return (
     <div className="grid w-full max-w-sm gap-4">
       <InputGroup>
-        <InputGroupInput placeholder="Enter password" type="password" />
+        <InputGroupInput aria-label="Password" placeholder="Enter password" type="password" />
         <InputGroupAddon align="inline-end">
           <Tooltip>
             <TooltipTrigger
@@ -26,7 +26,7 @@ export default function InputGroupTooltip() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Your email address" />
+        <InputGroupInput aria-label="Email" placeholder="Your email address" />
         <InputGroupAddon align="inline-end">
           <Tooltip>
             <TooltipTrigger
@@ -41,17 +41,19 @@ export default function InputGroupTooltip() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Enter API key" />
-        <Tooltip>
-          <TooltipTrigger render={<InputGroupAddon />}>
-            <InputGroupButton aria-label="Help" size="icon-xs" variant="ghost">
+        <InputGroupInput aria-label="API key" placeholder="Enter API key" />
+        <InputGroupAddon align="inline-end">
+          <Tooltip>
+            <TooltipTrigger
+              render={<InputGroupButton aria-label="Help" size="icon-xs" variant="ghost" />}
+            >
               <HelpCircle />
-            </InputGroupButton>
-          </TooltipTrigger>
-          <TooltipContent side="left">
-            <p>Click for help with API keys</p>
-          </TooltipContent>
-        </Tooltip>
+            </TooltipTrigger>
+            <TooltipContent side="left">
+              <p>Click for help with API keys</p>
+            </TooltipContent>
+          </Tooltip>
+        </InputGroupAddon>
       </InputGroup>
     </div>
   );

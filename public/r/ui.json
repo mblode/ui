@@ -1,5 +1,5 @@
 {
-  "$schema": "https://blode.co/ui/schema/registry-item.json",
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ui",
   "title": "Blode UI",
   "author": "Matthew Blode",
@@ -10,7 +10,7 @@
     "class-variance-authority",
     "blode-icons-react"
   ],
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["@blode/utils"],
   "cssVars": {
     "theme": {
       "field-height": "48px",
@@ -37,8 +37,11 @@
       "code": "oklch(0.98 0 0)",
       "code-foreground": "oklch(0.145 0 0)",
       "input-hover": "oklch(0.87 0 0)",
+      "muted-foreground": "oklch(0.54 0 0)",
       "overlay": "oklch(0.832 0.015 251.2 / 0.7)",
-      "placeholder-foreground": "oklch(0.556 0 0)",
+      "placeholder-foreground": "oklch(0.54 0 0)",
+      "ring": "oklch(0.556 0 0)",
+      "sidebar-ring": "oklch(0.556 0 0)",
       "success": "oklch(0.527 0.154 150.069)",
       "success-foreground": "oklch(1 0 0)",
       "surface": "oklch(0.98 0 0)",
@@ -50,8 +53,11 @@
       "code": "oklch(0.2 0 0)",
       "code-foreground": "oklch(0.708 0 0)",
       "input-hover": "oklch(1 0 0 / 25%)",
+      "muted-foreground": "oklch(0.708 0 0)",
       "overlay": "oklch(0.326 0.03 258.3 / 0.7)",
       "placeholder-foreground": "oklch(0.708 0 0)",
+      "ring": "oklch(0.556 0 0)",
+      "sidebar-ring": "oklch(0.556 0 0)",
       "success": "oklch(0.723 0.219 149.579)",
       "success-foreground": "oklch(0.266 0.065 152.934)",
       "surface": "oklch(0.2 0 0)",

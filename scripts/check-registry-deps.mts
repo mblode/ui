@@ -1,32 +1,39 @@
+import { existsSync } from "node:fs";
 import { builtinModules } from "node:module";
 import path from "node:path";
 import { registrySchema } from "shadcn/schema";
 import { Project, SyntaxKind } from "ts-morph";
 
 import { registry } from "../registry/index";
-import { STYLE_BASE_DEPENDENCIES, STYLE_BASE_REGISTRY_DEPENDENCIES } from "../registry/style-base";
+import { PUBLISHED_ITEM_TYPES } from "../registry/item-types";
 
-const CHECKED_TYPES = new Set(["registry:ui", "registry:lib", "registry:block", "registry:base"]);
 const IGNORED_PACKAGES = new Set(["next", "react", "react-dom"]);
 
 const NODE_PREFIX_RE = /^node:/u;
-const LEADING_AT_RE = /^@/u;
-const HTTP_URL_RE = /^https?:\/\//u;
+const EXTENSION_RE = /\.\w+$/u;
+const SCRIPT_RE = /\.tsx?$/u;
+const SCOPE = `@${registry.name}/`;
 const SCOPED_WITH_VERSION_RE = /^(?<name>@[^/]+\/[^/@]+)(?:@.*)?$/u;
+const LOCAL_ITEM_RE = /^@\/registry\/default\/(?<folder>[\w-]+)\/(?<name>[\w-]+)$/u;
+/** Where the CLI writes each file type, against the alias the emitted imports use. */
+const FOLDER_TYPES: Record<string, string> = {
+  hooks: "registry:hook",
+  lib: "registry:lib",
+  ui: "registry:ui",
+};
 const UNSCOPED_DECLARED_WITH_VERSION_RE = /^(?<name>[^/@]+)(?:@.*)?$/u;
-const UNSCOPED_REGISTRY_WITH_VERSION_RE = /^(?<name>[^@]+)(?:@.*)?$/u;
 
 const NODE_BUILTINS = new Set(
   builtinModules.flatMap((mod) => [mod, mod.replace(NODE_PREFIX_RE, "")]),
 );
 
+const sourcePath = (filePath: string) => path.join(process.cwd(), "registry", "default", filePath);
+
+const resolveSibling = (filePath: string, specifier: string) =>
+  path.posix.join(path.posix.dirname(filePath), specifier).replace(EXTENSION_RE, "");
+
 type AliasMatcher = (specifier: string) => boolean;
 type RegistryItem = (typeof registry.items)[number];
-interface DependencyIssue {
-  item: string;
-  missing: { dependency: string; files: string[] }[];
-  type: string;
-}
 
 function createAliasMatchers(project: Project): AliasMatcher[] {
   const paths = project.getCompilerOptions().paths ?? {};
@@ -69,24 +76,6 @@ function normalizeDeclaredDependency(dependency: string): string {
   }
 
   return value.split("/")[0] ?? value;
-}
-
-function normalizeRegistryReference(reference: string): string {
-  let value = reference.trim();
-  if (value.startsWith("npm:")) {
-    value = value.slice(4);
-  }
-
-  if (value.startsWith("@")) {
-    const scoped = value.match(SCOPED_WITH_VERSION_RE);
-    if (scoped?.[1]) {
-      return scoped[1];
-    }
-    return value;
-  }
-
-  const unscoped = value.match(UNSCOPED_REGISTRY_WITH_VERSION_RE);
-  return unscoped?.[1] ?? value;
 }
 
 function extractPackageName(specifier: string): string | null {
@@ -166,266 +155,97 @@ function collectSpecifiers(sourceFile: import("ts-morph").SourceFile): Set<strin
   return specifiers;
 }
 
-function createRegistryItemLookup(
-  items: RegistryItem[],
-  registryName: string,
-): Map<string, RegistryItem> {
-  const lookup = new Map<string, RegistryItem>();
-  const [rawScope] = registryName.split("/");
-  const scope = rawScope ? rawScope.replace(LEADING_AT_RE, "") : "";
-  const scopedPrefix = scope ? `@${scope}/` : "";
+/**
+ * Every problem below type-checks and builds here, then breaks in a consumer's
+ * project, because `@/registry/default/*` always resolves in this repo.
+ */
+function findProblems(item: RegistryItem, project: Project, matchers: AliasMatcher[]): string[] {
+  const problems: string[] = [];
+  const owned = new Set(registry.items.map(({ name }) => name));
+  const npm = new Set((item.dependencies ?? []).map(normalizeDeclaredDependency));
+  const local = new Set(item.registryDependencies);
+  const ownFiles = new Set<string>();
 
-  for (const item of items) {
-    lookup.set(item.name, item);
-
-    if (scopedPrefix) {
-      lookup.set(`${scopedPrefix}${item.name}`, item);
+  // The CLI resolves a bare name against shadcn's registry, not this one.
+  for (const reference of local) {
+    if (owned.has(reference)) {
+      problems.push(`"${reference}" installs shadcn's item; write "${SCOPE}${reference}"`);
+    } else if (reference.startsWith(SCOPE) && !owned.has(reference.slice(SCOPE.length))) {
+      problems.push(`"${reference}" is not in this registry`);
     }
+  }
 
-    if (item.name.startsWith("@")) {
-      const slashIndex = item.name.indexOf("/");
-      if (slashIndex > 0 && slashIndex < item.name.length - 1) {
-        lookup.set(item.name.slice(slashIndex + 1), item);
+  for (const file of item.files ?? []) {
+    const { path: filePath, type } = typeof file === "string" ? { path: file, ...item } : file;
+    const [folder] = filePath.split("/");
+    ownFiles.add(filePath.replace(EXTENSION_RE, ""));
+
+    if (!existsSync(sourcePath(filePath))) {
+      problems.push(`${filePath} does not exist`);
+    }
+    if (FOLDER_TYPES[folder] && FOLDER_TYPES[folder] !== type) {
+      problems.push(
+        `${filePath} is "${type}"; the CLI needs "${FOLDER_TYPES[folder]}" to place it`,
+      );
+    }
+  }
+
+  for (const file of item.files ?? []) {
+    const filePath = typeof file === "string" ? file : file.path;
+    const sourceFile = SCRIPT_RE.test(filePath)
+      ? project.addSourceFileAtPathIfExists(sourcePath(filePath))
+      : undefined;
+
+    for (const specifier of sourceFile ? collectSpecifiers(sourceFile) : []) {
+      const match = LOCAL_ITEM_RE.exec(specifier);
+      const packageName = resolveExternalPackage(specifier, matchers);
+
+      if (match?.groups) {
+        const { folder, name } = match.groups;
+        if (!ownFiles.has(`${folder}/${name}`) && !local.has(`${SCOPE}${name}`)) {
+          problems.push(`${filePath} imports "${name}"; add "${SCOPE}${name}"`);
+        }
+      } else if (specifier.startsWith("@/")) {
+        problems.push(`${filePath} imports "${specifier}", which is not a registry item`);
+      } else if (specifier.startsWith(".") && !ownFiles.has(resolveSibling(filePath, specifier))) {
+        problems.push(`${filePath} imports "${specifier}"; use the "@/registry/default" path`);
+      } else if (packageName && !npm.has(packageName)) {
+        problems.push(`${filePath} imports "${packageName}"; add it to dependencies`);
       }
     }
   }
 
-  return lookup;
-}
-
-function resolveRegistryItem(
-  reference: string,
-  lookup: Map<string, RegistryItem>,
-): RegistryItem | null {
-  const normalized = normalizeRegistryReference(reference);
-  if (!normalized || HTTP_URL_RE.test(normalized)) {
-    return null;
-  }
-
-  const candidates = [normalized];
-  const slashIndex = normalized.indexOf("/");
-  if (slashIndex > 0 && slashIndex < normalized.length - 1) {
-    candidates.push(normalized.slice(slashIndex + 1));
-  }
-
-  for (const candidate of candidates) {
-    const item = lookup.get(candidate);
-    if (item) {
-      return item;
-    }
-  }
-
-  return null;
-}
-
-function collectDeclaredDependencies(
-  item: RegistryItem,
-  lookup: Map<string, RegistryItem>,
-  cache: Map<string, Set<string>>,
-  visiting = new Set<string>(),
-): Set<string> {
-  const cached = cache.get(item.name);
-  if (cached) {
-    return new Set(cached);
-  }
-
-  if (visiting.has(item.name)) {
-    return new Set();
-  }
-
-  visiting.add(item.name);
-
-  const collected = new Set(
-    [...(item.dependencies ?? []), ...(item.devDependencies ?? [])].map(
-      normalizeDeclaredDependency,
-    ),
-  );
-
-  for (const registryDependency of item.registryDependencies ?? []) {
-    const dependencyItem = resolveRegistryItem(registryDependency, lookup);
-    if (!dependencyItem) {
-      continue;
-    }
-
-    const transitiveDependencies = collectDeclaredDependencies(
-      dependencyItem,
-      lookup,
-      cache,
-      visiting,
-    );
-    for (const dependency of transitiveDependencies) {
-      collected.add(dependency);
-    }
-  }
-
-  visiting.delete(item.name);
-  cache.set(item.name, new Set(collected));
-  return collected;
-}
-
-function collectSharedStyleDependencies(
-  lookup: Map<string, RegistryItem>,
-  cache: Map<string, Set<string>>,
-): Set<string> {
-  const shared = new Set(
-    STYLE_BASE_DEPENDENCIES.map((dependency) => normalizeDeclaredDependency(dependency)),
-  );
-
-  for (const registryDependency of STYLE_BASE_REGISTRY_DEPENDENCIES) {
-    const dependencyItem = resolveRegistryItem(registryDependency, lookup);
-    if (!dependencyItem) {
-      continue;
-    }
-
-    const transitiveDependencies = collectDeclaredDependencies(dependencyItem, lookup, cache);
-    for (const dependency of transitiveDependencies) {
-      shared.add(dependency);
-    }
-  }
-
-  return shared;
-}
-
-function collectImportedPackagesForItem(
-  item: RegistryItem,
-  project: Project,
-  aliasMatchers: AliasMatcher[],
-): Map<string, Set<string>> {
-  const packageToFiles = new Map<string, Set<string>>();
-
-  for (const rawFile of item.files ?? []) {
-    const filePath = typeof rawFile === "string" ? rawFile : rawFile.path;
-    const absolutePath = path.join(process.cwd(), "registry", "default", filePath);
-    const sourceFile = project.addSourceFileAtPathIfExists(absolutePath);
-
-    if (!sourceFile) {
-      continue;
-    }
-
-    for (const specifier of collectSpecifiers(sourceFile)) {
-      const externalPackage = resolveExternalPackage(specifier, aliasMatchers);
-      if (!externalPackage) {
-        continue;
-      }
-
-      if (!packageToFiles.has(externalPackage)) {
-        packageToFiles.set(externalPackage, new Set());
-      }
-      packageToFiles.get(externalPackage)?.add(`registry/default/${filePath}`);
-    }
-  }
-
-  return packageToFiles;
-}
-
-function findIssueForItem(
-  item: RegistryItem,
-  project: Project,
-  aliasMatchers: AliasMatcher[],
-  itemLookup: Map<string, RegistryItem>,
-  dependencyCache: Map<string, Set<string>>,
-  sharedStyleDependencies: Set<string>,
-): DependencyIssue | null {
-  if (!CHECKED_TYPES.has(item.type)) {
-    return null;
-  }
-
-  const declaredDependencies = collectDeclaredDependencies(item, itemLookup, dependencyCache);
-  for (const dependency of sharedStyleDependencies) {
-    declaredDependencies.add(dependency);
-  }
-
-  const packageToFiles = collectImportedPackagesForItem(item, project, aliasMatchers);
-
-  const missing = [...packageToFiles.entries()]
-    .filter(([dependency]) => !declaredDependencies.has(dependency))
-    .toSorted(([left], [right]) => left.localeCompare(right))
-    .map(([dependency, files]) => ({
-      dependency,
-      files: [...files].toSorted(),
-    }));
-
-  if (missing.length === 0) {
-    return null;
-  }
-
-  return {
-    item: item.name,
-    missing,
-    type: item.type,
-  };
-}
-
-function collectIssues(
-  items: RegistryItem[],
-  project: Project,
-  aliasMatchers: AliasMatcher[],
-  itemLookup: Map<string, RegistryItem>,
-  dependencyCache: Map<string, Set<string>>,
-  sharedStyleDependencies: Set<string>,
-): DependencyIssue[] {
-  const issues: DependencyIssue[] = [];
-
-  for (const item of items) {
-    const issue = findIssueForItem(
-      item,
-      project,
-      aliasMatchers,
-      itemLookup,
-      dependencyCache,
-      sharedStyleDependencies,
-    );
-
-    if (issue) {
-      issues.push(issue);
-    }
-  }
-
-  return issues;
-}
-
-function reportIssues(issues: DependencyIssue[]): void {
-  if (issues.length === 0) {
-    console.log("✅ Registry dependency declarations are in sync.");
-    return;
-  }
-
-  console.error("❌ Registry dependency check failed.");
-  for (const issue of issues) {
-    console.error(`\n- ${issue.item} (${issue.type})`);
-    for (const missing of issue.missing) {
-      console.error(`  - missing "${missing.dependency}" imported by: ${missing.files.join(", ")}`);
-    }
-  }
-
-  console.error(
-    "\nAdd missing packages to the relevant item `dependencies` in its `_registry.ts` entry.",
-  );
-  process.exit(1);
+  return [...new Set(problems)];
 }
 
 function run(): void {
-  const parsedRegistry = registrySchema.parse(registry);
+  const { items } = registrySchema.parse(registry);
   const project = new Project({
     skipAddingFilesFromTsConfig: true,
     tsConfigFilePath: path.join(process.cwd(), "tsconfig.json"),
   });
-  const aliasMatchers = createAliasMatchers(project);
+  const matchers = createAliasMatchers(project);
+  let failed = false;
 
-  const itemLookup = createRegistryItemLookup(parsedRegistry.items, parsedRegistry.name);
-  const dependencyCache = new Map<string, Set<string>>();
-  const sharedStyleDependencies = collectSharedStyleDependencies(itemLookup, dependencyCache);
+  for (const item of items) {
+    const problems = PUBLISHED_ITEM_TYPES.has(item.type)
+      ? findProblems(item, project, matchers)
+      : [];
 
-  const issues = collectIssues(
-    parsedRegistry.items,
-    project,
-    aliasMatchers,
-    itemLookup,
-    dependencyCache,
-    sharedStyleDependencies,
-  );
+    if (problems.length > 0) {
+      failed = true;
+      console.error(
+        `\n- ${item.name} (${item.type})\n${problems.map((p) => `  - ${p}`).join("\n")}`,
+      );
+    }
+  }
 
-  reportIssues(issues);
+  if (failed) {
+    console.error("\n❌ Registry dependency check failed. Fix the item's `_registry.ts` entry.");
+    process.exit(1);
+  }
+
+  console.log("✅ Registry items declare everything they import.");
 }
 
 try {

@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import type { HTMLMotionProps } from "motion/react";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { FileThumbnail } from "@/registry/default/ui/file-thumbnail";
 
 interface ChatMessageProps extends Omit<HTMLMotionProps<"div">, "children"> {
@@ -91,6 +91,8 @@ const ChatMessage = ({
             "pointer-events-none opacity-0 transition-opacity duration-150",
             "group-hover:pointer-events-auto group-hover:opacity-100",
             "group-focus-within:pointer-events-auto group-focus-within:opacity-100",
+            // Nothing hovers on a touch screen, so the actions stay in view there.
+            "[@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100",
           )}
         >
           {showTime && <span className="tabular-figures">{time}</span>}

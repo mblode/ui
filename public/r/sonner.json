@@ -1,10 +1,10 @@
 {
-  "$schema": "https://blode.co/ui/schema/registry-item.json",
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sonner",
   "title": "Sonner",
   "author": "Matthew Blode",
   "description": "A toast notification component powered by Sonner.",
-  "dependencies": ["sonner", "next-themes"],
+  "dependencies": ["blode-icons-react", "next-themes", "sonner"],
   "files": [
     {
       "path": "ui/sonner.tsx",

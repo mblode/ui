@@ -34,9 +34,13 @@ export default function DatePickerWithPresets() {
           {date ? format(date, "PPP") : <span>Pick a date</span>}
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="flex w-auto flex-col space-y-2 p-2">
+      <PopoverContent
+        aria-label="Choose a date"
+        align="start"
+        className="flex w-auto flex-col space-y-2 p-2"
+      >
         <Select onValueChange={(value) => setDate(addDays(new Date(), Math.trunc(Number(value))))}>
-          <SelectTrigger>
+          <SelectTrigger aria-label="Preset">
             <SelectValue placeholder="Select" />
           </SelectTrigger>
           <SelectContent position="popper">

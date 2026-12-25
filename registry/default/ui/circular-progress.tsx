@@ -2,7 +2,7 @@
 
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 interface CircularProgressProps extends React.ComponentProps<"div"> {
   hideText?: boolean;
@@ -11,6 +11,8 @@ interface CircularProgressProps extends React.ComponentProps<"div"> {
 }
 
 const CircularProgress = ({
+  "aria-label": ariaLabel = "Progress",
+  "aria-labelledby": ariaLabelledBy,
   value,
   strokeWidth = 4,
   className,
@@ -24,9 +26,19 @@ const CircularProgress = ({
 
   return (
     <div className={cn("relative", className)} {...props}>
-      <progress aria-label="Circular progress" className="sr-only" max={100} value={percentage} />
-      <svg className="size-full -rotate-90" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
-        <title>Circular progress</title>
+      <progress
+        aria-label={ariaLabelledBy ? undefined : ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        className="sr-only"
+        max={100}
+        value={percentage}
+      />
+      <svg
+        aria-hidden="true"
+        className="size-full -rotate-90"
+        viewBox="0 0 36 36"
+        xmlns="http://www.w3.org/2000/svg"
+      >
         <circle
           className="stroke-current text-primary/30"
           cx="18"
@@ -52,9 +64,12 @@ const CircularProgress = ({
       </svg>
 
       {!hideText && (
-        <div className="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 leading-none">
+        <div
+          aria-hidden="true"
+          className="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 leading-none"
+        >
           <span className="text-center font-bold text-primary leading-none dark:text-foreground">
-            {percentage}%
+            {Math.round(percentage)}%
           </span>
         </div>
       )}

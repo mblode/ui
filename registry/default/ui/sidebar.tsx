@@ -9,7 +9,7 @@ import type * as React from "react";
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useState } from "react";
 
 import { useIsMobile } from "@/registry/default/hooks/use-mobile";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
 import { Input } from "@/registry/default/ui/input";
 import { Separator } from "@/registry/default/ui/separator";
@@ -101,7 +101,12 @@ const SidebarProvider = ({
   // Adds a keyboard shortcut to toggle the sidebar.
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
+      // An editor that bolds on this shortcut has already claimed it.
+      if (
+        !event.defaultPrevented &&
+        event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
+        (event.metaKey || event.ctrlKey)
+      ) {
         event.preventDefault();
         toggleSidebar();
       }
@@ -184,9 +189,13 @@ const Sidebar = ({
 
   if (isMobile) {
     return (
-      <Sheet onOpenChange={setOpenMobile} open={openMobile} {...props}>
+      <Sheet onOpenChange={setOpenMobile} open={openMobile}>
         <SheetContent
-          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+          {...props}
+          className={cn(
+            "w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden",
+            className,
+          )}
           data-mobile="true"
           data-sidebar="sidebar"
           data-slot="sidebar"
@@ -194,6 +203,7 @@ const Sidebar = ({
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+              ...props.style,
             } as React.CSSProperties
           }
         >
@@ -303,17 +313,20 @@ const SidebarRail = ({ className, ...props }: React.ComponentProps<"button">) =>
   );
 };
 
-const SidebarInset = ({ className, ...props }: React.ComponentProps<"main">) => (
-  <main
-    className={cn(
-      "relative flex w-full flex-1 flex-col bg-background",
-      "md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2 md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm",
-      className,
-    )}
-    data-slot="sidebar-inset"
-    {...props}
-  />
-);
+const SidebarInset = ({ className, render, ...props }: useRender.ComponentProps<"main">) =>
+  useRender({
+    defaultTagName: "main",
+    props: {
+      ...props,
+      className: cn(
+        "relative flex w-full flex-1 flex-col bg-background",
+        "md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2 md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm",
+        className,
+      ),
+      "data-slot": "sidebar-inset",
+    } as Record<string, unknown>,
+    render,
+  });
 
 const SidebarInput = ({ className, ...props }: React.ComponentProps<typeof Input>) => (
   <Input
@@ -376,8 +389,9 @@ const SidebarGroupLabel = ({
   className,
   asChild = false,
   children,
+  render,
   ...props
-}: React.ComponentProps<"div"> & { asChild?: boolean }) =>
+}: useRender.ComponentProps<"div"> & { asChild?: boolean }) =>
   useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
@@ -390,7 +404,7 @@ const SidebarGroupLabel = ({
       },
       asChild ? props : { ...props, children },
     ),
-    render: asChild ? (children as React.ReactElement) : undefined,
+    render: asChild ? (children as React.ReactElement) : render,
     state: {
       sidebar: "group-label",
       slot: "sidebar-group-label",
@@ -401,8 +415,9 @@ const SidebarGroupAction = ({
   className,
   asChild = false,
   children,
+  render,
   ...props
-}: React.ComponentProps<"button"> & { asChild?: boolean }) =>
+}: useRender.ComponentProps<"button"> & { asChild?: boolean }) =>
   useRender({
     defaultTagName: "button",
     props: mergeProps<"button">(
@@ -417,7 +432,7 @@ const SidebarGroupAction = ({
       },
       asChild ? props : { ...props, children },
     ),
-    render: asChild ? (children as React.ReactElement) : undefined,
+    render: asChild ? (children as React.ReactElement) : render,
     state: {
       sidebar: "group-action",
       slot: "sidebar-group-action",
@@ -452,7 +467,7 @@ const SidebarMenuItem = ({ className, ...props }: React.ComponentProps<"li">) =>
 );
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active]:bg-sidebar-accent data-[active]:font-medium data-[active]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active]:bg-sidebar-accent data-[active]:font-medium data-[active]:text-sidebar-accent-foreground data-popup-open:hover:bg-sidebar-accent data-popup-open:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
   {
     defaultVariants: {
       size: "default",
@@ -467,7 +482,7 @@ const sidebarMenuButtonVariants = cva(
       variant: {
         default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         outline:
-          "bg-background shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
+          "bg-background shadow-[0_0_0_1px_var(--sidebar-border)] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent)]",
       },
     },
   },
@@ -481,8 +496,9 @@ const SidebarMenuButton = ({
   tooltip,
   className,
   children,
+  render,
   ...props
-}: React.ComponentProps<"button"> & {
+}: useRender.ComponentProps<"button"> & {
   asChild?: boolean;
   isActive?: boolean;
   tooltip?: string | React.ComponentProps<typeof TooltipContent>;
@@ -497,7 +513,7 @@ const SidebarMenuButton = ({
       },
       asChild ? props : { ...props, children },
     ),
-    render: asChild ? (children as React.ReactElement) : undefined,
+    render: asChild ? (children as React.ReactElement) : render,
     state: {
       active: isActive,
       sidebar: "menu-button",
@@ -514,7 +530,7 @@ const SidebarMenuButton = ({
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>{button}</TooltipTrigger>
+      <TooltipTrigger render={button} />
       <TooltipContent
         align="center"
         hidden={state !== "collapsed" || isMobile}
@@ -530,8 +546,9 @@ const SidebarMenuAction = ({
   asChild = false,
   showOnHover = false,
   children,
+  render,
   ...props
-}: React.ComponentProps<"button"> & {
+}: useRender.ComponentProps<"button"> & {
   asChild?: boolean;
   showOnHover?: boolean;
 }) =>
@@ -548,13 +565,13 @@ const SidebarMenuAction = ({
           "peer-data-[size=lg]/menu-button:top-2.5",
           "group-data-[collapsible=icon]:hidden",
           showOnHover &&
-            "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 peer-data-[active]/menu-button:text-sidebar-accent-foreground md:opacity-0",
+            "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-popup-open:opacity-100 peer-data-[active]/menu-button:text-sidebar-accent-foreground md:opacity-0",
           className,
         ),
       },
       asChild ? props : { ...props, children },
     ),
-    render: asChild ? (children as React.ReactElement) : undefined,
+    render: asChild ? (children as React.ReactElement) : render,
     state: {
       sidebar: "menu-action",
       slot: "sidebar-menu-action",
@@ -644,8 +661,9 @@ const SidebarMenuSubButton = ({
   isActive = false,
   className,
   children,
+  render,
   ...props
-}: React.ComponentProps<"a"> & {
+}: useRender.ComponentProps<"a"> & {
   asChild?: boolean;
   size?: "sm" | "md";
   isActive?: boolean;
@@ -665,7 +683,7 @@ const SidebarMenuSubButton = ({
       },
       asChild ? props : { ...props, children },
     ),
-    render: asChild ? (children as React.ReactElement) : undefined,
+    render: asChild ? (children as React.ReactElement) : render,
     state: {
       active: isActive,
       sidebar: "menu-sub-button",

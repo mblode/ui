@@ -51,7 +51,7 @@ const StatusList = ({
   setSelectedStatus: (status: Status | null) => void;
 }) => (
   <Command>
-    <CommandInput placeholder="Filter status..." />
+    <CommandInput aria-label="Status" placeholder="Filter status..." />
     <CommandList>
       <CommandEmpty>No results found.</CommandEmpty>
       <CommandGroup>

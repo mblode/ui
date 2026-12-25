@@ -7,7 +7,7 @@ import { createContext, isValidElement, useContext, useId, useMemo } from "react
 import { Controller, FormProvider, useFormContext, useFormState } from "react-hook-form";
 import type { ControllerProps, FieldPath, FieldValues } from "react-hook-form";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Label } from "@/registry/default/ui/label";
 
 const Form = FormProvider;

@@ -14,8 +14,7 @@ const CollapsibleTrigger = ({
 }: React.ComponentProps<typeof CollapsiblePrimitive.Trigger> & {
   asChild?: boolean;
 }) => {
-  const render =
-    asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined;
+  const render = asChild ? (children as React.ReactElement) : undefined;
 
   return (
     <CollapsiblePrimitive.Trigger data-slot="collapsible-trigger" render={render} {...props}>

@@ -105,6 +105,7 @@ export default function FormTanstackArray() {
                               <FieldContent>
                                 <InputGroup>
                                   <InputGroupInput
+                                    aria-label={`Email ${index + 1}`}
                                     aria-invalid={isSubFieldInvalid}
                                     autoComplete="email"
                                     id={`form-tanstack-array-email-${index}`}

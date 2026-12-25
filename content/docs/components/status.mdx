@@ -1,0 +1,75 @@
+---
+title: Status
+description: A coloured dot with a label for the state of something.
+component: true
+---
+
+<ComponentPreview name="status-demo" description="Four states of a service" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://blode.co/ui/r/status.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install class-variance-authority cn
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="status" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Status } from "@/components/ui/status";
+```
+
+```tsx
+<Status variant="success">Operational</Status>
+```
+
+Set `live` when something is happening right now, such as a deploy in progress. The dot pulses,
+and stays still for people who ask for reduced motion.
+
+## Accessibility
+
+The label is required. The dot is hidden from assistive technology, so the words have to carry the
+state on their own: write "Failed", not "Deployment".
+
+To announce a change, put the status inside an element with `role="status"` that is on the page
+before the state changes.
+
+## Props
+
+| Prop       | Type                                                   | Default     | Description                   |
+| ---------- | ------------------------------------------------------ | ----------- | ----------------------------- |
+| `variant`  | `"neutral" \| "success" \| "warning" \| "destructive"` | `"neutral"` | The colour of the dot.        |
+| `live`     | `boolean`                                              | `false`     | Pulses the dot.               |
+| `children` | `ReactNode`                                            | -           | The state in words. Required. |

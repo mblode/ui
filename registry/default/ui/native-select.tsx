@@ -1,7 +1,7 @@
 import { ChevronDownIcon } from "blode-icons-react";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const NativeSelect = ({
   className,

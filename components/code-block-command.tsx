@@ -53,7 +53,7 @@ export function CodeBlockCommand({
           <TabsList className="rounded-none bg-transparent p-0">
             {Object.entries(tabs).map(([key]) => (
               <TabsTrigger
-                className="h-7 border border-transparent pt-0.5 shadow-none! data-[state=active]:border-input data-[state=active]:bg-background!"
+                className="h-7 border border-transparent pt-0.5 shadow-none! data-active:border-input data-active:bg-background!"
                 key={key}
                 value={key}
               >

@@ -4,9 +4,16 @@ import { ArrowLeft, ArrowRight } from "blode-icons-react";
 import useEmblaCarousel from "embla-carousel-react";
 import type { UseEmblaCarouselType } from "embla-carousel-react";
 import type * as React from "react";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
 
 type CarouselApi = UseEmblaCarouselType[1];
@@ -42,6 +49,11 @@ const useCarousel = () => {
   return context;
 };
 
+const ownsArrowKeys = (target: EventTarget) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable ||
+    target.closest("input, textarea, select, [role=slider], [role=textbox]") !== null);
+
 const Carousel = ({
   orientation = "horizontal",
   opts,
@@ -49,6 +61,7 @@ const Carousel = ({
   plugins,
   className,
   children,
+  onKeyDown,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) => {
   const [carouselRef, api] = useEmblaCarousel(
@@ -58,16 +71,29 @@ const Carousel = ({
     },
     plugins,
   );
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(false);
 
-  const onSelect = useCallback((emblaApi: CarouselApi) => {
-    if (!emblaApi) {
-      return;
-    }
-    setCanScrollPrev(emblaApi.canScrollPrev());
-    setCanScrollNext(emblaApi.canScrollNext());
-  }, []);
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      api?.on("reInit", onChange);
+      api?.on("select", onChange);
+
+      return () => {
+        api?.off("reInit", onChange);
+        api?.off("select", onChange);
+      };
+    },
+    [api],
+  );
+  const canScrollPrev = useSyncExternalStore(
+    subscribe,
+    () => api?.canScrollPrev() ?? false,
+    () => false,
+  );
+  const canScrollNext = useSyncExternalStore(
+    subscribe,
+    () => api?.canScrollNext() ?? false,
+    () => false,
+  );
 
   const scrollPrev = useCallback(() => {
     api?.scrollPrev();
@@ -79,15 +105,28 @@ const Carousel = ({
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === "ArrowLeft") {
+      onKeyDown?.(event);
+
+      // Bubbling, so a slider, menu or text field inside a slide acts on its own
+      // arrow keys first.
+      if (event.defaultPrevented || ownsArrowKeys(event.target)) {
+        return;
+      }
+
+      const horizontalKeys =
+        opts?.direction === "rtl" ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
+      const [prevKey, nextKey] =
+        orientation === "vertical" ? ["ArrowUp", "ArrowDown"] : horizontalKeys;
+
+      if (event.key === prevKey) {
         event.preventDefault();
         scrollPrev();
-      } else if (event.key === "ArrowRight") {
+      } else if (event.key === nextKey) {
         event.preventDefault();
         scrollNext();
       }
     },
-    [scrollPrev, scrollNext],
+    [onKeyDown, opts?.direction, orientation, scrollNext, scrollPrev],
   );
 
   useEffect(() => {
@@ -96,20 +135,6 @@ const Carousel = ({
     }
     setApi(api);
   }, [api, setApi]);
-
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
-    // oxlint-disable-next-line react/react-compiler -- syncing initial Embla state into React on subscribe is intentional
-    onSelect(api);
-    api.on("reInit", onSelect);
-    api.on("select", onSelect);
-
-    return () => {
-      api?.off("select", onSelect);
-    };
-  }, [api, onSelect]);
 
   const contextValue = useMemo(
     () => ({
@@ -127,18 +152,18 @@ const Carousel = ({
 
   return (
     <CarouselContext.Provider value={contextValue}>
-      {/* oxlint-disable jsx-a11y/prefer-tag-over-role -- role="region" with aria-roledescription is the WAI-ARIA carousel pattern */}
+      {/* oxlint-disable jsx-a11y/prefer-tag-over-role, jsx-a11y/no-noninteractive-element-interactions -- role="region" with aria-roledescription is the WAI-ARIA carousel pattern */}
       <div
         aria-roledescription="carousel"
         className={cn("relative", className)}
         data-slot="carousel"
-        onKeyDownCapture={handleKeyDown}
+        onKeyDown={handleKeyDown}
         role="region"
         {...props}
       >
         {children}
       </div>
-      {/* oxlint-enable jsx-a11y/prefer-tag-over-role */}
+      {/* oxlint-enable jsx-a11y/prefer-tag-over-role, jsx-a11y/no-noninteractive-element-interactions */}
     </CarouselContext.Provider>
   );
 };
@@ -197,10 +222,11 @@ const CarouselPrevious = ({
       disabled={!canScrollPrev}
       onClick={scrollPrev}
       size={size}
+      type="button"
       variant={variant}
       {...props}
     >
-      <ArrowLeft />
+      <ArrowLeft aria-hidden="true" />
       <span className="sr-only">Previous slide</span>
     </Button>
   );
@@ -227,10 +253,11 @@ const CarouselNext = ({
       disabled={!canScrollNext}
       onClick={scrollNext}
       size={size}
+      type="button"
       variant={variant}
       {...props}
     >
-      <ArrowRight />
+      <ArrowRight aria-hidden="true" />
       <span className="sr-only">Next slide</span>
     </Button>
   );

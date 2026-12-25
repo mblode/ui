@@ -15,7 +15,7 @@ export default function ButtonGroupSize() {
         <Button size="sm" variant="outline">
           Group
         </Button>
-        <Button size="icon-sm" variant="outline">
+        <Button aria-label="Add" size="icon-sm" variant="outline">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -23,7 +23,7 @@ export default function ButtonGroupSize() {
         <Button variant="outline">Default</Button>
         <Button variant="outline">Button</Button>
         <Button variant="outline">Group</Button>
-        <Button size="icon" variant="outline">
+        <Button aria-label="Add" size="icon" variant="outline">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -37,7 +37,7 @@ export default function ButtonGroupSize() {
         <Button size="lg" variant="outline">
           Group
         </Button>
-        <Button size="icon-lg" variant="outline">
+        <Button aria-label="Add" size="icon-lg" variant="outline">
           <PlusIcon />
         </Button>
       </ButtonGroup>

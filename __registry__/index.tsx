@@ -60,7 +60,12 @@ export const Index: Record<string, unknown> = {
       description:
         "A sheet of platform-aware instructions for installing a web app to the home screen.",
       type: "registry:ui",
-      registryDependencies: ["button", "sheet", "@blode/copy-button", "@blode/use-install-prompt"],
+      registryDependencies: [
+        "@blode/button",
+        "@blode/copy-button",
+        "@blode/sheet",
+        "@blode/use-install-prompt",
+      ],
       files: [
         {
           path: "registry/default/ui/add-to-homescreen.tsx",
@@ -103,7 +108,7 @@ export const Index: Record<string, unknown> = {
       description:
         "A modal dialog that interrupts the user with important content and expects a response.",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["@blode/button"],
       files: [
         {
           path: "registry/default/ui/alert-dialog.tsx",
@@ -250,7 +255,7 @@ export const Index: Record<string, unknown> = {
       name: "bulk-action-bar",
       description: "A sticky bar that surfaces actions for the currently selected rows.",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["@blode/button"],
       files: [
         {
           path: "registry/default/ui/bulk-action-bar.tsx",
@@ -271,7 +276,7 @@ export const Index: Record<string, unknown> = {
       name: "button",
       description: "An interactive element that triggers an action when clicked.",
       type: "registry:ui",
-      registryDependencies: ["spinner"],
+      registryDependencies: ["@blode/spinner"],
       files: [
         {
           path: "registry/default/ui/button.tsx",
@@ -292,7 +297,7 @@ export const Index: Record<string, unknown> = {
       name: "button-group",
       description: "A container that groups related buttons together with shared styling.",
       type: "registry:ui",
-      registryDependencies: ["button", "separator"],
+      registryDependencies: ["@blode/separator"],
       files: [
         {
           path: "registry/default/ui/button-group.tsx",
@@ -313,7 +318,7 @@ export const Index: Record<string, unknown> = {
       name: "calendar",
       description: "A date field component that allows users to pick dates.",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["@blode/button"],
       files: [
         {
           path: "registry/default/ui/calendar.tsx",
@@ -355,7 +360,7 @@ export const Index: Record<string, unknown> = {
       name: "carousel",
       description: "A slideshow component for cycling through a set of content.",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["@blode/button"],
       files: [
         {
           path: "registry/default/ui/carousel.tsx",
@@ -423,7 +428,7 @@ export const Index: Record<string, unknown> = {
       name: "checkbox-group",
       description: "A grouped set of related checkboxes managed with shared state.",
       type: "registry:ui",
-      registryDependencies: ["checkbox"],
+      registryDependencies: undefined,
       files: [
         {
           path: "registry/default/ui/checkbox-group.tsx",
@@ -434,6 +439,27 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/ui/checkbox-group.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
+    "code-block": {
+      name: "code-block",
+      description: "A frame for code with a title, copy button, line numbers and diff lines.",
+      type: "registry:ui",
+      registryDependencies: ["@blode/copy-button", "@blode/use-overflow"],
+      files: [
+        {
+          path: "registry/default/ui/code-block.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/ui/code-block.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -466,7 +492,7 @@ export const Index: Record<string, unknown> = {
       description:
         "A saturation area, hue slider, hex input and suggested swatches for choosing a color.",
       type: "registry:ui",
-      registryDependencies: ["button", "input", "popover", "separator"],
+      registryDependencies: ["@blode/button", "@blode/input", "@blode/popover", "@blode/separator"],
       files: [
         {
           path: "registry/default/ui/color-picker.tsx",
@@ -509,7 +535,7 @@ export const Index: Record<string, unknown> = {
       description:
         "An autocomplete input that combines a text field with a filterable dropdown list.",
       type: "registry:ui",
-      registryDependencies: ["button", "input-group"],
+      registryDependencies: ["@blode/button", "@blode/input-group"],
       files: [
         {
           path: "registry/default/ui/combobox.tsx",
@@ -533,8 +559,8 @@ export const Index: Record<string, unknown> = {
       registryDependencies: [
         "@blode/button",
         "@blode/combobox",
-        "@blode/spinner",
         "@blode/google-fonts",
+        "@blode/spinner",
       ],
       files: [
         {
@@ -556,7 +582,7 @@ export const Index: Record<string, unknown> = {
       name: "image-comparison",
       description: "A draggable slider that wipes between a before and after image.",
       type: "registry:ui",
-      registryDependencies: undefined,
+      registryDependencies: ["@blode/aspect-ratio"],
       files: [
         {
           path: "registry/default/ui/image-comparison.tsx",
@@ -577,7 +603,7 @@ export const Index: Record<string, unknown> = {
       name: "multi-combobox",
       description: "A combobox that allows selecting multiple items with tag-style badges.",
       type: "registry:ui",
-      registryDependencies: ["badge"],
+      registryDependencies: ["@blode/badge", "@blode/popover"],
       files: [
         {
           path: "registry/default/ui/multi-combobox.tsx",
@@ -598,7 +624,7 @@ export const Index: Record<string, unknown> = {
       name: "command",
       description: "A command palette for fast, keyboard-driven searching and navigation.",
       type: "registry:ui",
-      registryDependencies: ["dialog"],
+      registryDependencies: ["@blode/dialog"],
       files: [
         {
           path: "registry/default/ui/command.tsx",
@@ -640,7 +666,7 @@ export const Index: Record<string, unknown> = {
       name: "copy-button",
       description: "A button that copies text to the clipboard with animated feedback.",
       type: "registry:ui",
-      registryDependencies: ["button", "@blode/use-copy-to-clipboard"],
+      registryDependencies: ["@blode/button", "@blode/use-copy-to-clipboard"],
       files: [
         {
           path: "registry/default/ui/copy-button.tsx",
@@ -661,7 +687,7 @@ export const Index: Record<string, unknown> = {
       name: "dialog",
       description: "A modal window that overlays the main content and requires user interaction.",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["@blode/button"],
       files: [
         {
           path: "registry/default/ui/dialog.tsx",
@@ -745,7 +771,7 @@ export const Index: Record<string, unknown> = {
       name: "field",
       description: "A form field wrapper that pairs a label, input, and helper text.",
       type: "registry:ui",
-      registryDependencies: ["label", "separator"],
+      registryDependencies: ["@blode/label", "@blode/separator"],
       files: [
         {
           path: "registry/default/ui/field.tsx",
@@ -766,7 +792,7 @@ export const Index: Record<string, unknown> = {
       name: "form",
       description: "A form component with validation powered by React Hook Form and Zod.",
       type: "registry:ui",
-      registryDependencies: ["button", "label"],
+      registryDependencies: ["@blode/label"],
       files: [
         {
           path: "registry/default/ui/form.tsx",
@@ -829,7 +855,7 @@ export const Index: Record<string, unknown> = {
       name: "input-group",
       description: "A wrapper that combines an input with addons like icons or buttons.",
       type: "registry:ui",
-      registryDependencies: ["button", "input", "textarea"],
+      registryDependencies: ["@blode/button", "@blode/input", "@blode/textarea"],
       files: [
         {
           path: "registry/default/ui/input-group.tsx",
@@ -871,7 +897,7 @@ export const Index: Record<string, unknown> = {
       name: "item",
       description: "A flexible list item component for menus, settings, and data rows.",
       type: "registry:ui",
-      registryDependencies: ["separator"],
+      registryDependencies: ["@blode/separator"],
       files: [
         {
           path: "registry/default/ui/item.tsx",
@@ -998,7 +1024,7 @@ export const Index: Record<string, unknown> = {
       name: "pagination",
       description: "A navigation component for paging through content across multiple pages.",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["@blode/button"],
       files: [
         {
           path: "registry/default/ui/pagination.tsx",
@@ -1019,7 +1045,7 @@ export const Index: Record<string, unknown> = {
       name: "password-input",
       description: "A password input with a toggle button to show or hide the password.",
       type: "registry:ui",
-      registryDependencies: ["input"],
+      registryDependencies: ["@blode/input"],
       files: [
         {
           path: "registry/default/ui/password-input.tsx",
@@ -1040,7 +1066,13 @@ export const Index: Record<string, unknown> = {
       name: "phone-input",
       description: "An international phone number input with country code selector.",
       type: "registry:ui",
-      registryDependencies: ["button", "command", "input", "popover", "scroll-area"],
+      registryDependencies: [
+        "@blode/button",
+        "@blode/command",
+        "@blode/input",
+        "@blode/popover",
+        "@blode/scroll-area",
+      ],
       files: [
         {
           path: "registry/default/ui/phone-input.tsx",
@@ -1124,7 +1156,7 @@ export const Index: Record<string, unknown> = {
       name: "prompt",
       description: "A confirmation dialog that asks the user for input before proceeding.",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["@blode/button"],
       files: [
         {
           path: "registry/default/ui/prompt.tsx",
@@ -1187,7 +1219,7 @@ export const Index: Record<string, unknown> = {
       name: "responsive-dialog",
       description: "A dialog on desktop that becomes a drawer on small screens.",
       type: "registry:ui",
-      registryDependencies: ["dialog", "drawer", "@blode/use-mobile"],
+      registryDependencies: ["@blode/dialog", "@blode/drawer", "@blode/use-mobile"],
       files: [
         {
           path: "registry/default/ui/responsive-dialog.tsx",
@@ -1229,7 +1261,7 @@ export const Index: Record<string, unknown> = {
       name: "search-input",
       description: "A search field with a clear button and an optional cycling placeholder.",
       type: "registry:ui",
-      registryDependencies: ["input-group"],
+      registryDependencies: ["@blode/input-group"],
       files: [
         {
           path: "registry/default/ui/search-input.tsx",
@@ -1250,7 +1282,7 @@ export const Index: Record<string, unknown> = {
       name: "select",
       description: "A dropdown control for choosing a single value from a list of options.",
       type: "registry:ui",
-      registryDependencies: undefined,
+      registryDependencies: ["@blode/button"],
       files: [
         {
           path: "registry/default/ui/select.tsx",
@@ -1292,7 +1324,7 @@ export const Index: Record<string, unknown> = {
       name: "share",
       description: "A button that opens the native share sheet and falls back to copying the link.",
       type: "registry:ui",
-      registryDependencies: ["button", "@blode/use-copy-to-clipboard"],
+      registryDependencies: ["@blode/button", "@blode/use-copy-to-clipboard"],
       files: [
         {
           path: "registry/default/ui/share.tsx",
@@ -1335,13 +1367,13 @@ export const Index: Record<string, unknown> = {
       description: "A collapsible side navigation component with multiple layout variants.",
       type: "registry:ui",
       registryDependencies: [
-        "button",
-        "separator",
-        "sheet",
-        "tooltip",
-        "input",
+        "@blode/button",
+        "@blode/input",
+        "@blode/separator",
+        "@blode/sheet",
+        "@blode/skeleton",
+        "@blode/tooltip",
         "@blode/use-mobile",
-        "skeleton",
       ],
       files: [
         {
@@ -1485,6 +1517,27 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
+    status: {
+      name: "status",
+      description: "A coloured dot with a label for the state of something.",
+      type: "registry:ui",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/default/ui/status.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/ui/status.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
     switch: {
       name: "switch",
       description: "A toggle control for switching between on and off states.",
@@ -1510,7 +1563,7 @@ export const Index: Record<string, unknown> = {
       name: "table",
       description: "A responsive table for displaying structured data in rows and columns.",
       type: "registry:ui",
-      registryDependencies: undefined,
+      registryDependencies: ["@blode/use-overflow"],
       files: [
         {
           path: "registry/default/ui/table.tsx",
@@ -1573,7 +1626,7 @@ export const Index: Record<string, unknown> = {
       name: "time-picker",
       description: "A select of times at a fixed interval, formatted for the locale.",
       type: "registry:ui",
-      registryDependencies: ["select"],
+      registryDependencies: ["@blode/select"],
       files: [
         {
           path: "registry/default/ui/time-picker.tsx",
@@ -1636,7 +1689,7 @@ export const Index: Record<string, unknown> = {
       name: "toggle-group",
       description: "A set of toggle buttons where one or more can be active.",
       type: "registry:ui",
-      registryDependencies: ["toggle"],
+      registryDependencies: ["@blode/toggle"],
       files: [
         {
           path: "registry/default/ui/toggle-group.tsx",
@@ -1647,6 +1700,27 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/ui/toggle-group.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
+    trace: {
+      name: "trace",
+      description: "A compact log of the steps an agent or a job has taken.",
+      type: "registry:ui",
+      registryDependencies: ["@blode/collapsible"],
+      files: [
+        {
+          path: "registry/default/ui/trace.tsx",
+          type: "registry:ui",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/ui/trace.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -1765,7 +1839,7 @@ export const Index: Record<string, unknown> = {
       description:
         "A chat transcript entry for user and assistant messages, with attachments and a hover meta row.",
       type: "registry:ui",
-      registryDependencies: ["file-thumbnail"],
+      registryDependencies: ["@blode/file-thumbnail"],
       files: [
         {
           path: "registry/default/ui/chat-message.tsx",
@@ -1787,7 +1861,7 @@ export const Index: Record<string, unknown> = {
       description:
         "A chat composer with an auto-resizing textarea, action slots, a send button, and drag-and-drop attachments.",
       type: "registry:ui",
-      registryDependencies: ["button", "file-thumbnail"],
+      registryDependencies: ["@blode/button", "@blode/file-thumbnail"],
       files: [
         {
           path: "registry/default/ui/input-message.tsx",
@@ -1831,7 +1905,7 @@ export const Index: Record<string, unknown> = {
       description:
         "A collapsible chain-of-thought stepper with steps, sources, details, and images.",
       type: "registry:ui",
-      registryDependencies: ["accordion", "badge"],
+      registryDependencies: ["@blode/accordion", "@blode/badge"],
       files: [
         {
           path: "registry/default/ui/thinking-steps.tsx",
@@ -1853,7 +1927,7 @@ export const Index: Record<string, unknown> = {
       description:
         "A stepped questionnaire with single- or multi-select options, free-form answers, and skip.",
       type: "registry:ui",
-      registryDependencies: ["button", "badge", "textarea"],
+      registryDependencies: ["@blode/button", "@blode/kbd"],
       files: [
         {
           path: "registry/default/ui/ask-user-questions.tsx",
@@ -1919,7 +1993,7 @@ export const Index: Record<string, unknown> = {
       description:
         "A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["@blode/button"],
       files: [
         {
           path: "registry/default/ui/message-scroller.tsx",
@@ -1941,7 +2015,7 @@ export const Index: Record<string, unknown> = {
       description:
         "A card for files and images with upload, processing, error, and done states, an optional full-card trigger, and a scrollable group.",
       type: "registry:ui",
-      registryDependencies: ["button"],
+      registryDependencies: ["@blode/button", "@blode/use-overflow"],
       files: [
         {
           path: "registry/default/ui/attachment.tsx",
@@ -1985,12 +2059,12 @@ export const Index: Record<string, unknown> = {
       description: "An editor for opening hours across the days of the week.",
       type: "registry:ui",
       registryDependencies: [
-        "button",
-        "dropdown-menu",
-        "field",
-        "switch",
-        "tooltip",
+        "@blode/button",
+        "@blode/dropdown-menu",
+        "@blode/field",
+        "@blode/switch",
         "@blode/time-picker",
+        "@blode/tooltip",
       ],
       files: [
         {
@@ -2075,12 +2149,12 @@ export const Index: Record<string, unknown> = {
     "use-copy-to-clipboard": {
       name: "use-copy-to-clipboard",
       description: "A hook that copies text to the clipboard and resets after a timeout.",
-      type: "registry:lib",
+      type: "registry:hook",
       registryDependencies: undefined,
       files: [
         {
           path: "registry/default/hooks/use-copy-to-clipboard.ts",
-          type: "registry:lib",
+          type: "registry:hook",
           target: "",
         },
       ],
@@ -2096,12 +2170,12 @@ export const Index: Record<string, unknown> = {
     "use-install-prompt": {
       name: "use-install-prompt",
       description: "A hook that exposes Chromium's deferred install prompt.",
-      type: "registry:lib",
+      type: "registry:hook",
       registryDependencies: undefined,
       files: [
         {
           path: "registry/default/hooks/use-install-prompt.ts",
-          type: "registry:lib",
+          type: "registry:hook",
           target: "",
         },
       ],
@@ -2117,12 +2191,12 @@ export const Index: Record<string, unknown> = {
     "use-mobile": {
       name: "use-mobile",
       description: "A hook that detects whether the viewport matches a mobile breakpoint.",
-      type: "registry:lib",
+      type: "registry:hook",
       registryDependencies: undefined,
       files: [
         {
           path: "registry/default/hooks/use-mobile.ts",
-          type: "registry:lib",
+          type: "registry:hook",
           target: "",
         },
       ],
@@ -2135,15 +2209,36 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
+    "use-overflow": {
+      name: "use-overflow",
+      description: "A hook that reports whether an element has more content than it can show.",
+      type: "registry:hook",
+      registryDependencies: undefined,
+      files: [
+        {
+          path: "registry/default/hooks/use-overflow.ts",
+          type: "registry:hook",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/hooks/use-overflow.ts").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
     "use-tab-observer": {
       name: "use-tab-observer",
       description: "A hook that observes and tracks the active tab indicator position.",
-      type: "registry:lib",
+      type: "registry:hook",
       registryDependencies: undefined,
       files: [
         {
           path: "registry/default/hooks/use-tab-observer.ts",
-          type: "registry:lib",
+          type: "registry:hook",
           target: "",
         },
       ],
@@ -6744,6 +6839,90 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/spinner-item.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
+    "code-block-diff": {
+      name: "code-block-diff",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["code-block"],
+      files: [
+        {
+          path: "registry/default/examples/code-block-diff.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/examples/code-block-diff.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
+    "code-block-demo": {
+      name: "code-block-demo",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["code-block"],
+      files: [
+        {
+          path: "registry/default/examples/code-block-demo.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/examples/code-block-demo.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
+    "status-demo": {
+      name: "status-demo",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["status"],
+      files: [
+        {
+          path: "registry/default/examples/status-demo.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/examples/status-demo.tsx").then((mod) => ({
+          default: resolveRegistryComponent(mod as Record<string, unknown>),
+        })),
+      ),
+      source: "",
+      meta: undefined,
+    },
+    "trace-demo": {
+      name: "trace-demo",
+      description: "",
+      type: "registry:example",
+      registryDependencies: ["trace"],
+      files: [
+        {
+          path: "registry/default/examples/trace-demo.tsx",
+          type: "registry:example",
+          target: "",
+        },
+      ],
+      categories: undefined,
+      component: React.lazy(() =>
+        import("@/registry/default/examples/trace-demo.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),

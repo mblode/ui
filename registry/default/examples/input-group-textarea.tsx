@@ -12,6 +12,7 @@ export default function InputGroupTextareaExample() {
     <div className="grid w-full max-w-md gap-4">
       <InputGroup>
         <InputGroupTextarea
+          aria-label="Code"
           className="min-h-[200px]"
           id="textarea-code-32"
           placeholder="console.log('Hello, world!');"
@@ -27,10 +28,10 @@ export default function InputGroupTextareaExample() {
             <CodeIcon />
             script.js
           </InputGroupText>
-          <InputGroupButton className="ml-auto" size="icon-xs">
+          <InputGroupButton aria-label="Reset" className="ml-auto" size="icon-xs">
             <RefreshCcwIcon />
           </InputGroupButton>
-          <InputGroupButton size="icon-xs" variant="ghost">
+          <InputGroupButton aria-label="Copy" size="icon-xs" variant="ghost">
             <CopyIcon />
           </InputGroupButton>
         </InputGroupAddon>

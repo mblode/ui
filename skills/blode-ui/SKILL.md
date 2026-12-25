@@ -45,7 +45,7 @@ Load the matching rule file before writing component code. `rules/_sections.md` 
 
 - A bare `npx shadcn@latest add @blode/button` resolves through shadcn's registry directory. Keep `npx shadcn@latest registry add @blode=https://blode.co/ui/r/{name}.json` as the fallback for an older CLI that cannot resolve `@blode`, not as a required first step.
 - An unstyled Blode component is a missing `@blode/ui` install until proven otherwise. Chasing it as a specificity or class-merge problem produces cosmetic patches on a component that was never styled at all.
-- Blode wraps Base UI, not Radix. `asChild` does not exist here; composition goes through `render`. Radix habits are the most common source of broken Blode code.
+- Blode wraps Base UI, not Radix. Compose through `render`. A few parts still take `asChild` so that shadcn code pastes in, but the CLI rewrites it to `render` on install. Radix habits are the most common source of broken Blode code.
 - `add` overwrites a customised component with no warning. Preview with `--diff` first.
 - The design system already settles accents, radii, motion, and surface treatments. Inventing new ones is how Blode work drifts into generic SaaS styling.
 - Compose installed Blode components before hand-rolling markup that duplicates one.

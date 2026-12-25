@@ -43,6 +43,7 @@ export default function CircularProgressDemo() {
 
       <div className="space-y-4">
         <Slider
+          aria-label="Progress"
           max={100}
           min={0}
           onValueChange={(value) => {

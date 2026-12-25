@@ -48,7 +48,11 @@ export const getGitHubStars = async (repo: string): Promise<number | null> => {
     return null;
   }
 
-  const token = typeof process === "undefined" ? undefined : process.env.GITHUB_TOKEN;
+  // Read through globalThis, so a project without Node's types still compiles.
+  const { process } = globalThis as {
+    process?: { env?: Record<string, string | undefined> };
+  };
+  const token = process?.env?.GITHUB_TOKEN;
   const data = await fetchJson(`https://api.github.com/repos/${repo}`, {
     accept: "application/vnd.github+json",
     ...(token ? { authorization: `Bearer ${token}` } : {}),

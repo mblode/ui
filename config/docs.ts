@@ -220,6 +220,11 @@ export const docsConfig: DocsConfig = {
           title: "Checkbox Group",
         },
         {
+          href: "/docs/components/code-block",
+          items: [],
+          title: "Code Block",
+        },
+        {
           href: "/docs/components/collapsible",
           items: [],
           title: "Collapsible",
@@ -500,6 +505,11 @@ export const docsConfig: DocsConfig = {
           title: "Stepper",
         },
         {
+          href: "/docs/components/status",
+          items: [],
+          title: "Status",
+        },
+        {
           href: "/docs/components/switch",
           items: [],
           title: "Switch",
@@ -553,6 +563,11 @@ export const docsConfig: DocsConfig = {
           href: "/docs/components/tooltip",
           items: [],
           title: "Tooltip",
+        },
+        {
+          href: "/docs/components/trace",
+          items: [],
+          title: "Trace",
         },
         {
           href: "/docs/components/typography",

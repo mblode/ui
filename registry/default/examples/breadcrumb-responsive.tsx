@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 import { useMediaQuery } from "@/hooks/use-media-query";
 import {
@@ -100,20 +100,20 @@ export default function BreadcrumbResponsive() {
           </>
         ) : null}
         {items.slice(-ITEMS_TO_DISPLAY + 1).map((item, index) => (
-          <BreadcrumbItem key={index}>
-            {item.href ? (
-              <>
+          <Fragment key={index}>
+            <BreadcrumbItem>
+              {item.href ? (
                 <BreadcrumbLink asChild className="max-w-20 truncate md:max-w-none">
                   <Link href={item.href}>{item.label}</Link>
                 </BreadcrumbLink>
-                <BreadcrumbSeparator />
-              </>
-            ) : (
-              <BreadcrumbPage className="max-w-20 truncate md:max-w-none">
-                {item.label}
-              </BreadcrumbPage>
-            )}
-          </BreadcrumbItem>
+              ) : (
+                <BreadcrumbPage className="max-w-20 truncate md:max-w-none">
+                  {item.label}
+                </BreadcrumbPage>
+              )}
+            </BreadcrumbItem>
+            {item.href ? <BreadcrumbSeparator /> : null}
+          </Fragment>
         ))}
       </BreadcrumbList>
     </Breadcrumb>

@@ -1,7 +1,7 @@
 import { NativeSelect, NativeSelectOption } from "@/registry/default/ui/native-select";
 
 export const NativeSelectInvalid = () => (
-  <NativeSelect aria-invalid="true">
+  <NativeSelect aria-label="Fruit" aria-invalid="true">
     <NativeSelectOption value="">Error state</NativeSelectOption>
     <NativeSelectOption value="apple">Apple</NativeSelectOption>
     <NativeSelectOption value="banana">Banana</NativeSelectOption>

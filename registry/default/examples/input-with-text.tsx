@@ -13,7 +13,7 @@ export default function InputGroupTextExample() {
         <InputGroupAddon>
           <InputGroupText>$</InputGroupText>
         </InputGroupAddon>
-        <InputGroupInput placeholder="0.00" />
+        <InputGroupInput aria-label="Amount" placeholder="0.00" />
         <InputGroupAddon align="inline-end">
           <InputGroupText>USD</InputGroupText>
         </InputGroupAddon>
@@ -22,19 +22,19 @@ export default function InputGroupTextExample() {
         <InputGroupAddon>
           <InputGroupText>https://</InputGroupText>
         </InputGroupAddon>
-        <InputGroupInput className="!pl-0.5" placeholder="example.com" />
+        <InputGroupInput aria-label="Website" className="!pl-0.5" placeholder="example.com" />
         <InputGroupAddon align="inline-end">
           <InputGroupText>.com</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Enter your username" />
+        <InputGroupInput aria-label="Username" placeholder="Enter your username" />
         <InputGroupAddon align="inline-end">
           <InputGroupText>@company.com</InputGroupText>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupTextarea placeholder="Enter your message" />
+        <InputGroupTextarea aria-label="Message" placeholder="Enter your message" />
         <InputGroupAddon align="block-end">
           <InputGroupText className="text-muted-foreground text-xs">
             120 characters left

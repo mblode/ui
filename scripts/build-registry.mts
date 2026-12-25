@@ -8,6 +8,7 @@ import type { registryItemTypeSchema } from "shadcn/schema";
 import { Project, ScriptKind } from "ts-morph";
 import type { z } from "zod";
 import { registry } from "../registry/index";
+import { PUBLISHED_ITEM_TYPES } from "../registry/item-types";
 import { styles } from "../registry/registry-styles";
 import { STYLE_BASE_DEPENDENCIES, STYLE_BASE_REGISTRY_DEPENDENCIES } from "../registry/style-base";
 import { fixImport } from "./fix-import.mts";
@@ -25,13 +26,6 @@ const REGISTRY_PATH = path.join(process.cwd(), "public/r");
  * `npm run check` stays green after a rebuild. */
 const PUBLIC_REGISTRY_JSON = path.join(process.cwd(), "public/registry.json");
 const REGISTRY_SOURCE_PATH = path.join(process.cwd(), "__registry__");
-
-const REGISTRY_INDEX_WHITELIST = new Set<z.infer<typeof registryItemTypeSchema>>([
-  "registry:ui",
-  "registry:lib",
-  "registry:block",
-  "registry:base",
-]);
 
 const PUBLIC_INDEX_TYPES = new Set<z.infer<typeof registryItemTypeSchema>>([
   "registry:ui",
@@ -233,7 +227,7 @@ async function buildStyles(registry: Registry): Promise<void> {
     await fs.mkdir(targetPath, { recursive: true });
 
     for (const item of registry.items) {
-      if (!REGISTRY_INDEX_WHITELIST.has(item.type)) {
+      if (!PUBLISHED_ITEM_TYPES.has(item.type)) {
         continue;
       }
 
@@ -242,17 +236,12 @@ async function buildStyles(registry: Registry): Promise<void> {
         registryFiles.length > 0
           ? await Promise.all(
               registryFiles.map(async (file) => {
-                let content: string;
-                try {
-                  content = await fs.readFile(
+                const content = fixImport(
+                  await fs.readFile(
                     path.join(process.cwd(), "registry", style.name, file.path),
                     "utf-8",
-                  );
-
-                  content = fixImport(content);
-                } catch {
-                  return;
-                }
+                  ),
+                );
 
                 const tempFile = await createTempSourceFile(file.path);
                 const sourceFile = project.createSourceFile(tempFile, content, {
@@ -290,22 +279,18 @@ async function buildStyles(registry: Registry): Promise<void> {
             )
           : undefined;
 
-      const payload = registryItemSchema.safeParse({
-        $schema: "https://blode.co/ui/schema/registry-item.json",
+      const payload = registryItemSchema.parse({
+        $schema: "https://ui.shadcn.com/schema/registry-item.json",
         author: "Matthew Blode",
         ...item,
         files,
       });
 
-      if (payload.success) {
-        await fs.writeFile(
-          path.join(targetPath, `${item.name}.json`),
-          JSON.stringify(payload.data, null, 2),
-          "utf-8",
-        );
-      } else {
-        console.warn(`⚠️  Validation failed for ${item.name}:`, payload.error.format());
-      }
+      await fs.writeFile(
+        path.join(targetPath, `${item.name}.json`),
+        JSON.stringify(payload, null, 2),
+        "utf-8",
+      );
     }
   }
 
@@ -321,7 +306,7 @@ async function buildStyles(registry: Registry): Promise<void> {
 // ----------------------------------------------------------------------------
 async function buildRegistryJson(registry: Registry): Promise<void> {
   const items = registry.items
-    .filter((item) => REGISTRY_INDEX_WHITELIST.has(item.type))
+    .filter((item) => PUBLISHED_ITEM_TYPES.has(item.type))
     .map((item) =>
       serializeRegistryItem(item, {
         filesPrefix: "registry/default/",
@@ -368,7 +353,7 @@ async function buildFlatFiles(registry: Registry): Promise<void> {
     const stylePath = path.join(REGISTRY_PATH, "styles", style.name);
 
     for (const item of registry.items) {
-      if (!REGISTRY_INDEX_WHITELIST.has(item.type)) {
+      if (!PUBLISHED_ITEM_TYPES.has(item.type)) {
         continue;
       }
 

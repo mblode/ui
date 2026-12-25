@@ -11,13 +11,13 @@ import { Spinner } from "@/registry/default/ui/spinner";
 export const SpinnerInputGroup = () => (
   <div className="flex w-full max-w-md flex-col gap-4">
     <InputGroup>
-      <InputGroupInput disabled placeholder="Send a message..." />
+      <InputGroupInput aria-label="Message" disabled placeholder="Send a message..." />
       <InputGroupAddon align="inline-end">
         <Spinner />
       </InputGroupAddon>
     </InputGroup>
     <InputGroup>
-      <InputGroupTextarea disabled placeholder="Send a message..." />
+      <InputGroupTextarea aria-label="Message" disabled placeholder="Send a message..." />
       <InputGroupAddon align="block-end">
         <Spinner /> Validating...
         <InputGroupButton className="ml-auto" variant="default">

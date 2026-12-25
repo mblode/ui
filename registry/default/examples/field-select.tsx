@@ -23,9 +23,9 @@ const items = [
 export default function FieldSelect() {
   return (
     <Field className="w-full max-w-xs">
-      <FieldLabel>Department</FieldLabel>
+      <FieldLabel htmlFor="department">Department</FieldLabel>
       <Select items={items}>
-        <SelectTrigger>
+        <SelectTrigger id="department">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

@@ -18,35 +18,35 @@ export const InputGroupWithButtons = () => (
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput id="input-button-14" />
+        <InputGroupInput aria-label="Outline button example" id="input-button-14" />
         <InputGroupAddon>
           <InputGroupButton variant="outline">Outline</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput id="input-button-15" />
+        <InputGroupInput aria-label="Secondary button example" id="input-button-15" />
         <InputGroupAddon>
           <InputGroupButton variant="secondary">Secondary</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput id="input-button-16" />
+        <InputGroupInput aria-label="Trailing button example" id="input-button-16" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton variant="secondary">Button</InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput id="input-button-17" />
+        <InputGroupInput aria-label="Copy button example" id="input-button-17" />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="icon-xs">
+          <InputGroupButton aria-label="Copy" size="icon-xs">
             <CopyIcon />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput id="input-button-18" />
+        <InputGroupInput aria-label="Delete button example" id="input-button-18" />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="icon-xs" variant="secondary">
+          <InputGroupButton aria-label="Delete" size="icon-xs" variant="secondary">
             <TrashIcon />
           </InputGroupButton>
         </InputGroupAddon>

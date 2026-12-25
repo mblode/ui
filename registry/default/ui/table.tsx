@@ -2,17 +2,28 @@
 
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
+import { useOverflow } from "@/registry/default/hooks/use-overflow";
 
-const Table = ({ className, ...props }: React.ComponentProps<"table">) => (
-  <div className="relative w-full overflow-x-auto" data-slot="table-container">
-    <table
-      className={cn("w-full caption-bottom text-sm", className)}
-      data-slot="table"
-      {...props}
-    />
-  </div>
-);
+const Table = ({ className, ...props }: React.ComponentProps<"table">) => {
+  const { isOverflowing, ref } = useOverflow<HTMLDivElement>();
+
+  return (
+    <div
+      className="relative w-full overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+      data-slot="table-container"
+      ref={ref}
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll container needs a tab stop to scroll by keyboard
+      tabIndex={isOverflowing ? 0 : undefined}
+    >
+      <table
+        className={cn("w-full caption-bottom text-sm", className)}
+        data-slot="table"
+        {...props}
+      />
+    </div>
+  );
+};
 
 const TableHeader = ({ className, ...props }: React.ComponentProps<"thead">) => (
   <thead className={cn("[&_tr]:border-b", className)} data-slot="table-header" {...props} />

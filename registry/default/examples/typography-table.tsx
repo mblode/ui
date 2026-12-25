@@ -1,5 +1,10 @@
 export const TypographyTable = () => (
-  <div className="my-6 w-full overflow-y-auto">
+  <section
+    aria-label="The people's mood by treasury level"
+    className="my-6 w-full overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll container needs a tab stop to scroll by keyboard
+    tabIndex={0}
+  >
     <table className="w-full">
       <thead>
         <tr className="m-0 border-t p-0 even:bg-muted">
@@ -38,5 +43,5 @@ export const TypographyTable = () => (
         </tr>
       </tbody>
     </table>
-  </div>
+  </section>
 );

@@ -1,14 +1,17 @@
+"use client";
+
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
+import { useOverflow } from "@/registry/default/hooks/use-overflow";
 import { Button } from "@/registry/default/ui/button";
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-2xl border bg-card text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/30 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-2xl border bg-card text-card-foreground transition-colors has-focus-visible:ring-2 has-focus-visible:ring-ring has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
   {
     variants: {
       orientation: {
@@ -99,7 +102,7 @@ const AttachmentTitle = ({ className, ...props }: React.ComponentProps<"span">) 
 const AttachmentDescription = ({ className, ...props }: React.ComponentProps<"span">) => (
   <span
     className={cn(
-      "mt-0.5 block min-w-0 truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive/80",
+      "mt-0.5 block min-w-0 truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive",
       "max-w-full",
       className,
     )}
@@ -155,16 +158,23 @@ const AttachmentTrigger = ({
     },
   });
 
-const AttachmentGroup = ({ className, ...props }: React.ComponentProps<"div">) => (
-  <div
-    className={cn(
-      "flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 scrollbar-none gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
-      className,
-    )}
-    data-slot="attachment-group"
-    {...props}
-  />
-);
+const AttachmentGroup = ({ className, ref, ...props }: React.ComponentProps<"div">) => {
+  const { isOverflowing, ref: overflowRef } = useOverflow(ref);
+
+  return (
+    <div
+      className={cn(
+        "flex min-w-0 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring scroll-fade-x snap-x snap-mandatory scroll-px-1 scrollbar-none gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
+        className,
+      )}
+      data-slot="attachment-group"
+      ref={overflowRef}
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll container needs a tab stop to scroll by keyboard
+      tabIndex={isOverflowing ? 0 : undefined}
+      {...props}
+    />
+  );
+};
 
 export {
   Attachment,

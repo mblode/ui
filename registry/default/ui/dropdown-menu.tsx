@@ -4,7 +4,7 @@ import { Menu as DropdownMenuPrimitive } from "@base-ui/react/menu";
 import { CheckIcon, ChevronRightIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const DropdownMenu = ({ ...props }: DropdownMenuPrimitive.Root.Props) => (
   <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
@@ -21,11 +21,11 @@ const DropdownMenuTrigger = ({
 }: DropdownMenuPrimitive.Trigger.Props & {
   asChild?: boolean;
 }) => {
-  if (asChild && React.isValidElement(children)) {
+  if (asChild) {
     return (
       <DropdownMenuPrimitive.Trigger
         data-slot="dropdown-menu-trigger"
-        render={children}
+        render={children as React.ReactElement}
         {...props}
       />
     );
@@ -91,7 +91,7 @@ const DropdownMenuItem = ({
   variant?: "default" | "destructive";
   asChild?: boolean;
 }) => {
-  if (asChild && React.isValidElement(children)) {
+  if (asChild) {
     return (
       <DropdownMenuPrimitive.Item
         className={cn(
@@ -101,7 +101,7 @@ const DropdownMenuItem = ({
         data-inset={inset}
         data-slot="dropdown-menu-item"
         data-variant={variant}
-        render={children}
+        render={children as React.ReactElement}
         {...props}
       />
     );

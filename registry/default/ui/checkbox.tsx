@@ -3,7 +3,7 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 import "./checkbox.css";
 
@@ -29,21 +29,27 @@ const Checkbox = ({
   onCheckedChange,
   ...props
 }: CheckboxProps) => {
+  // Base UI keeps no mixed state of its own, so an uncontrolled checkbox that
+  // starts mixed has to leave it here on the first click.
+  const [isMixed, setIsMixed] = React.useState(defaultChecked === "indeterminate");
   const resolvedIndeterminate =
-    indeterminate ?? (checked === "indeterminate" || defaultChecked === "indeterminate");
+    indeterminate ?? (checked === undefined ? isMixed : checked === "indeterminate");
 
   return (
     <CheckboxPrimitive.Root
       aria-invalid={hasError || undefined}
       checked={checked === "indeterminate" ? false : checked}
       className={cn(
-        "ft-checkbox peer relative inline-flex size-5 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[6px] bg-card align-middle shadow-input transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-disabled:cursor-not-allowed data-checked:text-primary-foreground data-indeterminate:text-primary-foreground data-disabled:opacity-50",
+        "ft-checkbox peer relative inline-flex size-5 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[6px] bg-card align-middle shadow-input transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:cursor-not-allowed data-checked:text-primary-foreground data-indeterminate:text-primary-foreground data-disabled:opacity-50",
         className,
       )}
       data-slot="checkbox"
       defaultChecked={defaultChecked === "indeterminate" ? false : defaultChecked}
       indeterminate={resolvedIndeterminate}
-      onCheckedChange={(nextChecked) => onCheckedChange?.(nextChecked)}
+      onCheckedChange={(nextChecked) => {
+        setIsMixed(false);
+        onCheckedChange?.(nextChecked);
+      }}
       render={(renderProps, state) => {
         let dataState: "indeterminate" | "checked" | "unchecked" = "unchecked";
         if (state.indeterminate) {

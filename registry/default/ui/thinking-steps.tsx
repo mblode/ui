@@ -1,10 +1,10 @@
 "use client";
 
 import { ChevronRightIcon, DotSmallIcon } from "blode-icons-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import {
   Accordion,
   AccordionContent,
@@ -23,16 +23,21 @@ const ShimmerText = ({
 }: {
   children: React.ReactNode;
   className?: string;
-}) => (
-  <motion.span
-    animate={{ backgroundPosition: ["0% 0", "100% 0"] }}
-    className={cn("bg-clip-text text-transparent", className)}
-    style={{ backgroundImage: SHIMMER_GRADIENT, backgroundSize: "300% 100%" }}
-    transition={{ duration: 1.5, ease: "easeInOut", repeat: Number.POSITIVE_INFINITY }}
-  >
-    {children}
-  </motion.span>
-);
+}) => {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <motion.span
+      // Motion drives this from JavaScript, out of reach of the CSS media query.
+      animate={shouldReduceMotion ? undefined : { backgroundPosition: ["0% 0", "100% 0"] }}
+      className={cn("bg-clip-text text-transparent", className)}
+      style={{ backgroundImage: SHIMMER_GRADIENT, backgroundSize: "300% 100%" }}
+      transition={{ duration: 1.5, ease: "easeInOut", repeat: Number.POSITIVE_INFINITY }}
+    >
+      {children}
+    </motion.span>
+  );
+};
 
 // ─── ThinkingSteps (root) ───────────────────────────────────────────────────
 

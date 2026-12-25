@@ -4,7 +4,7 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 import { XIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const Sheet = ({ ...props }: SheetPrimitive.Root.Props) => (
   <SheetPrimitive.Root data-slot="sheet" {...props} />
@@ -17,8 +17,14 @@ const SheetTrigger = ({
 }: SheetPrimitive.Trigger.Props & {
   asChild?: boolean;
 }) => {
-  if (asChild && React.isValidElement(children)) {
-    return <SheetPrimitive.Trigger data-slot="sheet-trigger" render={children} {...props} />;
+  if (asChild) {
+    return (
+      <SheetPrimitive.Trigger
+        data-slot="sheet-trigger"
+        render={children as React.ReactElement}
+        {...props}
+      />
+    );
   }
 
   return (
@@ -35,8 +41,14 @@ const SheetClose = ({
 }: SheetPrimitive.Close.Props & {
   asChild?: boolean;
 }) => {
-  if (asChild && React.isValidElement(children)) {
-    return <SheetPrimitive.Close data-slot="sheet-close" render={children} {...props} />;
+  if (asChild) {
+    return (
+      <SheetPrimitive.Close
+        data-slot="sheet-close"
+        render={children as React.ReactElement}
+        {...props}
+      />
+    );
   }
 
   return (
@@ -53,7 +65,7 @@ const SheetPortal = ({ ...props }: SheetPrimitive.Portal.Props) => (
 const SheetOverlay = ({ className, ...props }: SheetPrimitive.Backdrop.Props) => (
   <SheetPrimitive.Backdrop
     className={cn(
-      "data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 bg-overlay backdrop-blur-[10px] data-closed:animate-out data-open:animate-in data-closed:duration-300 data-open:duration-500 motion-reduce:transition-none",
+      "data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 bg-overlay backdrop-blur-[10px] data-closed:animate-out data-open:animate-in data-closed:duration-300 data-open:duration-500",
       className,
     )}
     data-slot="sheet-overlay"
@@ -92,7 +104,7 @@ const SheetContent = ({
     >
       {children}
       {showCloseButton && (
-        <SheetPrimitive.Close className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
+        <SheetPrimitive.Close className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 after:absolute after:-inset-3 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none">
           <XIcon className="size-4" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>

@@ -3,7 +3,7 @@
 import { CircleXFilledIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   clearable?: boolean;
@@ -29,7 +29,9 @@ const Input = ({
   ref,
   ...props
 }: InputProps & { ref?: React.Ref<HTMLInputElement> }) => (
-  <label
+  // A div, not a label: a wrapping label would add the text of every addon and
+  // button inside it to the name of the field.
+  <div
     className={cn("relative block w-full", {
       "input-group": !!leftAddon || !!rightAddon,
     })}
@@ -50,9 +52,8 @@ const Input = ({
           {
             "border-destructive-foreground": hasError,
             "hover:border-input! focus:border-input!": props.readOnly,
-            "pr-12": clearable && !!props.value && rightControl,
-            "pr-9": clearable && !!props.value,
           },
+          clearable && !!props.value && (rightControl ? "pr-12" : "pr-9"),
           className,
         )}
         ref={ref}
@@ -62,7 +63,7 @@ const Input = ({
       {clearable && !!props.value && (
         <div className="absolute top-0 right-0 flex flex-row gap-1 pr-3">
           <button
-            aria-label="clear input"
+            aria-label="Clear input"
             className={cn(
               "flex h-[var(--field-height)] cursor-pointer items-center justify-center p-0! text-muted-foreground",
               clearClassName,
@@ -91,7 +92,7 @@ const Input = ({
     )}
 
     {rightAddon && <span className="shrink-0 cursor-pointer">{rightAddon}</span>}
-  </label>
+  </div>
 );
 
 export { Input };

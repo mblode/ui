@@ -83,8 +83,8 @@ const prettyCodeOptions: Options = {
     node.properties.className.push("line");
   },
   theme: {
-    dark: "github-dark",
-    light: "github-light",
+    dark: "github-dark-default",
+    light: "github-light-default",
   },
 };
 

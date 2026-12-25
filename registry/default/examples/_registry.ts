@@ -2442,6 +2442,50 @@ export const examples: Registry["items"] = [
   {
     files: [
       {
+        path: "examples/code-block-diff.tsx",
+        type: "registry:example",
+      },
+    ],
+    name: "code-block-diff",
+    registryDependencies: ["code-block"],
+    type: "registry:example",
+  },
+  {
+    files: [
+      {
+        path: "examples/code-block-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    name: "code-block-demo",
+    registryDependencies: ["code-block"],
+    type: "registry:example",
+  },
+  {
+    files: [
+      {
+        path: "examples/status-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    name: "status-demo",
+    registryDependencies: ["status"],
+    type: "registry:example",
+  },
+  {
+    files: [
+      {
+        path: "examples/trace-demo.tsx",
+        type: "registry:example",
+      },
+    ],
+    name: "trace-demo",
+    registryDependencies: ["trace"],
+    type: "registry:example",
+  },
+  {
+    files: [
+      {
         path: "examples/stat-demo.tsx",
         type: "registry:example",
       },

@@ -3,6 +3,6 @@
   "dependencies": ["tw-animate-css", "class-variance-authority", "blode-icons-react"],
   "files": [],
   "name": "default",
-  "registryDependencies": ["utils"],
+  "registryDependencies": ["@blode/utils"],
   "type": "registry:style"
 }

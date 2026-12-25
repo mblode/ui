@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useInstallPrompt } from "@/registry/default/hooks/use-install-prompt";
 import { Button } from "@/registry/default/ui/button";
 import { CopyButton } from "@/registry/default/ui/copy-button";
@@ -616,7 +616,7 @@ const AddToHomescreen = ({
   showArrow = true,
   steps: stepsOverride,
 }: AddToHomescreenProps) => {
-  const { canInstall, promptInstall } = useInstallPrompt();
+  const { canInstall, isInstalled, promptInstall } = useInstallPrompt();
   const detection = useDetection(platformOverride, browserOverride);
 
   const messages = React.useMemo<AddToHomescreenMessages>(
@@ -624,7 +624,8 @@ const AddToHomescreen = ({
     [messageOverrides],
   );
 
-  if (!detection || detection.installed) {
+  // An override is a preview, so it stays up whatever this device has done.
+  if (!detection || detection.installed || (isInstalled && platformOverride === undefined)) {
     return null;
   }
 

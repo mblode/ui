@@ -6,7 +6,7 @@ import type { VariantProps } from "class-variance-authority";
 import type * as React from "react";
 import { createContext, useContext, useMemo } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { toggleVariants } from "@/registry/default/ui/toggle";
 
 const ToggleGroupContext = createContext<
@@ -57,12 +57,18 @@ const ToggleGroup = ({
   variant,
   size,
   spacing = 0,
+  style,
   value,
   children,
   ...props
 }: ToggleGroupProps) => {
   const resolvedMultiple = type ? type === "multiple" : (multiple ?? false);
   const contextValue = useMemo(() => ({ size, spacing, variant }), [size, spacing, variant]);
+
+  // The gap stays even when the caller passes a style of their own.
+  const gap = { "--gap": spacing } as React.CSSProperties;
+  const mergedStyle: typeof style =
+    typeof style === "function" ? (state) => ({ ...gap, ...style(state) }) : { ...gap, ...style };
 
   return (
     <ToggleGroupPrimitive
@@ -88,9 +94,9 @@ const ToggleGroup = ({
 
         onValueChange(nextValue[0] ?? "");
       }}
-      style={{ "--gap": spacing } as React.CSSProperties}
       value={normalizeToggleGroupValue(value)}
       {...props}
+      style={mergedStyle}
     >
       <ToggleGroupContext.Provider value={contextValue}>{children}</ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>

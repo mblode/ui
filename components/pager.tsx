@@ -11,7 +11,11 @@ export function PagerNav({ next, prev }: { next?: NavItem | null; prev?: NavItem
   }
 
   return (
-    <nav className="flex w-full rounded-2xl bg-muted/50 p-1 text-sm" id="pagination">
+    <nav
+      aria-label="Pagination"
+      className="flex w-full rounded-2xl bg-muted/50 p-1 text-sm"
+      id="pagination"
+    >
       {prev?.href ? (
         <Link
           unstable_dynamicOnHover

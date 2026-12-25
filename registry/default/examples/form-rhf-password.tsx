@@ -140,7 +140,11 @@ export default function FormRhfPassword() {
 
                   {/* Password strength meter. */}
                   <div className="space-y-2">
-                    <Progress className={getStrengthColor()} value={strengthPercentage} />
+                    <Progress
+                      aria-label="Password strength"
+                      className={getStrengthColor()}
+                      value={strengthPercentage}
+                    />
 
                     {/* Requirements list. */}
                     <div className="space-y-1.5">

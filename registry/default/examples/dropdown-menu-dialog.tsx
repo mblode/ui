@@ -39,10 +39,10 @@ export default function DropdownMenuDialog() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-40">
-          <DropdownMenuLabel>File Actions</DropdownMenuLabel>
           <DropdownMenuGroup>
-            <DropdownMenuItem onSelect={() => setShowNewDialog(true)}>New File...</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setShowShareDialog(true)}>Share...</DropdownMenuItem>
+            <DropdownMenuLabel>File Actions</DropdownMenuLabel>
+            <DropdownMenuItem onClick={() => setShowNewDialog(true)}>New File...</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setShowShareDialog(true)}>Share...</DropdownMenuItem>
             <DropdownMenuItem disabled>Download</DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>

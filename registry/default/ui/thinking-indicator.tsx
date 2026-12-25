@@ -1,10 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type * as React from "react";
 import { useEffect, useState } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 // Three SVG paths the icon morphs between: a circle, a figure-eight, and the
 // same circle traced the other way. Cycling A → ∞ → B → ∞ → A reads as a calm,
@@ -27,16 +27,21 @@ const ShimmerText = ({
 }: {
   children: React.ReactNode;
   className?: string;
-}) => (
-  <motion.span
-    animate={{ backgroundPosition: ["0% 0", "100% 0"] }}
-    className={cn("bg-clip-text text-transparent leading-[1.22] py-1", className)}
-    style={{ backgroundImage: SHIMMER_GRADIENT, backgroundSize: "300% 100%" }}
-    transition={{ duration: 1.5, ease: "easeInOut", repeat: Number.POSITIVE_INFINITY }}
-  >
-    {children}
-  </motion.span>
-);
+}) => {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <motion.span
+      // Motion drives this from JavaScript, out of reach of the CSS media query.
+      animate={shouldReduceMotion ? undefined : { backgroundPosition: ["0% 0", "100% 0"] }}
+      className={cn("bg-clip-text text-transparent leading-[1.22] py-1", className)}
+      style={{ backgroundImage: SHIMMER_GRADIENT, backgroundSize: "300% 100%" }}
+      transition={{ duration: 1.5, ease: "easeInOut", repeat: Number.POSITIVE_INFINITY }}
+    >
+      {children}
+    </motion.span>
+  );
+};
 
 const DEFAULT_WORDS = ["Thinking", "Moonwalking", "Planning", "Refining"];
 
@@ -57,7 +62,10 @@ const ThinkingIndicator = ({
   ref,
   ...props
 }: ThinkingIndicatorProps) => {
+  const shouldReduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
+  // The list can shrink while the index is past its new end.
+  const word = words[index % words.length];
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -68,9 +76,9 @@ const ThinkingIndicator = ({
 
   // Reserve width for the longest label so the row never reflows mid-cycle.
   let longest = words[0] ?? "";
-  for (const word of words) {
-    if (word.length > longest.length) {
-      longest = word;
+  for (const candidate of words) {
+    if (candidate.length > longest.length) {
+      longest = candidate;
     }
   }
 
@@ -94,7 +102,9 @@ const ThinkingIndicator = ({
         width={20}
       >
         <motion.path
-          animate={{ d: [circleA, infinity, circleB, infinity, circleA] }}
+          animate={{
+            d: shouldReduceMotion ? circleA : [circleA, infinity, circleB, infinity, circleA],
+          }}
           // Seed `d` so Motion never renders the path before it has a value,
           // which the browser logs as `d="undefined"`.
           initial={{ d: circleA }}
@@ -108,10 +118,11 @@ const ThinkingIndicator = ({
           }}
         />
       </motion.svg>
-      <span className="inline-grid overflow-hidden font-medium text-[13px]">
-        <span aria-hidden className="invisible col-start-1 row-start-1">
-          {longest}
-        </span>
+      {/* One steady word for screen readers; the cycling ones would interrupt every
+          few seconds for as long as the wait lasts. */}
+      <span className="sr-only">{words[0]}</span>
+      <span aria-hidden="true" className="inline-grid overflow-hidden font-medium text-[13px]">
+        <span className="invisible col-start-1 row-start-1">{longest}</span>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
             animate={{
@@ -126,9 +137,9 @@ const ThinkingIndicator = ({
               y: "-80%",
             }}
             initial={{ opacity: 0, y: "80%" }}
-            key={words[index]}
+            key={word}
           >
-            <ShimmerText>{words[index]}</ShimmerText>
+            <ShimmerText>{word}</ShimmerText>
           </motion.span>
         </AnimatePresence>
       </span>

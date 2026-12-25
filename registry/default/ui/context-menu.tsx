@@ -4,7 +4,7 @@ import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu
 import { CheckIcon, ChevronRightIcon } from "blode-icons-react";
 import type { ComponentProps } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const ContextMenu = ({ ...props }: ContextMenuPrimitive.Root.Props) => (
   <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />

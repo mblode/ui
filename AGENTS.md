@@ -13,13 +13,13 @@ Node 22.12 or later (vitest and oxlint's floor; Next 16 alone needs 20.9); verif
 - `npm run check`: registry dependency check, then `ultracite check`
 - `npm run fix`: `ultracite fix` over the whole repo; the pre-commit hook already formats staged files
 - `npm test`: vitest (`npx vitest run <file> --reporter=dot` for one file)
-- `npm run test:instant`: Playwright instant-navigation checks against a production build on port 3200
+- `npm run test:instant`: Playwright against a production build on port 3200: instant navigation, and axe over the demos on every component page in light at desktop width and dark at phone width
 - `npm run build:registry`: rebuild `public/r/` and `__registry__/` only
 
 ## Verification
 
 - `.github/workflows/ci.yml` runs `check`, `typecheck`, `test`, `build`, `test:instant` (Playwright) and `knip` on every push and PR to `main`. `vercel.json`'s `ignoreCommand` still skips every preview build, so the production deploy from `main` remains the first place a broken build renders, but CI now catches it earlier.
-- Prove a change with `npm run check && npm run typecheck && npm test && npm run build`. All passed on 27 Sep 2026 (25 vitest tests). Add `npm run test:instant` for pages, navigation or layout (5 Playwright tests passed), and for a change to the `@blode/ui` item, run both checks under Authoring (the emitted-JSON shape, then `shadcn add` into a scratch project).
+- Prove a change with `npm run check && npm run typecheck && npm test && npm run build`. All passed on 25 Dec 2026. Add `npm run test:instant` for components, demos, pages, navigation or layout, and for a change to the `@blode/ui` item, run both checks under Authoring (the emitted-JSON shape, then `shadcn add` into a scratch project).
 - `npm run knip` is clean (zero findings) and is a CI gate; keep it that way — don't reintroduce `ignoreFiles` for `content-collections.ts` (use `entry` instead, or its own imports go blind) and don't delete a file or export without grepping for its references first, including `.mdx` code fences and `registry/**/_registry.ts`.
 - Gaps: no `verify` script (the chain above is the de facto one), no `doctor` script and no feature map.
 
@@ -29,7 +29,7 @@ Node 22.12 or later (vitest and oxlint's floor; Next 16 alone needs 20.9); verif
 - `registry/default/fonts/`: font registry (currently empty; Inter and Geist Mono use `next/font/google`)
 - `registry/default/ui/`: component source files (shadcn-style registry)
 - `registry/default/examples/`: example and demo components
-- `registry/default/hooks/`: shared hooks distributed as `registry:lib`
+- `registry/default/hooks/`: shared hooks distributed as `registry:hook`, which is what makes the CLI put them in `hooks/`
 - `registry/default/lib/`: shared utilities (e.g., `utils.ts` with `cn()`)
 - `registry/index.ts`: main registry manifest combining base, fonts, UI, hooks, lib, and examples
 - `content/docs/`: MDX documentation pages
@@ -44,14 +44,17 @@ Node 22.12 or later (vitest and oxlint's floor; Next 16 alone needs 20.9); verif
 - **Tailwind v4**: Uses `@import "tailwindcss"` with CSS custom properties for design tokens. No `tailwind.config.js`.
 - **Icons**: use `blode-icons-react`; don't install other icon libraries.
 - **Base UI primitives**: Components wrap Base UI. Preserve Base UI's accessibility patterns (proper `aria-*` attributes, keyboard navigation).
-- **CVA + cn**: Use `cva` for variant definitions and `cn()` (from `registry/default/lib/utils.ts`) for class merging. `cn` is re-exported from the [`cn`](https://github.com/shadcn-ui/cn) package, which does clsx-style joining and Tailwind conflict resolution in one call. `clsx` and `tailwind-merge` are no longer direct dependencies; don't reintroduce them.
+- **CVA + cn**: Use `cva` for variant definitions and `cn()` for class merging. Registry components import it straight from the package (`import { cn } from "cn"`), as the shadcn CLI writes it; the site itself uses `@/lib/utils`. It comes from the [`cn`](https://github.com/shadcn-ui/cn) package, which does clsx-style joining and Tailwind conflict resolution in one call. `clsx` and `tailwind-merge` are no longer direct dependencies; don't reintroduce them.
 - **Content collections**: MDX docs use `@content-collections/core`. Two collections: `documents` (docs) and `pages`.
 
 ## Gotchas
 
 - IMPORTANT: Do NOT run `tsc --noEmit` (or `npm run check:types`) directly: it fails without content-collections build artifacts. Use `npm run typecheck`, which builds docs first.
 - New components must be added by hand to the matching `registry/default/<kind>/_registry.ts` and follow the shadcn schema (type, files, dependencies, registryDependencies). A commit that stages anything under `registry/` makes the pre-commit hook rebuild and stage `public/r` and `__registry__`.
-- The registry build filters items by type whitelist: `registry:ui`, `registry:lib`, `registry:block`, `registry:base`.
+- The registry build publishes only the types listed in `registry/item-types.ts`.
+- **Write Blode dependencies as `@blode/<item>`.** A bare name in `registryDependencies` resolves to shadcn's registry, so the consumer gets shadcn's button. Demos are not published and use bare names.
+- **Use `render`, not `asChild`, inside registry components, and accept `render` on every part that takes `asChild`.** The CLI rewrites `asChild` JSX to `render` when it installs into a Base UI project, so a part without `render` works here and fails to compile there.
+- `npm run check:registry-deps` fails on bare Blode names, unknown items, missing files, wrong folder types, undeclared imports and relative imports, and `build:registry` stops on an item it cannot read.
 - `registry:base` items can ship without source files.
 - Dark mode uses a custom variant, `@custom-variant dark (&:is(.dark *));` in `styles/globals.css`, not Tailwind's built-in dark mode.
 - **Never put a `max-h-*` on `SelectContent`.** In its default `item-aligned` mode Base UI sizes the _positioner_ and sets the popup to `height: 100%`; a popup `max-height` clamps it against the top of that positioner, so the list detaches from the trigger and pins to the top of the viewport. Base UI ignores the popup's `max-height` when it computes the anchor. Cap the height only with `position="popper"`, which turns item alignment off.
@@ -67,7 +70,7 @@ Node 22.12 or later (vitest and oxlint's floor; Next 16 alone needs 20.9); verif
 - **Do ship the `--radius-*` scale.** Blode uses linear offsets (`calc(var(--radius) + 8px)`), not shadcn's multiplicative scale. They agree at the default radius and diverge above it, so the override has to reach consumers or their geometry drifts from the docs site.
 - The registry `name` in `registry/index.ts` must stay a bare token matching the `@blode` namespace. shadcn's directory pairs the two (`7ovr` → `@7ovr`); a slashed value doesn't resolve.
 - Verify a change to this item by `shadcn add`-ing it into a scratch project and grepping the resulting CSS, not by reading the emitted JSON.
-- **`npm run build:registry` does not fail on a broken `_registry.ts`.** It prints `Done` and leaves stale or partial JSON in `public/r/`. A misplaced brace once nested `cssVars` inside a `css` media query, and `tsc`/`ultracite` both passed because `css` is typed as a recursive record. After editing this file, confirm the emitted shape:
+- **`npm run build:registry` cannot catch a wrong shape in this item.** It fails on missing files and invalid items, but a misplaced brace once nested `cssVars` inside a `css` media query, and `tsc`/`ultracite` both passed because `css` is typed as a recursive record. After editing this file, confirm the emitted shape:
   ```bash
   node -e "const j=require('./public/r/ui.json');console.log(Object.keys(j), Object.keys(j.cssVars||{}))"
   ```
@@ -83,6 +86,11 @@ Verified with fontTools and measured contrast; do not undo them without re-measu
 - **No `transition-all`.** List the properties. Upstream shadcn uses it in eight components; Blode deliberately does not.
 - **No raw Tailwind palette colours in components.** Every semantic fill and neutral resolves to a token. Only the `*Secondary` wash tints (50/100/950) still use the ramp, deliberately.
 - **Paired elements share timing.** A dialog's overlay and panel both run 200ms; sheet and drawer both run 500 open / 300 close. A tooltip's arrow shares the popup's surface token, or the two desync in dark mode.
+- **Focus rings are `ring-2 ring-ring` at full strength**, with an offset where the control sits on the page. At half opacity the ring measured 1.54:1 against white and WCAG asks for 3:1; solid it measures 4.73:1 in light and 4.18:1 in dark. Text fields are the exception: their border turns `ring` and the halo is decoration.
+- **Every floating layer is `z-50`.** Portals stack in the order they open, so a menu inside a dialog lands on top by itself. A higher number on one layer breaks that.
+- **Motion's own animations ignore the global reduced-motion rule.** It reaches CSS only. Gate a repeating `motion` animation on `useReducedMotion()`.
+- **A scroll container needs a tab stop, but only while it scrolls.** Use `useOverflow`.
+- **Guard Enter handlers against composition.** Return early on `nativeEvent.isComposing || keyCode === 229`, or Japanese, Chinese and Korean typists submit half a sentence.
 
 ## Deliberate divergences from shadcn
 

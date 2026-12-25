@@ -2,7 +2,7 @@ import { NativeSelect, NativeSelectOption } from "@/registry/default/ui/native-s
 
 export default function NativeSelectDemo() {
   return (
-    <NativeSelect>
+    <NativeSelect aria-label="Status">
       <NativeSelectOption value="">Select status</NativeSelectOption>
       <NativeSelectOption value="todo">Todo</NativeSelectOption>
       <NativeSelectOption value="in-progress">In Progress</NativeSelectOption>

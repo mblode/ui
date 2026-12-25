@@ -3,7 +3,7 @@ import { Button } from "@/registry/default/ui/button";
 
 export default function ButtonIcon() {
   return (
-    <Button size="icon" variant="outline">
+    <Button aria-label="Upload" size="icon" variant="outline">
       <CircleFadingArrowUpIcon />
     </Button>
   );

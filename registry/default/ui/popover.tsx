@@ -4,7 +4,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { useRender } from "@base-ui/react/use-render";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 type PopoverInteractOutsideEvent = Event & {
   preventDefault: () => void;
@@ -49,9 +49,22 @@ const Popover = ({
         const interactHandler = onInteractOutsideRef.current;
 
         if (interactHandler) {
-          const wrappedEvent = Object.create(eventDetails.event) as PopoverInteractOutsideEvent;
-          wrappedEvent.preventDefault = () => eventDetails.cancel();
+          // A proxy, because DOM getters such as `target` reject any receiver
+          // but the event itself.
+          const wrappedEvent = new Proxy(eventDetails.event, {
+            get: (event, key) => {
+              if (key === "preventDefault") {
+                return () => eventDetails.cancel();
+              }
+              const value: unknown = Reflect.get(event, key, event);
+              return typeof value === "function" ? value.bind(event) : value;
+            },
+          }) as PopoverInteractOutsideEvent;
           interactHandler(wrappedEvent);
+
+          if (eventDetails.isCanceled) {
+            return;
+          }
         }
       }
 
@@ -85,8 +98,7 @@ const PopoverTrigger = ({
 }: React.ComponentProps<typeof PopoverPrimitive.Trigger> & {
   asChild?: boolean;
 }) => {
-  const render =
-    asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined;
+  const render = asChild ? (children as React.ReactElement) : undefined;
 
   return (
     <PopoverPrimitive.Trigger data-slot="popover-trigger" render={render} {...props}>
@@ -128,17 +140,7 @@ const PopoverContent = ({
     };
   }, [onInteractOutside, popoverContext]);
 
-  React.useEffect(() => {
-    if (!onOpenAutoFocus) {
-      return;
-    }
-
-    const event = new Event("openAutoFocus", { cancelable: true });
-    onOpenAutoFocus(event);
-  }, [onOpenAutoFocus]);
-
-  const render =
-    asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined;
+  const render = asChild ? (children as React.ReactElement) : undefined;
 
   return (
     <PopoverPrimitive.Portal>
@@ -156,7 +158,15 @@ const PopoverContent = ({
             className,
           )}
           data-slot="popover-content"
-          initialFocus={onOpenAutoFocus ? false : initialFocus}
+          initialFocus={
+            onOpenAutoFocus
+              ? () => {
+                  const event = new Event("openAutoFocus", { cancelable: true });
+                  onOpenAutoFocus(event);
+                  return !event.defaultPrevented;
+                }
+              : initialFocus
+          }
           render={render}
           {...props}
         >
@@ -171,8 +181,9 @@ const PopoverAnchor = ({
   asChild = false,
   children,
   ref,
+  render,
   ...props
-}: React.ComponentProps<"div"> & {
+}: useRender.ComponentProps<"div"> & {
   asChild?: boolean;
 }) => {
   const popoverContext = usePopoverContext();
@@ -185,14 +196,13 @@ const PopoverAnchor = ({
     [popoverContext, ref],
   );
 
-  const child =
-    asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined;
+  const child = asChild ? (children as React.ReactElement) : undefined;
 
   return useRender({
     defaultTagName: "div",
     props: child ? props : { "data-slot": "popover-anchor", ...props, children },
     ref: handleRef,
-    render: child,
+    render: child ?? render,
   });
 };
 
@@ -204,12 +214,22 @@ const PopoverHeader = ({ className, ...props }: React.ComponentProps<"div">) => 
   />
 );
 
-const PopoverTitle = ({ className, ...props }: React.ComponentProps<"h2">) => (
-  <div className={cn("font-medium", className)} data-slot="popover-title" {...props} />
+const PopoverTitle = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof PopoverPrimitive.Title>) => (
+  <PopoverPrimitive.Title
+    className={cn("font-medium", className)}
+    data-slot="popover-title"
+    {...props}
+  />
 );
 
-const PopoverDescription = ({ className, ...props }: React.ComponentProps<"p">) => (
-  <p
+const PopoverDescription = ({
+  className,
+  ...props
+}: React.ComponentProps<typeof PopoverPrimitive.Description>) => (
+  <PopoverPrimitive.Description
     className={cn("text-muted-foreground", className)}
     data-slot="popover-description"
     {...props}

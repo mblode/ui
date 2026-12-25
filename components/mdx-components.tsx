@@ -17,6 +17,7 @@ import { ComponentsList } from "@/components/components-list";
 import { CopyButton } from "@/components/copy-button";
 import { FontWeightSlider } from "@/components/font-weight-slider";
 import { useConfig } from "@/hooks/use-config";
+import { ScrollablePre } from "@/components/scrollable-pre";
 import { cn } from "@/lib/utils";
 import {
   Accordion,
@@ -264,16 +265,16 @@ const components = {
     }
 
     return (
-      <pre
+      <ScrollablePre
         className={cn(
-          "no-scrollbar min-w-0 overflow-x-auto overflow-y-auto overscroll-y-auto overscroll-x-contain px-4 py-3.5 outline-none has-[[data-slot=tabs]]:p-0 has-[[data-highlighted-line]]:px-0 has-[[data-line-numbers]]:px-0",
+          "no-scrollbar min-w-0 overflow-x-auto overflow-y-auto overscroll-y-auto overscroll-x-contain px-4 py-3.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset has-[[data-slot=tabs]]:p-0 has-[[data-highlighted-line]]:px-0 has-[[data-line-numbers]]:px-0",
           className,
         )}
         {...props}
       >
         {__rawString__ && <CopyButton src={__src__} value={__rawString__} />}
         {children}
-      </pre>
+      </ScrollablePre>
     );
   },
   strong: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (

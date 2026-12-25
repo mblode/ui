@@ -1,6 +1,6 @@
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 interface BarListItemBase {
   color?: string;
@@ -31,7 +31,7 @@ const defaultLabelFormatter = (label: string): string => label;
 
 const BarList = <T extends object = Record<string, never>>({
   className,
-  color = "hsl(var(--chart-1))",
+  color = "var(--chart-1)",
   data = EMPTY_BAR_LIST_DATA,
   labelFormatter = defaultLabelFormatter,
   showAnimation = false,
@@ -110,13 +110,16 @@ const BarList = <T extends object = Record<string, never>>({
                     {labelFormatter(item.name)}
                   </p>
                 )}
+                {/* The values sit in a column of their own, too far from the names to
+                    be read with them. */}
+                <span className="sr-only">{valueFormatter(item.value)}</span>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div>
+      <div aria-hidden="true">
         {sortedData.map((item, index) => (
           <div
             className={cn(

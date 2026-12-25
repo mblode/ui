@@ -16,6 +16,7 @@ export default function EmptyAvatar() {
         <EmptyMedia variant="default">
           <Avatar className="size-12">
             <AvatarImage
+              alt=""
               className="grayscale"
               src="https://avatars.githubusercontent.com/u/124599?v=4"
             />

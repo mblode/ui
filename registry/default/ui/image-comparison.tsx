@@ -2,10 +2,10 @@
 
 import { ArrowExpandHorIcon, ArrowExpandVerIcon } from "blode-icons-react";
 import { cva } from "class-variance-authority";
-import type * as React from "react";
+import * as React from "react";
 import { useRef, useState } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { AspectRatio } from "@/registry/default/ui/aspect-ratio";
 
 const MIN_POSITION = 0;
@@ -81,9 +81,13 @@ const ImageComparison = ({
   orientation = "horizontal",
   position,
   ratio = 16 / 9,
+  ref,
   ...props
 }: ImageComparisonProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  // The caller's ref is forwarded rather than spread: taking over this one
+  // would leave the drag maths with no element to measure.
+  React.useImperativeHandle(ref, () => containerRef.current as HTMLDivElement);
   const [isDragging, setIsDragging] = useState(false);
   const [uncontrolledPosition, setUncontrolledPosition] = useState(() =>
     clampPosition(defaultPosition),
@@ -179,8 +183,8 @@ const ImageComparison = ({
       data-orientation={orientation}
       data-slot="image-comparison"
       ratio={ratio}
-      ref={containerRef}
       {...props}
+      ref={containerRef}
     >
       {/* eslint-disable-next-line next/no-img-element -- caller-supplied source, may be a data/blob URL */}
       <img
@@ -226,7 +230,7 @@ const ImageComparison = ({
           data-slot="image-comparison-line"
         />
         <div
-          className="absolute flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-[box-shadow] duration-150 ease-out group-focus-visible/handle:ring-2 group-focus-visible/handle:ring-ring/50 group-focus-visible/handle:ring-offset-2 group-focus-visible/handle:ring-offset-background"
+          className="absolute flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm transition-[box-shadow] duration-150 ease-out group-focus-visible/handle:ring-2 group-focus-visible/handle:ring-ring group-focus-visible/handle:ring-offset-2 group-focus-visible/handle:ring-offset-background"
           data-slot="image-comparison-thumb"
         >
           <HandleIcon className="size-4" />

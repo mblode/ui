@@ -3,7 +3,7 @@
 import { FileIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 interface FileThumbnailProps extends Omit<React.ComponentProps<"div">, "style"> {
   /** The file to preview. Images render a thumbnail; everything else shows a
@@ -19,14 +19,16 @@ interface FileThumbnailProps extends Omit<React.ComponentProps<"div">, "style"> 
 // PDF rasterization — keeps the component dependency-free.
 const FileThumbnail = ({ file, size = 64, className, ...props }: FileThumbnailProps) => {
   const isImage = file.type.startsWith("image/");
-  const url = React.useMemo(() => (isImage ? URL.createObjectURL(file) : null), [file, isImage]);
-
-  React.useEffect(() => {
-    if (!url) {
-      return;
-    }
-    return () => URL.revokeObjectURL(url);
-  }, [url]);
+  // The URL lives exactly as long as the image showing it. Made during render, it
+  // would stay revoked after Strict Mode's first cleanup.
+  const showPreview = React.useCallback(
+    (image: HTMLImageElement) => {
+      const url = URL.createObjectURL(file);
+      image.src = url;
+      return () => URL.revokeObjectURL(url);
+    },
+    [file],
+  );
 
   return (
     <div
@@ -38,9 +40,9 @@ const FileThumbnail = ({ file, size = 64, className, ...props }: FileThumbnailPr
       style={{ height: size, width: size }}
       {...props}
     >
-      {isImage && url ? (
+      {isImage ? (
         // eslint-disable-next-line next/no-img-element -- object-URL blob preview, not a remote asset
-        <img alt={file.name} className="h-full w-full object-cover" src={url} />
+        <img alt={file.name} className="h-full w-full object-cover" ref={showPreview} />
       ) : (
         <>
           <FileIcon className="size-5 text-muted-foreground" />

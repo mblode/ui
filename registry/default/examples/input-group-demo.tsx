@@ -3,7 +3,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/default
 
 export const InputGroupDemo = () => (
   <InputGroup className="max-w-xs">
-    <InputGroupInput placeholder="Search..." />
+    <InputGroupInput aria-label="Search" placeholder="Search..." />
     <InputGroupAddon>
       <Search />
     </InputGroupAddon>

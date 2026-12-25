@@ -41,7 +41,7 @@ export const DatePickerWithRange = () => {
           <CalendarIcon data-icon="inline-start" />
           {renderDateLabel()}
         </PopoverTrigger>
-        <PopoverContent align="start" className="w-auto p-0">
+        <PopoverContent aria-label="Choose a date range" align="start" className="w-auto p-0">
           <Calendar
             defaultMonth={date?.from}
             mode="range"

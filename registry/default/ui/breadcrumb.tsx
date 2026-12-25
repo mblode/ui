@@ -3,7 +3,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { ChevronRight, MoreHorizontal } from "blode-icons-react";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const Breadcrumb = ({ ...props }: React.ComponentProps<"nav">) => (
   <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />
@@ -32,8 +32,9 @@ const BreadcrumbLink = ({
   asChild,
   className,
   children,
+  render,
   ...props
-}: React.ComponentProps<"a"> & {
+}: useRender.ComponentProps<"a"> & {
   asChild?: boolean;
 }) =>
   useRender({
@@ -44,7 +45,7 @@ const BreadcrumbLink = ({
       },
       asChild ? props : { ...props, children },
     ),
-    render: asChild ? (children as React.ReactElement) : undefined,
+    render: asChild ? (children as React.ReactElement) : render,
     state: {
       slot: "breadcrumb-link",
     },

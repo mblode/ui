@@ -2,10 +2,10 @@
 
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "blode-icons-react";
 import * as React from "react";
-import { DayPicker, getDefaultClassNames } from "react-day-picker";
-import type { DayButton, Locale } from "react-day-picker";
+import { DayPicker, getDefaultClassNames, useDayPicker } from "react-day-picker";
+import type { Chevron, DayButton, Locale, Root, WeekNumber } from "react-day-picker";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button, buttonVariants } from "@/registry/default/ui/button";
 
 const CalendarDayButton = ({
@@ -27,7 +27,7 @@ const CalendarDayButton = ({
   return (
     <Button
       className={cn(
-        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 font-normal leading-none data-[range-end=true]:rounded-(--cell-radius) data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-end=true]:bg-primary data-[range-middle=true]:bg-muted data-[range-start=true]:bg-primary data-[selected-single=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:text-foreground data-[range-start=true]:text-primary-foreground data-[selected-single=true]:text-primary-foreground group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70",
+        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 font-normal leading-none data-[range-end=true]:rounded-(--cell-radius) data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-end=true]:bg-primary data-[range-middle=true]:bg-muted data-[range-start=true]:bg-primary data-[selected-single=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:text-foreground data-[range-start=true]:text-primary-foreground data-[selected-single=true]:text-primary-foreground group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-2 group-data-[focused=true]/day:ring-ring dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70",
         defaultClassNames.day,
         className,
       )}
@@ -47,6 +47,53 @@ const CalendarDayButton = ({
       {...props}
     />
   );
+};
+
+// Hoisted, because a component defined during render is a new type every time:
+// React would remount the whole calendar and drop focus on each render.
+const CalendarChevron = ({
+  className,
+  orientation,
+  ...props
+}: React.ComponentProps<typeof Chevron>) => {
+  if (orientation === "left") {
+    return <ChevronLeftIcon className={cn("cn-rtl-flip size-4", className)} {...props} />;
+  }
+
+  if (orientation === "right") {
+    return <ChevronRightIcon className={cn("cn-rtl-flip size-4", className)} {...props} />;
+  }
+
+  return <ChevronDownIcon className={cn("size-4", className)} {...props} />;
+};
+
+const LocalizedDayButton = (props: React.ComponentProps<typeof DayButton>) => {
+  const { dayPickerProps } = useDayPicker();
+
+  return <CalendarDayButton locale={dayPickerProps.locale} {...props} />;
+};
+
+const CalendarRoot = ({ className, rootRef, ...props }: React.ComponentProps<typeof Root>) => (
+  <div className={cn(className)} data-slot="calendar" ref={rootRef} {...props} />
+);
+
+const CalendarWeekNumber = ({
+  children,
+  week: _week,
+  ...props
+}: React.ComponentProps<typeof WeekNumber>) => (
+  <td {...props}>
+    <div className="flex size-(--cell-size) items-center justify-center text-center">
+      {children}
+    </div>
+  </td>
+);
+
+const calendarComponents = {
+  Chevron: CalendarChevron,
+  DayButton: LocalizedDayButton,
+  Root: CalendarRoot,
+  WeekNumber: CalendarWeekNumber,
 };
 
 const Calendar = ({
@@ -152,43 +199,7 @@ const Calendar = ({
         ...classNames,
       }}
       components={{
-        // react-day-picker requires render components passed via the `components` prop
-        /* oxlint-disable react/no-unstable-nested-components */
-        Chevron: ({ className: chevronClassName, orientation, ...chevronProps }) => {
-          if (orientation === "left") {
-            return (
-              <ChevronLeftIcon
-                className={cn("cn-rtl-flip size-4", chevronClassName)}
-                {...chevronProps}
-              />
-            );
-          }
-
-          if (orientation === "right") {
-            return (
-              <ChevronRightIcon
-                className={cn("cn-rtl-flip size-4", chevronClassName)}
-                {...chevronProps}
-              />
-            );
-          }
-
-          return <ChevronDownIcon className={cn("size-4", chevronClassName)} {...chevronProps} />;
-        },
-        DayButton: ({ ...dayButtonProps }) => (
-          <CalendarDayButton locale={locale} {...dayButtonProps} />
-        ),
-        Root: ({ className: rootClassName, rootRef, ...rootProps }) => (
-          <div className={cn(rootClassName)} data-slot="calendar" ref={rootRef} {...rootProps} />
-        ),
-        WeekNumber: ({ children, ...weekNumberProps }) => (
-          <td {...weekNumberProps}>
-            <div className="flex size-(--cell-size) items-center justify-center text-center">
-              {children}
-            </div>
-          </td>
-        ),
-        /* oxlint-enable react/no-unstable-nested-components */
+        ...calendarComponents,
         ...components,
       }}
       formatters={{
