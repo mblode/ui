@@ -11,5 +11,5 @@ export default function ProgressDemo() {
     return () => clearTimeout(timer);
   }, []);
 
-  return <Progress className="w-[60%]" value={progress} />;
+  return <Progress aria-label="Upload" className="w-[60%]" value={progress} />;
 }

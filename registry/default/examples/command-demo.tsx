@@ -19,7 +19,7 @@ import {
 
 export const CommandDemo = () => (
   <Command className="max-w-sm rounded-lg border">
-    <CommandInput placeholder="Type a command or search..." />
+    <CommandInput aria-label="Search commands" placeholder="Type a command or search..." />
     <CommandList>
       <CommandEmpty>No results found.</CommandEmpty>
       <CommandGroup heading="Suggestions">

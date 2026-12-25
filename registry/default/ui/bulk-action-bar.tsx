@@ -1,10 +1,10 @@
 "use client";
 
 import { CrossLargeIcon } from "blode-icons-react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
 
 export interface BulkActionBarProps extends Omit<React.ComponentProps<"section">, "children"> {
@@ -32,6 +32,7 @@ const BulkActionBar = ({
   onClear,
   ...props
 }: BulkActionBarProps) => {
+  const statusRef = useRef<HTMLOutputElement>(null);
   const message = label?.(count) ?? (
     <>
       <span className="font-medium text-foreground tabular-figures">{count}</span> selected
@@ -55,11 +56,18 @@ const BulkActionBar = ({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [count, onClear]);
 
+  const handleClear = () => {
+    // Clearing unmounts this button, so park focus next to where it was rather
+    // than letting it fall back to the top of the page.
+    statusRef.current?.focus();
+    onClear();
+  };
+
   return (
     <>
       {/* The live region outlives the bar: a region mounted at the same moment
           as its first message is not reliably announced. */}
-      <output className="sr-only" data-slot="bulk-action-bar-status">
+      <output className="sr-only" data-slot="bulk-action-bar-status" ref={statusRef} tabIndex={-1}>
         {count > 0 ? message : null}
       </output>
 
@@ -95,7 +103,7 @@ const BulkActionBar = ({
             {children}
           </div>
 
-          <Button aria-label={clearLabel} onClick={onClear} size="icon-sm" variant="ghost">
+          <Button aria-label={clearLabel} onClick={handleClear} size="icon-sm" variant="ghost">
             <CrossLargeIcon />
           </Button>
         </section>

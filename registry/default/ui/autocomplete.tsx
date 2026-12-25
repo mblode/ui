@@ -3,7 +3,7 @@
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const Autocomplete = AutocompletePrimitive.Root;
 
@@ -32,7 +32,7 @@ const AutocompletePositioner = ({
   ...props
 }: React.ComponentProps<typeof AutocompletePrimitive.Positioner>) => (
   <AutocompletePrimitive.Positioner
-    className={cn("isolate z-110", className)}
+    className={cn("isolate z-50", className)}
     data-slot="autocomplete-positioner"
     {...props}
   />
@@ -44,7 +44,7 @@ const AutocompletePopup = ({
 }: React.ComponentProps<typeof AutocompletePrimitive.Popup>) => (
   <AutocompletePrimitive.Popup
     className={cn(
-      "fade-in-80 relative z-110 max-h-[250px] w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) animate-in overflow-hidden rounded-xl border border-border bg-popover p-0 text-popover-foreground shadow-soft",
+      "fade-in-80 relative z-50 flex max-h-[250px] flex-col w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) animate-in overflow-hidden rounded-xl border border-border bg-popover p-0 text-popover-foreground shadow-soft",
       className,
     )}
     data-slot="autocomplete-popup"
@@ -71,7 +71,7 @@ const AutocompleteList = ({
   ...props
 }: React.ComponentProps<typeof AutocompletePrimitive.List>) => (
   <AutocompletePrimitive.List
-    className={cn("w-full overflow-y-auto p-1", className)}
+    className={cn("min-h-0 w-full flex-1 overflow-y-auto overscroll-contain p-1", className)}
     data-slot="autocomplete-list"
     {...props}
   />

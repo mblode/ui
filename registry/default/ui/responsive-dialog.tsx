@@ -3,7 +3,7 @@
 import type * as React from "react";
 import { createContext, useContext, useState } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useIsMobile } from "@/registry/default/hooks/use-mobile";
 import {
   Dialog,

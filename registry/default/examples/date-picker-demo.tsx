@@ -25,7 +25,7 @@ export const DatePickerDemo = () => {
         {date ? format(date, "PPP") : <span>Pick a date</span>}
         <ChevronDownIcon data-icon="inline-end" />
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-auto p-0">
+      <PopoverContent aria-label="Choose a date" align="start" className="w-auto p-0">
         <Calendar defaultMonth={date} mode="single" onSelect={setDate} selected={date} />
       </PopoverContent>
     </Popover>

@@ -4,11 +4,11 @@ import { cva } from "class-variance-authority";
 import type { VariantProps } from "class-variance-authority";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Separator } from "@/registry/default/ui/separator";
 
-const ItemGroup = ({ className, ...props }: React.ComponentProps<"ul">) => (
-  <ul
+const ItemGroup = ({ className, ...props }: React.ComponentProps<"div">) => (
+  <div
     className={cn("group/item-group flex flex-col", className)}
     data-slot="item-group"
     {...props}
@@ -25,7 +25,7 @@ const ItemSeparator = ({ className, ...props }: React.ComponentProps<typeof Sepa
 );
 
 const itemVariants = cva(
-  "group/item flex flex-wrap items-center rounded-md border border-transparent text-sm outline-none transition-colors duration-100 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [a]:transition-colors [a]:hover:bg-accent/50",
+  "group/item flex flex-wrap items-center rounded-md border border-transparent text-sm outline-none transition-colors duration-100 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring [a]:transition-colors [a]:hover:bg-accent/50",
   {
     defaultVariants: {
       size: "default",
@@ -51,8 +51,9 @@ const Item = ({
   size = "default",
   asChild = false,
   children,
+  render,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof itemVariants> & { asChild?: boolean }) =>
+}: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants> & { asChild?: boolean }) =>
   useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
@@ -61,7 +62,7 @@ const Item = ({
       },
       asChild ? props : { ...props, children },
     ),
-    render: asChild ? (children as React.ReactElement) : undefined,
+    render: asChild ? (children as React.ReactElement) : render,
     state: {
       size,
       slot: "item",

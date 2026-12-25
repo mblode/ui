@@ -4,44 +4,51 @@ import React from "react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/registry/default/ui/collapsible";
 import { Separator } from "@/registry/default/ui/separator";
 
-export function CodeBlockWrapper({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof Collapsible>) {
+// Clamps long code rather than hiding it, so it is not a Collapsible: Base UI
+// takes a closed panel out of view altogether.
+export function CodeBlockWrapper({ className, children, ...props }: React.ComponentProps<"div">) {
   const [isOpened, setIsOpened] = React.useState(false);
+  const contentId = React.useId();
+  const toggle = () => setIsOpened((current) => !current);
 
   return (
-    <Collapsible
-      className={cn("group/collapsible relative md:-mx-1", className)}
-      onOpenChange={setIsOpened}
-      open={isOpened}
-      {...props}
-    >
-      <CollapsibleTrigger asChild>
-        <div className="absolute top-1.5 right-9 z-10 flex items-center">
-          <Button className="h-7 rounded-md px-2 text-muted-foreground" size="sm" variant="ghost">
-            {isOpened ? "Collapse" : "Expand"}
-          </Button>
-          <Separator className="!h-4 mx-1.5" orientation="vertical" />
-        </div>
-      </CollapsibleTrigger>
-      <CollapsibleContent
-        className="[&>figure]:md:!mx-0 relative mt-6 overflow-hidden data-[state=closed]:max-h-64 data-[state=closed]:[content-visibility:auto] [&>figure]:mt-0"
-        forceMount
+    <div className={cn("relative md:-mx-1", className)} {...props}>
+      <div className="absolute top-1.5 right-9 z-10 flex items-center">
+        <Button
+          aria-controls={contentId}
+          aria-expanded={isOpened}
+          className="h-7 rounded-md px-2 text-muted-foreground"
+          onClick={toggle}
+          size="sm"
+          variant="ghost"
+        >
+          {isOpened ? "Collapse" : "Expand"}
+        </Button>
+        <Separator className="!h-4 mx-1.5" orientation="vertical" />
+      </div>
+      <div
+        className={cn(
+          "[&>figure]:md:!mx-0 relative mt-6 overflow-hidden [&>figure]:mt-0",
+          !isOpened && "max-h-64 [content-visibility:auto]",
+        )}
+        id={contentId}
       >
         {children}
-      </CollapsibleContent>
-      <CollapsibleTrigger className="absolute inset-x-0 -bottom-2 flex h-20 items-center justify-center rounded-b-lg bg-gradient-to-b from-code/70 to-code text-muted-foreground text-sm group-data-[state=open]/collapsible:hidden">
-        {isOpened ? "Collapse" : "Expand"}
-      </CollapsibleTrigger>
-    </Collapsible>
+      </div>
+      {isOpened ? null : (
+        // The button above does the same for keyboards and screen readers.
+        <button
+          aria-hidden="true"
+          className="absolute inset-x-0 -bottom-2 flex h-20 cursor-pointer items-center justify-center rounded-b-lg bg-gradient-to-b from-code/70 to-code text-muted-foreground text-sm"
+          onClick={toggle}
+          tabIndex={-1}
+          type="button"
+        >
+          Expand
+        </button>
+      )}
+    </div>
   );
 }

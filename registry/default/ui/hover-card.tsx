@@ -3,7 +3,7 @@
 import { PreviewCard as HoverCardPrimitive } from "@base-ui/react/preview-card";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const HoverCard = ({ ...props }: React.ComponentProps<typeof HoverCardPrimitive.Root>) => (
   <HoverCardPrimitive.Root data-slot="hover-card" {...props} />
@@ -16,8 +16,7 @@ const HoverCardTrigger = ({
 }: React.ComponentProps<typeof HoverCardPrimitive.Trigger> & {
   asChild?: boolean;
 }) => {
-  const render =
-    asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined;
+  const render = asChild ? (children as React.ReactElement) : undefined;
 
   return (
     <HoverCardPrimitive.Trigger data-slot="hover-card-trigger" render={render} {...props}>
@@ -42,8 +41,7 @@ const HoverCardContent = ({
   > & {
     asChild?: boolean;
   }) => {
-  const render =
-    asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined;
+  const render = asChild ? (children as React.ReactElement) : undefined;
 
   return (
     <HoverCardPrimitive.Portal data-slot="hover-card-portal">

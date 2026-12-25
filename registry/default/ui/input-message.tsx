@@ -1,11 +1,12 @@
 "use client";
 
+import { mergeProps } from "@base-ui/react/merge-props";
 import { ArrowUpIcon, CrossSmallIcon } from "blode-icons-react";
 import { AnimatePresence, motion } from "motion/react";
 import * as React from "react";
 import TextareaAutosize from "react-textarea-autosize";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
 import { FileThumbnail } from "@/registry/default/ui/file-thumbnail";
 
@@ -80,7 +81,7 @@ const FilePreviewTile = ({ file, onRemove, size }: FilePreviewTileProps) => (
     <FileThumbnail file={file} size={size} />
     <button
       aria-label={`Remove ${file.name}`}
-      className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-0 outline-none transition-opacity duration-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50 group-hover/tile:opacity-100"
+      className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground opacity-0 outline-none transition-opacity duration-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 focus-visible:ring-2 focus-visible:ring-ring group-hover/tile:opacity-100"
       onClick={(e) => {
         e.stopPropagation();
         onRemove();
@@ -96,6 +97,10 @@ const renderSlot = (slot: InputMessageSlot, ctx: InputMessageSlotContext) =>
   typeof slot === "function" ? slot(ctx) : slot;
 
 const allowsMultipleFiles = (maxFiles?: number) => maxFiles === undefined || maxFiles > 1;
+
+// An id means a label elsewhere names the field.
+const getTextareaLabel = (props: Pick<React.ComponentProps<"textarea">, "aria-label" | "id">) =>
+  props["aria-label"] ?? (props.id ? undefined : "Message");
 
 // ─── InputMessage ───────────────────────────────────────────────────────────
 const InputMessage = ({
@@ -121,6 +126,12 @@ const InputMessage = ({
   ...props
 }: InputMessageProps) => {
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
+  const {
+    className: textareaClassName,
+    ref: textareaRefProp,
+    ...restTextareaProps
+  } = textareaProps ?? {};
+  React.useImperativeHandle(textareaRefProp, () => textareaRef.current as HTMLTextAreaElement);
   const fileInputId = React.useId();
   const [dragOver, setDragOver] = React.useState(false);
 
@@ -139,7 +150,9 @@ const InputMessage = ({
 
   const handleKeyDown = React.useCallback(
     (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-      if (e.nativeEvent.isComposing) {
+      // Safari ends the composition before this event, and only the key code says
+      // that Enter was picking a candidate.
+      if (e.nativeEvent.isComposing || e.keyCode === 229) {
         return;
       }
       if (e.key === "Enter" && !e.shiftKey) {
@@ -156,6 +169,10 @@ const InputMessage = ({
         return;
       }
       const target = e.target as HTMLElement;
+      // A press inside a menu opened from a slot bubbles here through its portal.
+      if (!e.currentTarget.contains(target)) {
+        return;
+      }
       if (target === textareaRef.current) {
         return;
       }
@@ -182,7 +199,11 @@ const InputMessage = ({
 
   const matchesAccept = React.useCallback(
     (file: File) =>
+      acceptTokens.length === 0 ||
       acceptTokens.some((token) => {
+        if (token === "*/*" || token === "*") {
+          return true;
+        }
         if (token.endsWith("/*")) {
           return file.type.startsWith(token.slice(0, -1));
         }
@@ -227,6 +248,8 @@ const InputMessage = ({
   const removeFile = React.useCallback(
     (idx: number) => {
       onFilesChange?.(filesArr.filter((_, i) => i !== idx));
+      // The remove button goes with its file.
+      textareaRef.current?.focus();
     },
     [onFilesChange, filesArr],
   );
@@ -289,11 +312,12 @@ const InputMessage = ({
 
   const handleDrop = React.useCallback(
     (e: React.DragEvent<HTMLDivElement>) => {
-      e.preventDefault();
       setDragOver(false);
-      if (!supportsFiles || disabled) {
+      // Anything but files is the browser's to handle, such as dragged text.
+      if (!supportsFiles || disabled || ![...e.dataTransfer.types].includes("Files")) {
         return;
       }
+      e.preventDefault();
       addFiles([...e.dataTransfer.files]);
     },
     [supportsFiles, disabled, addFiles],
@@ -320,13 +344,18 @@ const InputMessage = ({
         className,
       )}
       data-slot="input-message"
-      onDragLeave={handleDragLeave}
-      onDragOver={handleDragOver}
-      onDrop={handleDrop}
-      onMouseDown={handleContainerMouseDown}
       ref={ref}
       role="presentation"
-      {...props}
+      {...mergeProps<"div">(
+        // oxlint-disable-next-line react/react-compiler -- the handlers read the ref, and only when they run
+        {
+          onDragLeave: handleDragLeave,
+          onDragOver: handleDragOver,
+          onDrop: handleDrop,
+          onMouseDown: handleContainerMouseDown,
+        },
+        props,
+      )}
     >
       {supportsFiles && (
         <input
@@ -368,8 +397,12 @@ const InputMessage = ({
       </AnimatePresence>
 
       <TextareaAutosize
-        aria-label={textareaProps?.["aria-label"] ?? "Message"}
-        className="w-full resize-none bg-transparent px-2 py-2 text-foreground text-sm outline-none placeholder:text-muted-foreground"
+        {...restTextareaProps}
+        aria-label={getTextareaLabel(restTextareaProps)}
+        className={cn(
+          "w-full resize-none bg-transparent px-2 py-2 text-foreground text-sm outline-none placeholder:text-muted-foreground",
+          textareaClassName,
+        )}
         disabled={disabled}
         maxRows={maxRows}
         minRows={minRows}
@@ -378,7 +411,6 @@ const InputMessage = ({
         placeholder={dragOver && supportsFiles ? "Drop files here to add to chat" : placeholder}
         ref={textareaRef}
         value={value}
-        {...textareaProps}
       />
 
       <div className="flex items-center justify-between gap-2">

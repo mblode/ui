@@ -56,7 +56,12 @@ export const TypographyDemo = () => (
       The people of the kingdom, feeling uplifted by the laughter, started to tell jokes and puns
       again, and soon the entire kingdom was in on the joke.
     </p>
-    <div className="my-6 w-full overflow-y-auto">
+    <section
+      aria-label="The people's mood by treasury level"
+      className="my-6 w-full overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll container needs a tab stop to scroll by keyboard
+      tabIndex={0}
+    >
       <table className="w-full">
         <thead>
           <tr className="m-0 border-t p-0 even:bg-muted">
@@ -95,7 +100,7 @@ export const TypographyDemo = () => (
           </tr>
         </tbody>
       </table>
-    </div>
+    </section>
     <p className="leading-7 [&:not(:first-child)]:mt-6">
       The king, seeing how much happier his subjects were, realized the error of his ways and
       repealed the joke tax. Jokester was declared a hero, and the kingdom lived happily ever after.

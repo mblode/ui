@@ -35,7 +35,7 @@ export const ItemGroupExample = () => (
       <Item key={person.username} variant="outline">
         <ItemMedia>
           <Avatar>
-            <AvatarImage className="grayscale" src={person.avatar} />
+            <AvatarImage alt="" className="grayscale" src={person.avatar} />
             <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
           </Avatar>
         </ItemMedia>
@@ -44,7 +44,12 @@ export const ItemGroupExample = () => (
           <ItemDescription>{person.email}</ItemDescription>
         </ItemContent>
         <ItemActions>
-          <Button className="rounded-full" size="icon" variant="ghost">
+          <Button
+            aria-label={`Add ${person.username}`}
+            className="rounded-full"
+            size="icon"
+            variant="ghost"
+          >
             <PlusIcon />
           </Button>
         </ItemActions>

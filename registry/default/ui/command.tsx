@@ -4,7 +4,7 @@ import { SearchIcon } from "blode-icons-react";
 import { Command as CommandPrimitive } from "cmdk";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import {
   Dialog,
   DialogContent,
@@ -39,14 +39,14 @@ const CommandDialog = ({
   showCloseButton?: boolean;
 }) => (
   <Dialog {...props}>
-    <DialogHeader className="sr-only">
-      <DialogTitle>{title}</DialogTitle>
-      <DialogDescription>{description}</DialogDescription>
-    </DialogHeader>
     <DialogContent
       className={cn("overflow-hidden p-0", className)}
       showCloseButton={showCloseButton}
     >
+      <DialogHeader className="sr-only">
+        <DialogTitle>{title}</DialogTitle>
+        <DialogDescription>{description}</DialogDescription>
+      </DialogHeader>
       <Command className="**:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
         {children}
       </Command>
@@ -59,7 +59,7 @@ const CommandInput = ({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) => (
   <div className="flex h-9 items-center gap-2 border-b px-3" data-slot="command-input-wrapper">
-    <SearchIcon className="size-4 shrink-0 opacity-50" />
+    <SearchIcon aria-hidden="true" className="size-4 shrink-0 opacity-50" />
     <CommandPrimitive.Input
       className={cn(
         "flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
@@ -112,6 +112,8 @@ const CommandSeparator = ({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Separator>) => (
   <CommandPrimitive.Separator
+    // The list is a listbox, which may hold only options and groups.
+    aria-hidden="true"
     className={cn("-mx-1 h-px bg-border", className)}
     data-slot="command-separator"
     {...props}

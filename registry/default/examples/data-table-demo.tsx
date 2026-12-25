@@ -164,6 +164,7 @@ export const columns: ColumnDef<DataTableFeatures, Payment>[] = [
       );
     },
     enableHiding: false,
+    header: () => <span className="sr-only">Actions</span>,
     id: "actions",
   },
 ];
@@ -195,6 +196,7 @@ export const DataTableDemo = () => {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
+          aria-label="Filter by email"
           className="max-w-sm"
           onChange={(event) => table.getColumn("email")?.setFilterValue(event.target.value)}
           placeholder="Filter emails..."

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status",
+  "title": "Status",
+  "author": "Matthew Blode",
+  "description": "A coloured dot with a label for the state of something.",
+  "dependencies": ["class-variance-authority", "cn"],
+  "files": [
+    {
+      "path": "ui/status.tsx",
+      "content": "import { cva } from \"class-variance-authority\";\nimport type { VariantProps } from \"class-variance-authority\";\nimport type * as React from \"react\";\n\nimport { cn } from \"cn\";\n\nconst statusDotVariants = cva(\"relative inline-flex size-2 shrink-0 rounded-full\", {\n  defaultVariants: {\n    variant: \"neutral\",\n  },\n  variants: {\n    variant: {\n      destructive: \"bg-destructive\",\n      neutral: \"bg-muted-foreground\",\n      success: \"bg-success\",\n      warning: \"bg-warning\",\n    },\n  },\n});\n\ninterface StatusProps extends React.ComponentProps<\"span\">, VariantProps<typeof statusDotVariants> {\n  /** The state in words. Required, because colour alone does not reach everyone. */\n  children: React.ReactNode;\n  /** Pulses the dot for something in progress right now. */\n  live?: boolean;\n}\n\nconst Status = ({ children, className, live = false, variant, ...props }: StatusProps) => (\n  <span\n    className={cn(\"inline-flex w-fit items-center gap-2 whitespace-nowrap text-sm\", className)}\n    data-slot=\"status\"\n    {...props}\n  >\n    <span aria-hidden=\"true\" className={statusDotVariants({ variant })} data-slot=\"status-dot\">\n      {live ? (\n        <span className=\"absolute inset-0 animate-ping rounded-full bg-inherit opacity-75\" />\n      ) : null}\n    </span>\n    {children}\n  </span>\n);\n\nexport { Status, statusDotVariants };\nexport type { StatusProps };\n",
+      "type": "registry:ui",
+      "target": ""
+    }
+  ],
+  "type": "registry:ui"
+}

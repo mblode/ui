@@ -12,19 +12,19 @@ export default function InputGroupIcon() {
   return (
     <div className="grid w-full max-w-sm gap-6">
       <InputGroup>
-        <InputGroupInput placeholder="Search..." />
+        <InputGroupInput aria-label="Search" placeholder="Search..." />
         <InputGroupAddon>
           <SearchIcon />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Enter your email" type="email" />
+        <InputGroupInput aria-label="Email" placeholder="Enter your email" type="email" />
         <InputGroupAddon>
           <MailIcon />
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Card number" />
+        <InputGroupInput aria-label="Card number" placeholder="Card number" />
         <InputGroupAddon>
           <CreditCardIcon />
         </InputGroupAddon>
@@ -33,7 +33,7 @@ export default function InputGroupIcon() {
         </InputGroupAddon>
       </InputGroup>
       <InputGroup>
-        <InputGroupInput placeholder="Card number" />
+        <InputGroupInput aria-label="Card number" placeholder="Card number" />
         <InputGroupAddon align="inline-end">
           <StarIcon />
           <CircleInfoIcon />

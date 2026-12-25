@@ -3,7 +3,7 @@
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const Drawer = ({ ...props }: DrawerPrimitive.Root.Props) => (
   <DrawerPrimitive.Root data-slot="drawer" {...props} />
@@ -16,8 +16,14 @@ const DrawerTrigger = ({
 }: DrawerPrimitive.Trigger.Props & {
   asChild?: boolean;
 }) => {
-  if (asChild && React.isValidElement(children)) {
-    return <DrawerPrimitive.Trigger data-slot="drawer-trigger" render={children} {...props} />;
+  if (asChild) {
+    return (
+      <DrawerPrimitive.Trigger
+        data-slot="drawer-trigger"
+        render={children as React.ReactElement}
+        {...props}
+      />
+    );
   }
 
   return (
@@ -38,8 +44,14 @@ const DrawerClose = ({
 }: DrawerPrimitive.Close.Props & {
   asChild?: boolean;
 }) => {
-  if (asChild && React.isValidElement(children)) {
-    return <DrawerPrimitive.Close data-slot="drawer-close" render={children} {...props} />;
+  if (asChild) {
+    return (
+      <DrawerPrimitive.Close
+        data-slot="drawer-close"
+        render={children as React.ReactElement}
+        {...props}
+      />
+    );
   }
 
   return (
@@ -52,7 +64,7 @@ const DrawerClose = ({
 const DrawerBackdrop = ({ className, ...props }: DrawerPrimitive.Backdrop.Props) => (
   <DrawerPrimitive.Backdrop
     className={cn(
-      "data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 bg-overlay backdrop-blur-[10px] data-closed:animate-out data-open:animate-in data-closed:duration-300 data-open:duration-500 motion-reduce:transition-none",
+      "data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 bg-overlay backdrop-blur-[10px] data-closed:animate-out data-open:animate-in data-closed:duration-300 data-open:duration-500",
       className,
     )}
     data-slot="drawer-overlay"
@@ -76,8 +88,8 @@ const DrawerPopup = ({ className, ...props }: DrawerPrimitive.Popup.Props) => (
       "group/drawer-content fixed z-50 flex h-auto flex-col bg-background shadow-lg transition ease-in-out data-closed:animate-out data-open:animate-in data-closed:duration-300 data-open:duration-500",
       "data-[swipe-direction=up]:data-closed:slide-out-to-top data-[swipe-direction=up]:data-open:slide-in-from-top data-[swipe-direction=up]:inset-x-0 data-[swipe-direction=up]:top-0 data-[swipe-direction=up]:mx-auto data-[swipe-direction=up]:mb-24 data-[swipe-direction=up]:max-h-[80vh] data-[swipe-direction=up]:rounded-b-lg data-[swipe-direction=up]:border-b",
       "data-[swipe-direction=down]:data-closed:slide-out-to-bottom data-[swipe-direction=down]:data-open:slide-in-from-bottom data-[swipe-direction=down]:inset-x-0 data-[swipe-direction=down]:bottom-0 data-[swipe-direction=down]:mx-auto data-[swipe-direction=down]:mt-24 data-[swipe-direction=down]:max-h-[80vh] data-[swipe-direction=down]:rounded-t-lg data-[swipe-direction=down]:border-t",
-      "data-[swipe-direction=left]:data-closed:slide-out-to-right data-[swipe-direction=left]:data-open:slide-in-from-right data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:right-0 data-[swipe-direction=left]:w-3/4 data-[swipe-direction=left]:border-l data-[swipe-direction=left]:sm:max-w-sm",
-      "data-[swipe-direction=right]:data-closed:slide-out-to-left data-[swipe-direction=right]:data-open:slide-in-from-left data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:left-0 data-[swipe-direction=right]:w-3/4 data-[swipe-direction=right]:border-r data-[swipe-direction=right]:sm:max-w-sm",
+      "data-[swipe-direction=left]:data-closed:slide-out-to-left data-[swipe-direction=left]:data-open:slide-in-from-left data-[swipe-direction=left]:inset-y-0 data-[swipe-direction=left]:left-0 data-[swipe-direction=left]:w-3/4 data-[swipe-direction=left]:border-r data-[swipe-direction=left]:sm:max-w-sm",
+      "data-[swipe-direction=right]:data-closed:slide-out-to-right data-[swipe-direction=right]:data-open:slide-in-from-right data-[swipe-direction=right]:inset-y-0 data-[swipe-direction=right]:right-0 data-[swipe-direction=right]:w-3/4 data-[swipe-direction=right]:border-l data-[swipe-direction=right]:sm:max-w-sm",
       className,
     )}
     data-slot="drawer-popup"
@@ -91,7 +103,7 @@ const DrawerContent = ({ className, children, ...props }: DrawerPrimitive.Popup.
     <DrawerViewport>
       <DrawerPopup className={className} {...props}>
         <DrawerPrimitive.Content
-          className="flex h-full flex-col outline-none"
+          className="flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain outline-none"
           data-slot="drawer-content"
         >
           {children}

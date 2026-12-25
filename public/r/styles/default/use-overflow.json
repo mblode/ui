@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-overflow",
+  "title": "Use Overflow",
+  "author": "Matthew Blode",
+  "description": "A hook that reports whether an element has more content than it can show.",
+  "files": [
+    {
+      "path": "hooks/use-overflow.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\nimport type { Ref } from \"react\";\n\n/** Sets a ref of either kind and returns what undoes it. */\nconst attach = <T>(ref: Ref<T> | undefined, element: T) => {\n  if (typeof ref === \"function\") {\n    const cleanup = ref(element);\n    return typeof cleanup === \"function\" ? cleanup : () => ref(null);\n  }\n\n  if (ref) {\n    ref.current = element;\n  }\n\n  return () => {\n    if (ref) {\n      ref.current = null;\n    }\n  };\n};\n\n/**\n * Whether an element has more content than it can show. A scroll container with\n * nothing focusable inside it is out of reach of the keyboard, so it needs\n * `tabIndex={0}`, but only while it scrolls: an extra tab stop on content that\n * already fits is noise.\n *\n * Pass the caller's own ref as `forwardedRef` when the component accepts one.\n */\nexport const useOverflow = <T extends HTMLElement>(forwardedRef?: Ref<T>) => {\n  const [isOverflowing, setIsOverflowing] = useState(false);\n\n  const ref = useCallback(\n    (element: T) => {\n      const detach = attach(forwardedRef, element);\n\n      const measure = () =>\n        setIsOverflowing(\n          element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight,\n        );\n\n      // The container keeps its own size when its content grows, so watch the\n      // children as well, and pick up the ones that arrive later.\n      const sizes = new ResizeObserver(measure);\n      const observeChildren = () => {\n        for (const child of element.children) {\n          sizes.observe(child);\n        }\n      };\n      sizes.observe(element);\n      observeChildren();\n\n      const arrivals = new MutationObserver(() => {\n        observeChildren();\n        measure();\n      });\n      arrivals.observe(element, { childList: true });\n\n      return () => {\n        sizes.disconnect();\n        arrivals.disconnect();\n        detach();\n      };\n    },\n    [forwardedRef],\n  );\n\n  return { isOverflowing, ref };\n};\n",
+      "type": "registry:hook",
+      "target": ""
+    }
+  ],
+  "type": "registry:hook"
+}

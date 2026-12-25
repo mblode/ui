@@ -1,6 +1,6 @@
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 interface StatProps extends Omit<React.ComponentProps<"dl">, "title"> {
   description?: React.ReactNode;
@@ -17,16 +17,18 @@ const Stat = ({ className, description, title, value, ...props }: StatProps) => 
     data-slot="stat"
     {...props}
   >
-    <dd className="font-semibold text-2xl tracking-tight" data-slot="stat-value">
-      {value}
-    </dd>
-    <dt className="truncate font-medium text-sm" data-slot="stat-title">
+    {/* A term comes before its value in the markup, so a screen reader hears
+        what the number is first. `order` puts the number on top for the eye. */}
+    <dt className="order-2 truncate font-medium text-sm" data-slot="stat-title">
       {title}
     </dt>
+    <dd className="order-1 font-semibold text-2xl tracking-tight" data-slot="stat-value">
+      {value}
+    </dd>
     {description ? (
-      <div className="text-muted-foreground text-sm" data-slot="stat-description">
+      <dd className="order-3 text-muted-foreground text-sm" data-slot="stat-description">
         {description}
-      </div>
+      </dd>
     ) : null}
   </dl>
 );

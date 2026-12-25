@@ -5,7 +5,7 @@ import {
 } from "blode-icons-react";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const ProgressList = ({ className, ...props }: React.ComponentProps<"div">) => (
   <div className={cn("flex flex-col space-y-1", className)} data-slot="progress-list" {...props} />
@@ -37,13 +37,13 @@ const ProgressItem = ({ className, completed, state, title, ...props }: Progress
           <CirclePlaceholderDashedIcon className="size-4 shrink-0 animate-spin text-primary transition-[color,opacity] [animation-duration:2s]" />
         ) : null}
         {resolvedState === "pending" ? (
-          <CirclePlaceholderOnIcon className="size-4 shrink-0 opacity-55 transition-[color,opacity]" />
+          <CirclePlaceholderOnIcon className="size-4 shrink-0 text-muted-foreground transition-[color,opacity]" />
         ) : null}
       </div>
       <div
         className={cn("flex-1 text-left text-sm transition-[color,opacity]", {
-          "opacity-50": resolvedState === "pending",
-          "text-primary opacity-100": resolvedState === "current",
+          "text-muted-foreground": resolvedState === "pending",
+          "text-primary": resolvedState === "current",
         })}
         data-slot="progress-item-title"
       >

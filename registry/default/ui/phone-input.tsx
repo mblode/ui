@@ -5,9 +5,9 @@ import * as React from "react";
 import * as RPNInput from "react-phone-number-input";
 import flags from "react-phone-number-input/flags";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
-import { Button } from "./button";
+import { Button } from "@/registry/default/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -15,11 +15,10 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "./command";
-import { Input } from "./input";
-import type { InputProps } from "./input";
-import { Popover, PopoverContent, PopoverTrigger } from "./popover";
-import { ScrollArea } from "./scroll-area";
+} from "@/registry/default/ui/command";
+import { Input } from "@/registry/default/ui/input";
+import type { InputProps } from "@/registry/default/ui/input";
+import { Popover, PopoverContent, PopoverTrigger } from "@/registry/default/ui/popover";
 
 interface CountrySelectOption {
   label: string;
@@ -30,6 +29,7 @@ interface CountrySelectProps {
   disabled?: boolean;
   onChange: (value?: RPNInput.Country) => void;
   options: CountrySelectOption[];
+  readOnly?: boolean;
   value?: RPNInput.Country;
 }
 
@@ -73,61 +73,69 @@ const InputComponent = ({
   <Input className={cn("rounded-s-none!", className, inputClassName)} ref={ref} {...props} />
 );
 
-const CountrySelect = ({ disabled, onChange, options, value }: CountrySelectProps) => {
+const CountrySelect = ({
+  disabled: isDisabled,
+  onChange,
+  options,
+  readOnly,
+  value,
+}: CountrySelectProps) => {
+  // A read-only number must not be rewritten by picking another country.
+  const disabled = isDisabled || readOnly;
   const selectedCountryLabel =
     options.find((option) => option.value === value)?.label ?? "Select country";
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          aria-label={selectedCountryLabel}
-          className="phone-input-country-select-button gap-1 rounded-e-none! border-r-0 px-3"
-          disabled={disabled}
-          size="input"
-          type="button"
-          variant="input"
-        >
-          <FlagComponent country={value} countryName={selectedCountryLabel} />
-          <ChevronGrabberVerticalIcon
-            className={cn("-mr-2 h-4 w-4 opacity-50", disabled ? "hidden" : "opacity-100")}
+      <PopoverTrigger
+        render={
+          <Button
+            aria-label={selectedCountryLabel}
+            className="phone-input-country-select-button gap-1 rounded-e-none! border-r-0 px-3"
+            disabled={disabled}
+            size="input"
+            type="button"
+            variant="input"
           />
-        </Button>
+        }
+      >
+        <FlagComponent country={value} countryName={selectedCountryLabel} />
+        <ChevronGrabberVerticalIcon
+          className={cn("-mr-2 h-4 w-4 opacity-50", disabled ? "hidden" : "opacity-100")}
+        />
       </PopoverTrigger>
       <PopoverContent className="w-[300px] p-0">
         <Command>
-          <CommandList>
-            <ScrollArea className="h-72" onWheel={(event) => event.stopPropagation()}>
-              <CommandInput placeholder="Search country..." />
-              <CommandEmpty>No country found.</CommandEmpty>
-              <CommandGroup>
-                {options.map((option) => {
-                  if (!option.value) {
-                    return null;
-                  }
+          <CommandInput aria-label="Search country" placeholder="Search country..." />
+          <CommandList className="max-h-72" onWheel={(event) => event.stopPropagation()}>
+            <CommandEmpty>No country found.</CommandEmpty>
+            <CommandGroup>
+              {options.map((option) => {
+                if (!option.value) {
+                  return null;
+                }
 
-                  return (
-                    <CommandItem
-                      className="gap-2"
-                      key={option.value}
-                      onSelect={() => onChange(option.value)}
-                    >
-                      <FlagComponent country={option.value} countryName={option.label} />
-                      <span className="flex-1 text-sm">{option.label}</span>
-                      <span className="text-foreground/50 text-sm">
-                        +{RPNInput.getCountryCallingCode(option.value)}
-                      </span>
-                      <CheckIcon
-                        className={cn(
-                          "ml-auto h-4 w-4",
-                          option.value === value ? "opacity-100" : "opacity-0",
-                        )}
-                      />
-                    </CommandItem>
-                  );
-                })}
-              </CommandGroup>
-            </ScrollArea>
+                return (
+                  <CommandItem
+                    className="gap-2"
+                    key={option.value}
+                    onSelect={() => onChange(option.value)}
+                  >
+                    <FlagComponent country={option.value} countryName={option.label} />
+                    <span className="flex-1 text-sm">{option.label}</span>
+                    <span className="text-foreground/50 text-sm">
+                      +{RPNInput.getCountryCallingCode(option.value)}
+                    </span>
+                    <CheckIcon
+                      className={cn(
+                        "ml-auto h-4 w-4",
+                        option.value === value ? "opacity-100" : "opacity-0",
+                      )}
+                    />
+                  </CommandItem>
+                );
+              })}
+            </CommandGroup>
           </CommandList>
         </Command>
       </PopoverContent>
@@ -177,6 +185,9 @@ const PhoneInput = ({
         placeholder={placeholder}
         ref={ref}
         {...props}
+        // The library keeps `undefined` for empty. An empty string reads to it as
+        // an outside reset, which puts the country back to the default.
+        value={props.value || undefined}
       />
 
       {clearable && hasValue ? (

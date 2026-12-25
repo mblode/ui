@@ -4,7 +4,7 @@ import { MessageScroller as MessageScrollerPrimitive } from "@shadcn/react/messa
 import { ArrowDownIcon } from "blode-icons-react";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
 
 export {

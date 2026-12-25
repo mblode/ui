@@ -1,10 +1,9 @@
 "use client";
 
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
-import { isValidElement } from "react";
-import type { ComponentProps, HTMLAttributes } from "react";
+import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
 
 /**
@@ -19,8 +18,8 @@ const Trigger = ({
 }: AlertDialogPrimitive.Trigger.Props & {
   asChild?: boolean;
 }) => {
-  if (asChild && isValidElement(children)) {
-    return <AlertDialogPrimitive.Trigger render={children} {...props} />;
+  if (asChild) {
+    return <AlertDialogPrimitive.Trigger render={children as ReactElement} {...props} />;
   }
 
   return <AlertDialogPrimitive.Trigger {...props}>{children}</AlertDialogPrimitive.Trigger>;
@@ -33,7 +32,7 @@ const Portal = ({ ...props }: AlertDialogPrimitive.Portal.Props) => (
 const Overlay = ({ className, ...props }: ComponentProps<typeof AlertDialogPrimitive.Backdrop>) => (
   <AlertDialogPrimitive.Backdrop
     className={cn(
-      "data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-110 bg-overlay backdrop-blur-[10px] data-closed:animate-out data-open:animate-in data-closed:duration-300 data-open:duration-500 motion-reduce:transition-none",
+      "data-closed:fade-out-0 data-open:fade-in-0 fixed inset-0 z-50 bg-overlay backdrop-blur-[10px] data-closed:animate-out data-open:animate-in duration-200",
       className,
     )}
     {...props}
@@ -49,7 +48,7 @@ const Content = ({ className, ...props }: ComponentProps<typeof AlertDialogPrimi
     <Overlay />
     <AlertDialogPrimitive.Popup
       className={cn(
-        "data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 fixed top-[50%] left-[50%] z-110 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border bg-background p-4 shadow-lg duration-200 data-closed:animate-out data-open:animate-in md:w-full",
+        "data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border bg-background p-4 shadow-lg duration-200 data-closed:animate-out data-open:animate-in overflow-y-auto overscroll-contain sm:max-w-lg",
         className,
       )}
       {...props}

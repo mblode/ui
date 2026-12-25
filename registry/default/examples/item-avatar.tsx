@@ -15,7 +15,7 @@ export const ItemAvatar = () => (
     <Item variant="outline">
       <ItemMedia>
         <Avatar className="size-10">
-          <AvatarImage src="https://avatars.githubusercontent.com/u/6880091?v=4" />
+          <AvatarImage alt="" src="https://avatars.githubusercontent.com/u/6880091?v=4" />
           <AvatarFallback>ER</AvatarFallback>
         </Avatar>
       </ItemMedia>

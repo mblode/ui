@@ -4,7 +4,7 @@ import { EyeOpenIcon, EyeSlashIcon } from "blode-icons-react";
 import type * as React from "react";
 import { useState } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Input } from "@/registry/default/ui/input";
 import type { InputProps } from "@/registry/default/ui/input";
 
@@ -36,7 +36,7 @@ export const PasswordInput = ({
       rightControl={
         <button
           aria-label={isVisible ? "Hide password" : "Show password"}
-          className="flex h-[var(--field-height)] cursor-pointer items-center justify-center rounded-[min(var(--radius-md),12px)] px-3 text-muted-foreground/70 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50"
+          className="flex h-[var(--field-height)] cursor-pointer items-center justify-center rounded-[min(var(--radius-md),12px)] px-3 text-muted-foreground/70 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50"
           disabled={disabled}
           onClick={() => {
             const next = !isVisible;

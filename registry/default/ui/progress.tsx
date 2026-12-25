@@ -3,7 +3,7 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const Progress = ({
   className,
@@ -18,7 +18,7 @@ const Progress = ({
   >
     <ProgressPrimitive.Track className="h-full w-full">
       <ProgressPrimitive.Indicator
-        className="h-full w-full flex-1 bg-primary transition-[transform,width]"
+        className="h-full w-full flex-1 bg-primary transition-[transform,width] data-indeterminate:w-1/3 data-indeterminate:animate-pulse"
         data-slot="progress-indicator"
       />
     </ProgressPrimitive.Track>

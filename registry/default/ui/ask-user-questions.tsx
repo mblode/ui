@@ -1,11 +1,12 @@
 "use client";
 
 import { ArrowLeftIcon, ArrowRightIcon } from "blode-icons-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
+import { Kbd, KbdGroup } from "@/registry/default/ui/kbd";
 
 const springs = {
   fast: { bounce: 0, duration: 0.08, type: "spring" as const },
@@ -117,14 +118,13 @@ const AskUserOptionButton = ({
   const showArrow = !isMulti && hovered;
   return (
     <button
-      aria-checked={selected}
+      aria-pressed={selected}
       className={cn(
-        "relative z-10 flex items-center gap-3 rounded-full px-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#6B97FF]",
+        "relative z-10 flex items-center gap-3 rounded-full px-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
         layout === "stacked" ? "min-h-14 py-2" : "min-h-10 py-1.5",
       )}
       onClick={onSelect}
       onMouseEnter={onHover}
-      role={isMulti ? "checkbox" : "radio"}
       type="button"
     >
       {hovered && !selected && (
@@ -221,6 +221,12 @@ const AskUserOtherInput = ({
       className="min-h-7 flex-1 resize-none self-center bg-transparent text-[13px] text-foreground leading-snug outline-none [field-sizing:content] placeholder:text-muted-foreground"
       onChange={(e) => onChangeText(e.target.value)}
       onKeyDown={(e) => {
+        // Enter picks a candidate while composing Japanese, Chinese or Korean;
+        // Safari only says so through the key code. Cmd/Ctrl+Enter belongs to the
+        // shortcut on the card, which would otherwise submit a second time.
+        if (e.nativeEvent.isComposing || e.keyCode === 229 || e.metaKey || e.ctrlKey) {
+          return;
+        }
         if (e.key === "Enter" && !e.shiftKey && !isMulti && otherText.trim()) {
           e.preventDefault();
           onSubmit();
@@ -255,6 +261,8 @@ interface AskUserFooterProps {
   onNext: () => void;
 }
 
+const shortcutClassName = "bg-primary-foreground/15 text-primary-foreground ring-transparent";
+
 const AskUserFooter = ({
   showBack,
   showSkip,
@@ -288,9 +296,10 @@ const AskUserFooter = ({
         <Button disabled={!canProceed} onClick={onNext} size="sm">
           {nextLabel ?? (isLast ? "Finish" : "Next")}
           {isMulti && (
-            <kbd className="-mr-0.5 ml-0.5 inline-flex items-center gap-0.5 rounded-full bg-primary-foreground/15 px-1.5 py-px font-medium text-[10px] text-primary-foreground/90">
-              ⌘↵
-            </kbd>
+            <KbdGroup className="-mr-1">
+              <Kbd className={shortcutClassName} icon="mod" />
+              <Kbd className={shortcutClassName} icon="enter" />
+            </KbdGroup>
           )}
         </Button>
       )}
@@ -329,6 +338,16 @@ const AskUserQuestions = ({
     defaultAnswers ?? {},
     onAnswersChange,
   );
+  const titleId = React.useId();
+  // The control that moved on unmounts with its question, so focus would fall to
+  // the page. Send it to the next question's title instead, which also reads it.
+  const shouldMoveFocus = React.useRef(false);
+  const titleRef = React.useCallback((node: HTMLHeadingElement | null) => {
+    if (node && shouldMoveFocus.current) {
+      shouldMoveFocus.current = false;
+      node.focus();
+    }
+  }, []);
   const [hoverIndex, setHoverIndex] = React.useState<number | null>(null);
 
   const current = questions[index];
@@ -357,6 +376,7 @@ const AskUserQuestions = ({
         onComplete?.(nextAnswers);
         return;
       }
+      shouldMoveFocus.current = true;
       setIndex(index + 1);
     },
     [index, questions.length, onComplete, setIndex],
@@ -440,6 +460,7 @@ const AskUserQuestions = ({
   const handleBack = () => {
     if (index > 0) {
       setHoverIndex(null);
+      shouldMoveFocus.current = true;
       setIndex(index - 1);
     }
   };
@@ -456,81 +477,94 @@ const AskUserQuestions = ({
   };
 
   return (
-    <div
-      className={cn(
-        "relative w-full max-w-[520px] overflow-hidden rounded-2xl border border-border bg-card",
-        className,
-      )}
-      data-slot="ask-user-questions"
-      ref={containerRef}
-      {...props}
-    >
-      {/* Header — progress sits at the top, fixed across questions. */}
-      <div className="flex items-center px-4 pt-4 pb-2 text-muted-foreground text-xs tabular-figures sm:px-5 sm:pt-5">
-        Question {index + 1} of {questions.length}
-      </div>
+    // Scopes the sliding highlights, so two of these on a page do not share one.
+    <LayoutGroup id={titleId}>
+      <div
+        className={cn(
+          "relative w-full max-w-[520px] overflow-hidden rounded-2xl border border-border bg-card",
+          className,
+        )}
+        data-slot="ask-user-questions"
+        ref={containerRef}
+        {...props}
+      >
+        {/* Header — progress sits at the top, fixed across questions. */}
+        <div className="flex items-center px-4 pt-4 pb-2 text-muted-foreground text-xs tabular-figures sm:px-5 sm:pt-5">
+          Question {index + 1} of {questions.length}
+        </div>
 
-      <AnimatePresence initial={false} mode="wait">
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          className="px-4 pb-1 sm:px-5"
-          exit={{ opacity: 0, transition: { duration: 0.1 }, y: -6 }}
-          initial={{ opacity: 0, y: 8 }}
-          key={current.id}
-          layout
-          transition={springs.moderate}
-        >
-          <h3 className="font-semibold text-base text-foreground leading-snug">{current.title}</h3>
-
-          <div
-            className="relative mt-2 flex flex-col gap-0.5"
-            onMouseLeave={() => setHoverIndex(null)}
-            role={isMulti ? "group" : "radiogroup"}
+        <AnimatePresence initial={false} mode="wait">
+          <motion.div
+            animate={{ opacity: 1, y: 0 }}
+            className="px-4 pb-1 sm:px-5"
+            exit={{ opacity: 0, transition: { duration: 0.1 }, y: -6 }}
+            initial={{ opacity: 0, y: 8 }}
+            key={current.id}
+            layout
+            transition={springs.moderate}
           >
-            {current.options.map((option, i) => (
-              <AskUserOptionButton
-                hovered={hoverIndex === i}
-                index={i}
-                isMulti={isMulti}
-                key={option.id}
-                layout={layout}
-                onHover={() => setHoverIndex(i)}
-                onSelect={() => selectOption(option.id)}
-                option={option}
-                selected={currentAnswer.selectedIds.includes(option.id)}
-              />
-            ))}
+            <h3
+              className="font-semibold text-base text-foreground leading-snug outline-none"
+              id={titleId}
+              ref={titleRef}
+              tabIndex={-1}
+            >
+              {current.title}
+            </h3>
 
-            {current.allowOther && (
-              <AskUserOtherInput
-                isMulti={isMulti}
-                onChangeText={setOtherText}
-                onSubmit={handleNext}
-                optionCount={current.options.length}
-                otherText={otherText}
-                placeholder={current.otherPlaceholder}
-              />
-            )}
-          </div>
-        </motion.div>
-      </AnimatePresence>
+            {/* oxlint-disable jsx-a11y/prefer-tag-over-role, jsx-a11y/no-noninteractive-element-interactions -- a fieldset brings its own box, and the listener only clears a hover highlight */}
+            <div
+              aria-labelledby={titleId}
+              className="relative mt-2 flex flex-col gap-0.5"
+              onMouseLeave={() => setHoverIndex(null)}
+              role="group"
+            >
+              {current.options.map((option, i) => (
+                <AskUserOptionButton
+                  hovered={hoverIndex === i}
+                  index={i}
+                  isMulti={isMulti}
+                  key={option.id}
+                  layout={layout}
+                  onHover={() => setHoverIndex(i)}
+                  onSelect={() => selectOption(option.id)}
+                  option={option}
+                  selected={currentAnswer.selectedIds.includes(option.id)}
+                />
+              ))}
 
-      {showFooter && (
-        <AskUserFooter
-          canProceed={canProceed}
-          isLast={isLast}
-          isMulti={isMulti}
-          nextLabel={current.nextLabel}
-          onBack={handleBack}
-          onNext={handleNext}
-          onSkip={handleSkip}
-          showBack={showBack}
-          showConfirm={showConfirm}
-          showSkip={showSkip}
-          skipLabel={skipLabel}
-        />
-      )}
-    </div>
+              {current.allowOther && (
+                <AskUserOtherInput
+                  isMulti={isMulti}
+                  onChangeText={setOtherText}
+                  onSubmit={handleNext}
+                  optionCount={current.options.length}
+                  otherText={otherText}
+                  placeholder={current.otherPlaceholder}
+                />
+              )}
+            </div>
+            {/* oxlint-enable jsx-a11y/prefer-tag-over-role, jsx-a11y/no-noninteractive-element-interactions */}
+          </motion.div>
+        </AnimatePresence>
+
+        {showFooter && (
+          <AskUserFooter
+            canProceed={canProceed}
+            isLast={isLast}
+            isMulti={isMulti}
+            nextLabel={current.nextLabel}
+            onBack={handleBack}
+            onNext={handleNext}
+            onSkip={handleSkip}
+            showBack={showBack}
+            showConfirm={showConfirm}
+            showSkip={showSkip}
+            skipLabel={skipLabel}
+          />
+        )}
+      </div>
+    </LayoutGroup>
   );
 };
 

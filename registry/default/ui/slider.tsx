@@ -2,9 +2,8 @@
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import type * as React from "react";
-import { useMemo } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 type SliderProps = Omit<
   React.ComponentProps<typeof SliderPrimitive.Root>,
@@ -17,7 +16,10 @@ type SliderProps = Omit<
   showOrigin?: boolean;
 };
 
+const RANGE_NAMES = ["minimum", "maximum"];
+
 const Slider = ({
+  "aria-label": ariaLabel,
   className,
   defaultValue,
   onValueChange,
@@ -28,15 +30,7 @@ const Slider = ({
   showValue,
   ...props
 }: SliderProps) => {
-  const values = useMemo(() => {
-    if (Array.isArray(value)) {
-      return value;
-    }
-    if (Array.isArray(defaultValue)) {
-      return defaultValue;
-    }
-    return [min, max];
-  }, [value, defaultValue, min, max]);
+  const thumbCount = (value ?? defaultValue ?? [min]).length;
 
   return (
     <SliderPrimitive.Root
@@ -45,7 +39,7 @@ const Slider = ({
         className,
       )}
       data-slot="slider"
-      defaultValue={defaultValue}
+      defaultValue={defaultValue ?? [min]}
       max={max}
       min={min}
       onValueChange={(nextValue) =>
@@ -67,16 +61,24 @@ const Slider = ({
             <div className="pointer-events-none absolute top-1/2 left-1/2 h-[12px] w-[2px] -translate-x-1/2 -translate-y-1/2 bg-foreground/30" />
           )}
         </SliderPrimitive.Track>
-        {Array.from({ length: values.length }, (_, index) => (
+        {Array.from({ length: thumbCount }, (_, index) => (
           <SliderPrimitive.Thumb
-            className="block size-[28px] rounded-full border-[0.5px] border-border bg-white shadow-lg ring-offset-background transition-colors hover:border-input-hover focus:border-ring focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+            // The name belongs on the thumb: it is the control. A range needs
+            // two names, or both ends announce as the same slider.
+            aria-label={
+              ariaLabel && thumbCount === 2 ? `${ariaLabel}, ${RANGE_NAMES[index]}` : ariaLabel
+            }
+            className="block size-[28px] rounded-full border-[0.5px] border-border bg-white shadow-lg transition-colors hover:border-input-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50"
             data-slot="slider-thumb"
             key={index}
           >
             {showValue && (
-              <div className="absolute top-[36px] left-1/2 h-[32px] w-fit -translate-x-1/2 text-center text-foreground text-xs">
-                {values[index]}
-              </div>
+              <SliderPrimitive.Value
+                aria-hidden="true"
+                className="absolute top-[36px] left-1/2 h-[32px] w-fit -translate-x-1/2 text-center text-foreground text-xs tabular-figures"
+              >
+                {(_formatted, currentValues) => currentValues[index]}
+              </SliderPrimitive.Value>
             )}
           </SliderPrimitive.Thumb>
         ))}

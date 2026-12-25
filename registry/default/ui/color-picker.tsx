@@ -4,7 +4,7 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { CheckIcon, EyedropperIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
 import { Input } from "@/registry/default/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/default/ui/popover";
@@ -225,6 +225,7 @@ const ColorPicker = ({
   const [focusedIndex, setFocusedIndex] = React.useState<number | null>(null);
   const swatchRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const areaRef = React.useRef<HTMLDivElement | null>(null);
+  const hasPendingRef = React.useRef(false);
   const saturationRef = React.useRef<HTMLInputElement | null>(null);
 
   // HSV is the working state, not a value derived per render. Black and white
@@ -257,12 +258,22 @@ const ColorPicker = ({
     setSyncedValue(hex);
     setDraft(null);
     onValueChange?.(hex);
+    hasPendingRef.current = true;
 
     return hex;
   };
 
   const commitHsv = (next: Hsv) => {
     onValueCommit?.(applyHsv(next));
+    hasPendingRef.current = false;
+  };
+
+  /** Commits an arrow-key change once focus leaves, and only if there was one. */
+  const commitPending = () => {
+    if (hasPendingRef.current) {
+      hasPendingRef.current = false;
+      onValueCommit?.(hsvToHex(hsv));
+    }
   };
 
   const applyHex = (hex: string) => {
@@ -273,6 +284,7 @@ const ColorPicker = ({
     setDraft(null);
     onValueChange?.(hex);
     onValueCommit?.(hex);
+    hasPendingRef.current = false;
   };
 
   const focusSwatch = (index: number) => {
@@ -302,6 +314,11 @@ const ColorPicker = ({
   };
 
   const commitDraft = () => {
+    // Tabbing through is not an edit.
+    if (draft === null) {
+      return;
+    }
+
     const normalized = normalizeHex(draftValue);
 
     // An unparseable entry reverts rather than clearing the colour, so a
@@ -425,7 +442,7 @@ const ColorPicker = ({
             disabled={disabled}
             max={PERCENT}
             min={0}
-            onBlur={() => onValueCommit?.(hsvToHex(hsv))}
+            onBlur={commitPending}
             onChange={(event) => applyHsv({ ...hsv, s: event.target.valueAsNumber })}
             ref={saturationRef}
             step={1}
@@ -440,7 +457,7 @@ const ColorPicker = ({
             max={PERCENT}
             min={0}
             onChange={(event) => applyHsv({ ...hsv, v: event.target.valueAsNumber })}
-            onBlur={() => onValueCommit?.(hsvToHex(hsv))}
+            onBlur={commitPending}
             step={1}
             type="range"
             value={Math.round(hsv.v)}

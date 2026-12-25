@@ -5,7 +5,7 @@ import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar";
 import { CheckIcon, ChevronRightIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const Menubar = ({ className, ...props }: MenubarPrimitive.Props) => (
   <MenubarPrimitive
@@ -42,15 +42,15 @@ const MenubarTrigger = ({
 }: MenuPrimitive.Trigger.Props & {
   asChild?: boolean;
 }) => {
-  if (asChild && React.isValidElement(children)) {
+  if (asChild) {
     return (
       <MenuPrimitive.Trigger
         className={cn(
-          "flex select-none items-center rounded-sm px-1.5 py-[2px] font-medium text-sm outline-hidden hover:bg-muted aria-expanded:bg-muted data-popup-open:bg-muted",
+          "flex select-none items-center rounded-sm px-1.5 py-[2px] font-medium text-sm outline-hidden hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-muted data-popup-open:bg-muted",
           className,
         )}
         data-slot="menubar-trigger"
-        render={children}
+        render={children as React.ReactElement}
         {...props}
       />
     );
@@ -59,7 +59,7 @@ const MenubarTrigger = ({
   return (
     <MenuPrimitive.Trigger
       className={cn(
-        "flex select-none items-center rounded-sm px-1.5 py-[2px] font-medium text-sm outline-hidden hover:bg-muted aria-expanded:bg-muted data-popup-open:bg-muted",
+        "flex select-none items-center rounded-sm px-1.5 py-[2px] font-medium text-sm outline-hidden hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-muted data-popup-open:bg-muted",
         className,
       )}
       data-slot="menubar-trigger"
@@ -109,7 +109,7 @@ const MenubarItem = ({
   variant?: "default" | "destructive";
   asChild?: boolean;
 }) => {
-  if (asChild && React.isValidElement(children)) {
+  if (asChild) {
     return (
       <MenuPrimitive.Item
         className={cn(
@@ -119,7 +119,7 @@ const MenubarItem = ({
         data-inset={inset}
         data-slot="menubar-item"
         data-variant={variant}
-        render={children}
+        render={children as React.ReactElement}
         {...props}
       />
     );

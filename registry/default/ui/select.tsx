@@ -4,7 +4,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "blode-icons-react";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { buttonVariants } from "@/registry/default/ui/button";
 
 type SelectProps<Value = string> = Omit<SelectPrimitive.Root.Props<Value>, "onValueChange"> & {
@@ -107,13 +107,13 @@ const SelectContent = ({
         align={align}
         alignItemWithTrigger={shouldAlignItemWithTrigger}
         alignOffset={alignOffset}
-        className="isolate z-110"
+        className="isolate z-50"
         side={side}
         sideOffset={sideOffset}
       >
         <SelectPrimitive.Popup
           className={cn(
-            "data-open:fade-in-80 relative z-110 min-w-[8rem] origin-(--transform-origin) overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-soft data-closed:animate-out data-open:animate-in",
+            "data-open:fade-in-80 relative z-50 min-w-[8rem] origin-(--transform-origin) overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-soft data-closed:animate-out data-open:animate-in",
             position === "popper" && "translate-y-1",
             className,
           )}

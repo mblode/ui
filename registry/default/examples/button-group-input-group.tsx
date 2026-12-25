@@ -18,13 +18,14 @@ export default function ButtonGroupInputGroup() {
   return (
     <ButtonGroup className="[--radius:9999rem]">
       <ButtonGroup>
-        <Button size="icon" variant="outline">
+        <Button aria-label="Add attachment" size="icon" variant="outline">
           <PlusIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
         <InputGroup>
           <InputGroupInput
+            aria-label="Message"
             disabled={voiceEnabled}
             placeholder={voiceEnabled ? "Record and send audio..." : "Send a message..."}
           />
@@ -33,6 +34,7 @@ export default function ButtonGroupInputGroup() {
               <TooltipTrigger
                 render={
                   <InputGroupButton
+                    aria-label="Voice mode"
                     aria-pressed={voiceEnabled}
                     className="data-[active=true]:bg-orange-100 data-[active=true]:text-orange-700 dark:data-[active=true]:bg-orange-800 dark:data-[active=true]:text-orange-100"
                     data-active={voiceEnabled}

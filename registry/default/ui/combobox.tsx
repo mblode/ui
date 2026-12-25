@@ -5,7 +5,7 @@ import { CheckIcon, ChevronDownIcon, CrossSmallIcon, XIcon } from "blode-icons-r
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
 import {
   InputGroup,
@@ -27,6 +27,7 @@ const ComboboxTrigger = ({
   ...props
 }: ComboboxPrimitive.Trigger.Props) => (
   <ComboboxPrimitive.Trigger
+    aria-label={children ? undefined : "Show options"}
     className={cn("[&_svg:not([class*='size-'])]:size-4", className)}
     data-slot="combobox-trigger"
     render={
@@ -40,6 +41,7 @@ const ComboboxTrigger = ({
 
 const ComboboxClear = ({ className, ...props }: ComboboxPrimitive.Clear.Props) => (
   <ComboboxPrimitive.Clear
+    aria-label="Clear selection"
     className={cn(className)}
     data-slot="combobox-clear"
     render={<InputGroupButton size="icon-xs" variant="ghost" />}
@@ -327,6 +329,8 @@ type ComboboxChipsProps<Value> = Omit<ComboboxPrimitive.Chips.Props, "children">
    * fragment: `AnimatePresence` only tracks children it can see.
    */
   children: (value: Value) => React.ReactElement[];
+  /** Props for the text input, such as the `id` a `FieldLabel` points at. */
+  inputProps?: ComboboxPrimitive.Input.Props;
   placeholder?: string;
 };
 
@@ -349,6 +353,7 @@ type ComboboxChipsProps<Value> = Omit<ComboboxPrimitive.Chips.Props, "children">
 const ComboboxChips = <Value,>({
   className,
   children,
+  inputProps,
   placeholder,
   ...props
 }: ComboboxChipsProps<Value>) => {
@@ -357,7 +362,7 @@ const ComboboxChips = <Value,>({
   return (
     <ComboboxPrimitive.InputGroup
       className={cn(
-        "flex min-h-[var(--field-height)] cursor-text flex-wrap items-center gap-1 rounded-[var(--field-radius)] border border-input bg-transparent bg-clip-padding px-[var(--field-padding-x)] py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+        "flex min-h-[var(--field-height)] cursor-text flex-wrap items-center gap-1 rounded-[var(--field-radius)] border border-input bg-transparent bg-clip-padding px-[var(--field-padding-x)] py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/15 focus-within:ring-offset-1 focus-within:ring-offset-background has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
         className,
       )}
     >
@@ -390,6 +395,7 @@ const ComboboxChips = <Value,>({
                 ))}
               </AnimatePresence>
               <ComboboxChipsInput
+                {...inputProps}
                 placeholder={Array.isArray(value) && value.length > 0 ? undefined : placeholder}
               />
             </>
@@ -423,7 +429,8 @@ const ComboboxChip = ({
     {children}
     {showRemove && (
       <ComboboxPrimitive.ChipRemove
-        className="-ml-1 opacity-50 hover:opacity-100"
+        aria-label={typeof children === "string" ? `Remove ${children}` : "Remove"}
+        className="-ml-1 opacity-60 hover:opacity-100 focus-visible:opacity-100"
         data-slot="combobox-chip-remove"
         /* `icon-xs` is a 32px button, which overhangs a 24px chip on every
            side; the override keeps the hover wash inside it. */

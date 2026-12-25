@@ -307,7 +307,7 @@ export default function ThemeVisualizerPage() {
               onValueChange={(colorFamily) => setTheme((current) => ({ ...current, colorFamily }))}
               value={theme.colorFamily}
             >
-              <SelectTrigger className="w-[11.5rem]" size="sm">
+              <SelectTrigger aria-label="Color" className="w-[11.5rem]" size="sm">
                 <span className="flex items-center gap-2">
                   <ColorPaletteIcon className="size-4 text-muted-foreground" />
                   <Swatch color={getSwatchColor(theme.colorFamily, theme.shade)} />
@@ -334,7 +334,7 @@ export default function ThemeVisualizerPage() {
               onValueChange={(shade) => setTheme((current) => ({ ...current, shade }))}
               value={theme.shade}
             >
-              <SelectTrigger className="w-32" size="sm">
+              <SelectTrigger aria-label="Shade" className="w-32" size="sm">
                 <span className="flex items-center gap-2">
                   <Swatch color={getSwatchColor(theme.colorFamily, theme.shade)} />
                   {theme.shade}
@@ -363,7 +363,7 @@ export default function ThemeVisualizerPage() {
               onValueChange={(radius) => setTheme((current) => ({ ...current, radius }))}
               value={theme.radius}
             >
-              <SelectTrigger className="w-36" size="sm">
+              <SelectTrigger aria-label="Radius" className="w-36" size="sm">
                 <span className="flex items-center gap-2">
                   <CornerRadiusIcon className="size-4 text-muted-foreground" />
                   {RADIUS_LABELS[theme.radius]}
@@ -393,7 +393,7 @@ export default function ThemeVisualizerPage() {
               onValueChange={handleTextFontChange}
               value={theme.textFont}
             >
-              <SelectTrigger className="w-[13.5rem]" size="sm">
+              <SelectTrigger aria-label="Text font" className="w-[13.5rem]" size="sm">
                 <span className="flex items-center gap-2">
                   <TextSizeIcon className="size-4 text-muted-foreground" />
                   {theme.textFont}
@@ -451,7 +451,12 @@ export default function ThemeVisualizerPage() {
               onValueChange={handleHeadingFontChange}
               value={theme.headingFont}
             >
-              <SelectTrigger className="w-[13.5rem]" disabled={theme.isFontLocked} size="sm">
+              <SelectTrigger
+                aria-label="Heading font"
+                className="w-[13.5rem]"
+                disabled={theme.isFontLocked}
+                size="sm"
+              >
                 <span className="flex items-center gap-2">
                   <span className="inline-flex size-4 items-center justify-center font-semibold text-muted-foreground text-xs">
                     H

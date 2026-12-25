@@ -15,7 +15,7 @@ colors:
   secondary: "#F5F5F5"
   secondary-foreground: "#171717"
   muted: "#F5F5F5"
-  muted-foreground: "#737373"
+  muted-foreground: "#6F6F6F"
   accent: "#F5F5F5"
   accent-foreground: "#171717"
   destructive: "#E7000B"
@@ -27,8 +27,8 @@ colors:
   border: "#E5E5E5"
   input: "#E5E5E5"
   input-hover: "#D4D4D4"
-  placeholder-foreground: "#737373"
-  ring: "#A1A1A1"
+  placeholder-foreground: "#6F6F6F"
+  ring: "#737373"
   chart-1: "#8EC5FF"
   chart-2: "#2B7FFF"
   chart-3: "#155DFC"
@@ -41,13 +41,13 @@ colors:
   sidebar-accent: "#F5F5F5"
   sidebar-accent-foreground: "#171717"
   sidebar-border: "#E5E5E5"
-  sidebar-ring: "#A1A1A1"
+  sidebar-ring: "#737373"
   surface: "#F8F8F8"
   surface-foreground: "#0A0A0A"
   code: "#F8F8F8"
   code-foreground: "#0A0A0A"
   code-highlight: "#F2F2F2"
-  code-number: "#747474"
+  code-number: "#6F6F6F"
   selection: "#0A0A0A"
   selection-foreground: "#FFFFFF"
   overlay: "#C1C9D2B3"
@@ -344,8 +344,8 @@ The palette is built on neutral contrast, not brand chroma. Hierarchy comes from
 - **`card`, `popover` (#FFFFFF):** Elevated neutral shells.
 - **`destructive` (#E7000B):** Reserve for genuinely destructive or invalid states.
 - **`border`, `input` (#E5E5E5):** Quiet hairlines and field edges. `input-hover` (#D4D4D4) is the field's hover edge.
-- **`placeholder-foreground` (#737373):** Placeholder text. Distinct from `muted-foreground` so the two can diverge without touching every field.
-- **`ring` (#A1A1A1):** Focus ring. Always visible, never a glow.
+- **`placeholder-foreground` (#6F6F6F):** Placeholder text. Distinct from `muted-foreground` so the two can diverge without touching every field.
+- **`ring` (#737373):** Focus ring. A solid 2px line, separated from the control by a 2px gap where the control is filled. Never drawn at partial opacity: half-strength grey drops under the 3:1 a focus indicator needs.
 - **`code` surfaces (#F8F8F8, `code-highlight` #F2F2F2, `code-number` #747474):** Source previews sit slightly off the page background so they read as inset.
 - **`selection` (#0A0A0A on #FFFFFF):** Inverts on text selection.
 - **`overlay` (#C1C9D2 at 70%):** Scrim behind dialogs and sheets, paired with a 10px blur.

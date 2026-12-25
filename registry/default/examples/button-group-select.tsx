@@ -30,7 +30,9 @@ export default function ButtonGroupSelect() {
           onValueChange={(value) => setCurrency(value as string)}
           value={currency}
         >
-          <SelectTrigger className="font-mono">{currency}</SelectTrigger>
+          <SelectTrigger aria-label="Currency" className="font-mono">
+            {currency}
+          </SelectTrigger>
           <SelectContent align="start" alignItemWithTrigger={false}>
             <SelectGroup>
               {CURRENCIES.map((item) => (
@@ -41,7 +43,7 @@ export default function ButtonGroupSelect() {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Input pattern="[0-9]*" placeholder="10.00" />
+        <Input aria-label="Amount" pattern="[0-9]*" placeholder="10.00" />
       </ButtonGroup>
       <ButtonGroup>
         <Button aria-label="Send" size="icon" variant="outline">

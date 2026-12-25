@@ -97,6 +97,7 @@ export default function FormRhfArray() {
                       <FieldContent>
                         <InputGroup>
                           <InputGroupInput
+                            aria-label={`Email ${index + 1}`}
                             {...controllerField}
                             aria-invalid={fieldState.invalid}
                             autoComplete="email"

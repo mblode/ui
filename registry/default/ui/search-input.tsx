@@ -2,7 +2,7 @@
 
 import { SearchIcon, XIcon } from "blode-icons-react";
 import type * as React from "react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, useSyncExternalStore } from "react";
 
 import {
   InputGroup,
@@ -72,6 +72,7 @@ const SearchInput = ({
   className,
   clearLabel = "Clear search",
   deletingSpeed = 100,
+  disabled,
   id,
   onBlur,
   onClear,
@@ -80,11 +81,14 @@ const SearchInput = ({
   pauseDuration = 1000,
   placeholder = "Search",
   placeholders,
+  readOnly,
+  ref,
   typingSpeed = 150,
   value,
   ...props
 }: SearchInputProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isFocused, setIsFocused] = useState(false);
   const [typed, setTyped] = useState("");
@@ -159,7 +163,7 @@ const SearchInput = ({
   return (
     <InputGroup className={className} data-slot="search-input">
       <InputGroupAddon align="inline-start">
-        <SearchIcon />
+        <SearchIcon aria-hidden="true" />
       </InputGroupAddon>
 
       <InputGroupInput
@@ -182,10 +186,12 @@ const SearchInput = ({
         type="search"
         value={value}
         {...props}
+        disabled={disabled}
+        readOnly={readOnly}
         ref={inputRef}
       />
 
-      {value !== "" && (
+      {value !== "" && !disabled && !readOnly && (
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             aria-label={clearLabel}

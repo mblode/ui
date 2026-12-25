@@ -1,5 +1,5 @@
 {
-  "$schema": "https://blode.co/ui/schema/registry-item.json",
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "use-copy-to-clipboard",
   "title": "Use Copy To Clipboard",
   "author": "Matthew Blode",
@@ -7,10 +7,10 @@
   "files": [
     {
       "path": "hooks/use-copy-to-clipboard.ts",
-      "content": "\"use client\";\n\nimport { useState } from \"react\";\n\nexport const useCopyToClipboard = ({\n  timeout = 2000,\n  onCopy,\n}: {\n  timeout?: number;\n  onCopy?: () => void;\n} = {}) => {\n  const [isCopied, setIsCopied] = useState(false);\n\n  const copyToClipboard = async (value: string) => {\n    if (typeof window === \"undefined\" || !navigator.clipboard.writeText) {\n      return;\n    }\n\n    if (!value) {\n      return;\n    }\n\n    try {\n      await navigator.clipboard.writeText(value);\n      setIsCopied(true);\n\n      if (onCopy) {\n        onCopy();\n      }\n\n      if (timeout !== 0) {\n        setTimeout(() => {\n          setIsCopied(false);\n        }, timeout);\n      }\n    } catch (error) {\n      console.error(error);\n    }\n  };\n\n  return { copyToClipboard, isCopied };\n};\n",
-      "type": "registry:lib",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useRef, useState } from \"react\";\n\nexport const useCopyToClipboard = ({\n  timeout = 2000,\n  onCopy,\n}: {\n  timeout?: number;\n  onCopy?: () => void;\n} = {}) => {\n  const [isCopied, setIsCopied] = useState(false);\n  // oxlint-disable-next-line unicorn/no-useless-undefined -- React 19's useRef requires an explicit initial value\n  const resetRef = useRef<number | undefined>(undefined);\n\n  useEffect(() => () => window.clearTimeout(resetRef.current), []);\n\n  /**\n   * Resolves to whether the value reached the clipboard, so a caller never\n   * confirms a copy that did not happen. It fails on an insecure origin, where\n   * `navigator.clipboard` does not exist, and when the browser blocks the write.\n   */\n  const copyToClipboard = useCallback(\n    async (value: string): Promise<boolean> => {\n      if (!value || typeof navigator === \"undefined\" || !navigator.clipboard) {\n        return false;\n      }\n\n      try {\n        await navigator.clipboard.writeText(value);\n      } catch (error) {\n        console.error(error);\n        return false;\n      }\n\n      setIsCopied(true);\n      window.clearTimeout(resetRef.current);\n\n      if (timeout !== 0) {\n        resetRef.current = window.setTimeout(() => setIsCopied(false), timeout);\n      }\n\n      onCopy?.();\n      return true;\n    },\n    [onCopy, timeout],\n  );\n\n  return { copyToClipboard, isCopied };\n};\n",
+      "type": "registry:hook",
       "target": ""
     }
   ],
-  "type": "registry:lib"
+  "type": "registry:hook"
 }

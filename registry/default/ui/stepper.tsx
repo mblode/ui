@@ -5,7 +5,7 @@ import { cva } from "class-variance-authority";
 import { Children, createContext, isValidElement, useContext } from "react";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 type StepperOrientation = "horizontal" | "vertical";
 

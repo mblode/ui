@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import {
   Select,
   SelectContent,
@@ -39,6 +39,10 @@ const toTimeString = (minutes: number): string => {
 };
 
 export interface TimePickerProps {
+  /** Accessible name, when no visible `FieldLabel` points at the trigger. */
+  "aria-label"?: string;
+  /** Id of the element labelling the trigger. */
+  "aria-labelledby"?: string;
   /** Class names merged onto the trigger. */
   className?: string;
   /** Disables the control. */
@@ -103,6 +107,8 @@ const hostLocale = (): string | undefined =>
   typeof navigator === "undefined" ? undefined : navigator.languages?.[0] || navigator.language;
 
 const TimePicker = ({
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   className,
   disabled = false,
   hour12,
@@ -163,7 +169,7 @@ const TimePicker = ({
     // A caller's value that is off the step grid — a time saved before `step`
     // changed, say — is still a real answer, so it joins the list rather than
     // silently disappearing from the trigger.
-    const current = value === undefined ? null : toMinutes(value);
+    const current = value ? toMinutes(value) : null;
 
     if (current !== null && !minutes.includes(current)) {
       minutes.push(current);
@@ -174,12 +180,14 @@ const TimePicker = ({
   }, [max, min, step, value]);
 
   return (
-    <Select disabled={disabled} onValueChange={onValueChange} value={value}>
+    <Select disabled={disabled} onValueChange={onValueChange} value={value ?? ""}>
       {/* `font-mono` is what actually swaps the family here and on the items
           below: `tabular-figures` sets one too, but the `font-sans` baked into
           the trigger and the item outranks it, and only `font-mono` is in a
           `cn` merge group that drops it. */}
       <SelectTrigger
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
         className={cn("font-mono tabular-figures", size === "sm" && "pr-2.5 text-sm", className)}
         id={id}
         size={size}

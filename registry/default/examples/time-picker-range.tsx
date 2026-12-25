@@ -42,6 +42,7 @@ export const TimePickerRange = () => {
         />
         <span className="text-muted-foreground text-sm">to</span>
         <TimePicker
+          aria-label="End time"
           id={endId}
           locale="en-US"
           min={nextSlot(start)}

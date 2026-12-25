@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import {
   Combobox,
   ComboboxCollection,
@@ -16,6 +16,7 @@ import {
 } from "@/registry/default/ui/combobox";
 
 const MINUTE = 60_000;
+const QUARTER_HOUR = 15 * MINUTE;
 
 /** One IANA zone, ready to render. */
 export interface TimeZoneOption {
@@ -291,10 +292,22 @@ const TimezonePicker = ({
     onValueChange?.(localTimeZone);
   }, [isControlled, localTimeZone, onValueChange, uncontrolledValue]);
 
+  /**
+   * Offsets change only when some zone crosses a DST boundary, always on a
+   * quarter hour. Reopening the picker in a later one rebuilds the list, so a
+   * tab left open overnight does not go on showing yesterday's offsets.
+   */
+  const [offsetsAt, setOffsetsAt] = React.useState(() => Math.floor(Date.now() / QUARTER_HOUR));
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (nextOpen) {
+      setOffsetsAt(Math.floor(Date.now() / QUARTER_HOUR));
+    }
+    setOpen(nextOpen);
+  };
+
   const groups = React.useMemo<TimeZoneGroup[]>(() => {
-    // Built once per zone set. Offsets shift only at DST boundaries, which no
-    // session outlives, so this does not rerun on every clock tick.
-    const reference = new Date();
+    const reference = new Date(offsetsAt * QUARTER_HOUR);
     const byRegion = new Map<string, TimeZoneOption[]>();
 
     for (const timeZone of timeZones ?? supportedTimeZones()) {
@@ -314,7 +327,7 @@ const TimezonePicker = ({
         value: region,
       }))
       .toSorted((a, b) => a.value.localeCompare(b.value));
-  }, [timeZones]);
+  }, [offsetsAt, timeZones]);
 
   const selectedOption = React.useMemo(() => {
     if (!selectedValue) {
@@ -329,8 +342,8 @@ const TimezonePicker = ({
       }
     }
 
-    return toOption(selectedValue, new Date());
-  }, [groups, selectedValue]);
+    return toOption(selectedValue, new Date(offsetsAt * QUARTER_HOUR));
+  }, [groups, offsetsAt, selectedValue]);
 
   const filter = React.useCallback(
     (item: TimeZoneOption, query: string, itemToString?: (item: TimeZoneOption) => string) => {
@@ -384,7 +397,7 @@ const TimezonePicker = ({
       itemToStringValue={optionToValue}
       items={groups}
       name={name}
-      onOpenChange={setOpen}
+      onOpenChange={handleOpenChange}
       onValueChange={handleValueChange}
       value={selectedOption}
     >

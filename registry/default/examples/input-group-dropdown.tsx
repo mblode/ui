@@ -18,7 +18,7 @@ import {
 export const InputGroupDropdown = () => (
   <div className="grid w-full max-w-sm gap-4">
     <InputGroup>
-      <InputGroupInput placeholder="Enter file name" />
+      <InputGroupInput aria-label="File name" placeholder="Enter file name" />
       <InputGroupAddon align="inline-end">
         <DropdownMenu>
           <DropdownMenuTrigger
@@ -37,7 +37,7 @@ export const InputGroupDropdown = () => (
       </InputGroupAddon>
     </InputGroup>
     <InputGroup>
-      <InputGroupInput placeholder="Enter search query" />
+      <InputGroupInput aria-label="Search" placeholder="Enter search query" />
       <InputGroupAddon align="inline-end">
         <DropdownMenu>
           <DropdownMenuTrigger

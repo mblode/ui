@@ -186,7 +186,7 @@ const data = {
     },
   ],
   user: {
-    avatar: "/avatars/shadcn.jpg",
+    avatar: "https://avatars.githubusercontent.com/u/124599?v=4",
     email: "m@example.com",
     name: "shadcn",
   },
@@ -216,7 +216,7 @@ const TeamSwitcher = ({
             <DropdownMenuTrigger
               render={
                 <SidebarMenuButton
-                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                  className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
                   size="lg"
                 />
               }
@@ -232,7 +232,7 @@ const TeamSwitcher = ({
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="start"
-              className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+              className="w-(--anchor-width) min-w-56 rounded-lg"
               side={isMobile ? "bottom" : "right"}
               sideOffset={4}
             >
@@ -289,25 +289,28 @@ const NavMain = ({
     <SidebarGroupLabel>Platform</SidebarGroupLabel>
     <SidebarMenu>
       {items.map((item) => (
-        <Collapsible className="group/collapsible" defaultOpen={item.isActive} key={item.title}>
-          <SidebarMenuItem>
-            <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />}>
-              {item.icon && <item.icon />}
-              <span>{item.title}</span>
-              <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-              <SidebarMenuSub>
-                {item.items?.map((subItem) => (
-                  <SidebarMenuSubItem key={subItem.title}>
-                    <SidebarMenuSubButton href={subItem.url}>
-                      <span>{subItem.title}</span>
-                    </SidebarMenuSubButton>
-                  </SidebarMenuSubItem>
-                ))}
-              </SidebarMenuSub>
-            </CollapsibleContent>
-          </SidebarMenuItem>
+        <Collapsible
+          className="group/collapsible"
+          defaultOpen={item.isActive}
+          key={item.title}
+          render={<SidebarMenuItem />}
+        >
+          <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />}>
+            {item.icon && <item.icon />}
+            <span>{item.title}</span>
+            <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <SidebarMenuSub>
+              {item.items?.map((subItem) => (
+                <SidebarMenuSubItem key={subItem.title}>
+                  <SidebarMenuSubButton href={subItem.url}>
+                    <span>{subItem.title}</span>
+                  </SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+              ))}
+            </SidebarMenuSub>
+          </CollapsibleContent>
         </Collapsible>
       ))}
     </SidebarMenu>
@@ -394,7 +397,7 @@ const NavUser = ({
             <DropdownMenuTrigger
               render={
                 <SidebarMenuButton
-                  className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                  className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
                   size="lg"
                 />
               }
@@ -411,7 +414,7 @@ const NavUser = ({
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+              className="w-(--anchor-width) min-w-56 rounded-lg"
               side={isMobile ? "bottom" : "right"}
               sideOffset={4}
             >
@@ -482,7 +485,8 @@ export default function SidebarDemo({ ...props }: ComponentProps<typeof Sidebar>
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
-      <SidebarInset>
+      {/* The page around this demo already has a <main>. */}
+      <SidebarInset render={<div />}>
         <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
           <div className="flex items-center gap-2 px-4">
             <SidebarTrigger className="-ml-1" />

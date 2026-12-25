@@ -50,7 +50,7 @@ export const ItemDropdown = () => (
             <Item className="w-full p-2" size="sm">
               <ItemMedia>
                 <Avatar className="size-[--spacing(6.5)]">
-                  <AvatarImage className="grayscale" src={person.avatar} />
+                  <AvatarImage alt="" className="grayscale" src={person.avatar} />
                   <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
                 </Avatar>
               </ItemMedia>

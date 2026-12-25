@@ -5,7 +5,7 @@ import type * as React from "react";
 import CurrencyInputField from "react-currency-input-field";
 import type { CurrencyInputProps } from "react-currency-input-field";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   clearable?: boolean;
@@ -17,6 +17,9 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   rightAddon?: React.ReactNode | null;
   rightControl?: React.ReactNode | null;
 }
+
+/** Zero is an amount, so it can be cleared like any other. */
+const hasValue = (value: unknown) => value === 0 || Boolean(value);
 
 export const CurrencyInput = ({
   className,
@@ -30,11 +33,12 @@ export const CurrencyInput = ({
   rightControl,
   ...props
 }: CurrencyInputProps & InputProps) => (
-  <label
+  // A div, not a label: a wrapping label would add the text of every addon and
+  // button inside it to the name of the field.
+  <div
     className={cn("relative block w-full", {
       "input-group": !!leftAddon || !!rightAddon,
     })}
-    htmlFor={props.id}
   >
     {leftAddon && <span className="shrink-0 cursor-pointer">{leftAddon}</span>}
 
@@ -51,17 +55,17 @@ export const CurrencyInput = ({
           "input flex h-[var(--field-height)] w-full rounded-[var(--field-radius)] border border-input bg-card px-[var(--field-padding-x)] py-[var(--field-padding-y)] font-normal font-sans text-base text-foreground leading-snug shadow-input placeholder:text-placeholder-foreground focus:border-ring focus:outline-hidden focus:ring-2 focus:ring-ring/15 focus:ring-offset-1 focus:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
           {
             "border-destructive-foreground": hasError,
-            "pr-9": clearable && !!props.value,
+            "pr-9": clearable && hasValue(props.value),
           },
           className,
         )}
         {...props}
       />
 
-      {clearable && !!props.value && (
+      {clearable && hasValue(props.value) && (
         <div className="absolute top-0 right-0 flex flex-row gap-1 pr-3">
           <button
-            aria-label="clear input"
+            aria-label="Clear input"
             className={cn(
               "flex h-[var(--field-height)] cursor-pointer items-center justify-center p-0! text-muted-foreground",
               clearClassName,
@@ -83,5 +87,5 @@ export const CurrencyInput = ({
     )}
 
     {rightAddon && <span className="cursor-pointer">{rightAddon}</span>}
-  </label>
+  </div>
 );

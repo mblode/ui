@@ -3,7 +3,7 @@
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const TooltipProvider = ({
   delayDuration,
@@ -22,8 +22,7 @@ const TooltipTrigger = ({
 }: React.ComponentProps<typeof TooltipPrimitive.Trigger> & {
   asChild?: boolean;
 }) => {
-  const render =
-    asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined;
+  const render = asChild ? (children as React.ReactElement) : undefined;
 
   return (
     <TooltipPrimitive.Trigger data-slot="tooltip-trigger" render={render} {...props}>
@@ -50,21 +49,20 @@ const TooltipContent = ({
   children,
   ...props
 }: TooltipContentProps) => {
-  const render =
-    asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined;
+  const render = asChild ? (children as React.ReactElement) : undefined;
 
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
-        className="isolate z-110"
+        className="isolate z-50"
         side={side}
         sideOffset={sideOffset}
       >
         <TooltipPrimitive.Popup
           className={cn(
-            "fade-in-0 zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-110 origin-(--transform-origin) animate-in rounded-xl bg-primary px-3 py-2 font-normal font-sans text-primary-foreground text-sm shadow-soft ring-1 ring-border data-closed:animate-out motion-reduce:animate-none",
+            "fade-in-0 zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 relative z-50 origin-(--transform-origin) animate-in rounded-xl bg-primary px-3 py-2 font-normal font-sans text-primary-foreground text-sm shadow-soft ring-1 ring-border data-closed:animate-out",
             className,
           )}
           data-slot="tooltip-content"

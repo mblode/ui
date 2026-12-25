@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type * as React from "react";
 import { toast } from "sonner";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import { Button } from "@/registry/default/ui/button";
 
@@ -14,6 +14,8 @@ export interface ShareProps extends Omit<
   React.ComponentProps<typeof Button>,
   "children" | "onClick"
 > {
+  /** Message shown when the value could not be copied either; the value follows it */
+  copyFailedMessage?: string;
   /** Message shown when the share sheet is unavailable and the value is copied instead */
   copyMessage?: string;
   /** Accessible label, also the visible text when `showLabel` is set (default: "Share") */
@@ -39,6 +41,7 @@ const isDismissal = (error: unknown) => {
 
 const Share = ({
   className,
+  copyFailedMessage = "Couldn't copy the link. Select it to copy:",
   copyMessage = "Link copied to clipboard",
   label = "Share",
   onShare,
@@ -86,8 +89,14 @@ const Share = ({
       }
     }
 
-    await copyToClipboard(value);
-    toast.success(copyMessage);
+    if (await copyToClipboard(value)) {
+      toast.success(copyMessage);
+      return;
+    }
+
+    toast.error(copyFailedMessage, {
+      description: <span className="select-all break-all">{value}</span>,
+    });
   };
 
   return (
@@ -98,6 +107,7 @@ const Share = ({
       data-slot="share"
       onClick={handleShare}
       size={size}
+      type="button"
       variant={variant}
       {...props}
     >

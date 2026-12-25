@@ -2,7 +2,7 @@
 
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import type * as React from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const Avatar = ({
   className,

@@ -97,6 +97,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
         <DropdownMenu>
           <DropdownMenuTrigger asChild className="hidden sm:flex">
             <Button
+              aria-label="More ways to use this page"
               className="peer -ml-0.5 size-8 shadow-none md:size-7 md:text-[0.8rem]"
               size="sm"
               variant="secondary"
@@ -118,6 +119,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
         />
         <PopoverTrigger asChild className="flex sm:hidden">
           <Button
+            aria-label="More ways to use this page"
             className="peer -ml-0.5 size-8 shadow-none md:size-7 md:text-[0.8rem]"
             size="sm"
             variant="secondary"
@@ -127,6 +129,7 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
         </PopoverTrigger>
         <PopoverContent
           align="start"
+          aria-label="More ways to use this page"
           className="!origin-center w-52 rounded-lg bg-background/70 p-1 shadow-none backdrop-blur-sm dark:bg-background/60"
         >
           {Object.entries(menuItems).map(([key, value]) => (

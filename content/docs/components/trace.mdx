@@ -1,0 +1,104 @@
+---
+title: Trace
+description: A compact log of the steps an agent or a job has taken.
+component: true
+---
+
+<ComponentPreview name="trace-demo" description="A search, a failed step and a running step" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://blode.co/ui/r/trace.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install blode-icons-react cn motion
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="trace" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import { Trace, TraceIcon, TraceLine, TraceShimmer, TraceTitle } from "@/components/ui/trace";
+```
+
+```tsx
+<Trace>
+  <TraceLine>
+    <TraceIcon>
+      <SearchIcon />
+    </TraceIcon>
+    <TraceTitle>Searched the web</TraceTitle>
+  </TraceLine>
+  <TraceLine status="running">
+    <TraceTitle>
+      <TraceShimmer>Reading 3 sources</TraceShimmer>
+    </TraceTitle>
+  </TraceLine>
+</Trace>
+```
+
+Use Trace for a running log of tool calls beside or inside a message. Use
+[Thinking Steps](/docs/components/thinking-steps) when the reasoning is one block that opens and
+closes as a whole.
+
+## Composition
+
+```text
+Trace
+├── TraceLine
+│   ├── TraceIcon
+│   ├── TraceTitle
+│   │   └── TraceShimmer
+│   └── TraceDescription
+└── TraceCollapsible
+    ├── TraceCollapsibleTrigger
+    │   └── TraceLine
+    └── TraceCollapsibleContent
+```
+
+## Accessibility
+
+`TraceLine` adds hidden text for the `running`, `error` and `pending` states, because colour and
+movement do not reach everyone. Pass `statusLabel` to translate it, or `null` when the title already
+says it.
+
+## Props
+
+### TraceLine
+
+| Prop          | Type                                              | Default              | Description                             |
+| ------------- | ------------------------------------------------- | -------------------- | --------------------------------------- |
+| `status`      | `"complete" \| "running" \| "pending" \| "error"` | `"complete"`         | Where the step has got to.              |
+| `statusLabel` | `string \| null`                                  | English status words | Hidden text that says the status aloud. |
+
+`TraceCollapsible` takes the same props as [Collapsible](/docs/components/collapsible).

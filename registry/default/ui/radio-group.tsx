@@ -5,7 +5,7 @@ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { CirclePlaceholderOnIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 type RadioGroupProps = Omit<
   React.ComponentProps<typeof RadioGroupPrimitive>,
@@ -36,7 +36,7 @@ const RadioGroupItem = ({ className, ...props }: RadioGroupItemProps) => (
     className={cn(
       "relative inline-flex aspect-square size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-card align-middle text-primary-foreground shadow-input ring-offset-background hover:border-input-hover",
       "data-checked:border-primary data-checked:bg-primary",
-      "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       "data-disabled:cursor-not-allowed data-disabled:opacity-50",
       className,
     )}

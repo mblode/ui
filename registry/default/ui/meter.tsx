@@ -3,7 +3,7 @@
 import { Meter as MeterPrimitive } from "@base-ui/react/meter";
 import type * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 
 const Meter = ({ className, ...props }: React.ComponentProps<typeof MeterPrimitive.Root>) => (
   <MeterPrimitive.Root

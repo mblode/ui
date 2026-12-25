@@ -14,7 +14,7 @@ export default function BubbleTooltip() {
         <BubbleContent>Yes, removed it from the registry.</BubbleContent>
         <BubbleReactions>
           <Tooltip>
-            <TooltipTrigger render={<Button size="icon-xs" variant="ghost" />}>
+            <TooltipTrigger render={<Button aria-label="Read" size="icon-xs" variant="ghost" />}>
               <CheckIcon />
             </TooltipTrigger>
             <TooltipContent>Read on Jan 5, 2026 at 4:32 PM</TooltipContent>

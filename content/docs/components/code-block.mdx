@@ -1,0 +1,109 @@
+---
+title: Code Block
+description: A frame for code with a title, copy button, line numbers and diff lines.
+component: true
+---
+
+<ComponentPreview name="code-block-demo" description="A numbered code block with a copy button" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://blode.co/ui/r/code-block.json"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install class-variance-authority cn
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="code-block" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@/components/ui/code-block";
+```
+
+```tsx
+<CodeBlock>
+  <CodeBlockHeader>
+    <CodeBlockTitle>button.tsx</CodeBlockTitle>
+    <CodeBlockActions>
+      <CodeBlockCopyButton value={code} />
+    </CodeBlockActions>
+  </CodeBlockHeader>
+  <CodeBlockContent>{code}</CodeBlockContent>
+</CodeBlock>
+```
+
+Leave out the header and put `CodeBlockActions` straight inside `CodeBlock` to float the copy button
+over the code.
+
+## Syntax highlighting
+
+The component draws the frame and leaves the colours to you. Pass the output of any highlighter as
+the children of `CodeBlockContent`. With line numbers on, wrap each highlighted line in a
+`CodeBlockLine`; a plain string is split into lines for you.
+
+## Diff and highlighted lines
+
+<ComponentPreview name="code-block-diff" description="A diff with one line removed and one added" />
+
+Set `variant` on `CodeBlockLine` to `added`, `removed` or `highlighted`. Added and removed lines
+carry a `+` or `−` as well as a colour, and neither the signs nor the line numbers are copied with a
+selection.
+
+## Accessibility
+
+The code is a tab stop only while it overflows, so keyboard users can scroll a long line and skip a
+short one. Set `wrap` to break long lines instead.
+
+## Props
+
+### CodeBlockContent
+
+| Prop          | Type      | Default | Description                            |
+| ------------- | --------- | ------- | -------------------------------------- |
+| `lineNumbers` | `boolean` | `false` | Numbers each line.                     |
+| `startLine`   | `number`  | `1`     | The first line number.                 |
+| `wrap`        | `boolean` | `false` | Wraps long lines instead of scrolling. |
+
+### CodeBlock
+
+| Prop   | Type                | Default     | Description                  |
+| ------ | ------------------- | ----------- | ---------------------------- |
+| `size` | `"default" \| "sm"` | `"default"` | Text size and inner spacing. |

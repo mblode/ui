@@ -3,7 +3,7 @@
 import { CircleAlertIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import {
   fetchGoogleFonts,
   GoogleFontsError,

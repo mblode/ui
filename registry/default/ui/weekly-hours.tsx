@@ -3,7 +3,7 @@
 import { PlusIcon, SquareBehindSquare1Icon, XIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { Button } from "@/registry/default/ui/button";
 import {
   DropdownMenu,
