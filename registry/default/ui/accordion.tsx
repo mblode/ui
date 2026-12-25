@@ -216,7 +216,7 @@ const AccordionTrigger = ({
           // Odd box and bar sizes (11px / 1px) keep each bar's centred offset a
           // whole number — (11 / 2) - (1 / 2) = 5px. At even sizes the 1.5px bar
           // landed on 5.25px, straddling two pixels and rendering soft.
-          <div className="relative flex h-[11px] w-[11px] shrink-0 items-center justify-center">
+          <div className="relative mt-1 flex h-[11px] w-[11px] shrink-0 items-center justify-center">
             <motion.div
               animate={{ rotate: isOpen ? 180 : 0 }}
               className="absolute top-1/2 left-1/2 h-px w-[11px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground"

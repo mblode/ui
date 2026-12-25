@@ -426,7 +426,7 @@ const useDetection = (
 
   React.useEffect(() => {
     const platform = platformOverride ?? detectPlatform();
-    // oxlint-disable-next-line react/react-compiler -- one-shot UA detection must run after mount so SSR and the first client render agree
+    // oxlint-disable-next-line react/set-state-in-effect -- one-shot UA detection must run after mount so SSR and the first client render agree
     setDetection({
       browser: browserOverride ?? detectBrowser(platform),
       href: window.location.href,

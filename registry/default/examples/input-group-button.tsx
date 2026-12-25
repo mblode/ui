@@ -2,7 +2,7 @@
 
 import { CheckIcon, CircleInfoIcon, CopyIcon, StarIcon } from "blode-icons-react";
 import { useState } from "react";
-import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+import { useCopyToClipboard } from "@/registry/default/hooks/use-copy-to-clipboard";
 import {
   InputGroup,
   InputGroupAddon,

@@ -90,6 +90,7 @@ const OpeningPositionScroller = ({
     return () => {
       cancelAnimationFrame(frame);
     };
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `positionKey` replays the scroll when the same position is picked again
   }, [position, positionKey, scrollToEnd, scrollToMessage, scrollToStart]);
 
   return (

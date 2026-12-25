@@ -19,5 +19,5 @@ export function fixImport(content: string) {
     return match;
   };
 
-  return content.replace(regex, replacement);
+  return content.replaceAll(regex, replacement);
 }

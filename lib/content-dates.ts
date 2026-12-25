@@ -72,6 +72,7 @@ export function latestDate(...dates: (string | undefined)[]): string | undefined
 
 /** The latest git date across `paths`, or `undefined` when none is known. */
 export function lastModifiedFromGit(...paths: string[]): string | undefined {
-  const dates = (cache ??= readGitDates());
+  cache ??= readGitDates();
+  const dates = cache;
   return latestDate(...paths.map((path) => dates.get(path)));
 }

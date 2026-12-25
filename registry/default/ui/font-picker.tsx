@@ -177,6 +177,7 @@ const FontPicker = ({
     void load();
 
     return () => controller.abort();
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `attempt` is what makes Retry fetch again
   }, [apiKey, attempt, endpoint, filterKey, usingOverride]);
 
   const families = React.useMemo(() => fonts.map((font) => font.family), [fonts]);

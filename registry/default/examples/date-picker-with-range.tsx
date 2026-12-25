@@ -10,9 +10,10 @@ import { Field, FieldLabel } from "@/registry/default/ui/field";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/default/ui/popover";
 
 export const DatePickerWithRange = () => {
-  const [date, setDate] = useState<DateRange | undefined>({
-    from: new Date(new Date().getFullYear(), 0, 20),
-    to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
+  const [date, setDate] = useState<DateRange | undefined>(() => {
+    const from = new Date(new Date().getFullYear(), 0, 20);
+
+    return { from, to: addDays(from, 20) };
   });
 
   const renderDateLabel = () => {

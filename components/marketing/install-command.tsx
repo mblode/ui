@@ -22,6 +22,16 @@ const STATUS_TEXT: Record<CopyState, string> = {
   idle: "",
 };
 
+/** Whether the text reached the clipboard, which insecure origins do not have. */
+const writeToClipboard = async (value: string) => {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 const useCopyState = () => {
   const [state, setState] = React.useState<CopyState>("idle");
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -40,19 +50,10 @@ const useCopyState = () => {
       clearTimeout(timer.current);
     }
 
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error("Clipboard unavailable");
-      }
-      await navigator.clipboard.writeText(value);
-      setState("copied");
-      return true;
-    } catch {
-      setState("error");
-      return false;
-    } finally {
-      timer.current = setTimeout(() => setState("idle"), RESET_MS);
-    }
+    const isCopied = await writeToClipboard(value);
+    setState(isCopied ? "copied" : "error");
+    timer.current = setTimeout(() => setState("idle"), RESET_MS);
+    return isCopied;
   }, []);
 
   return { copy, state };
