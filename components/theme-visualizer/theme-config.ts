@@ -86,8 +86,10 @@ export const THEME_RADIUS_LIST = ["none", "small", "medium", "large", "full"] as
 
 export type ThemeRadius = (typeof THEME_RADIUS_LIST)[number];
 
-export const THEME_RADIUS_OPTIONS = {
-  full: "999rem",
+const THEME_RADIUS_OPTIONS = {
+  // Round enough to make a pill of every button. More would clip a card's
+  // content, since cards and dialogs add to this value.
+  full: "1.5rem",
   large: "1rem",
   medium: "0.625rem",
   none: "0rem",
@@ -188,16 +190,18 @@ const THEME_FONT_OPTIONS = [...THEME_SANS_FONT_OPTIONS, ...THEME_SERIF_FONT_OPTI
 
 export type ThemeFontFamily = (typeof THEME_FONT_OPTIONS)[number]["family"];
 
+const THEME_FONT_FAMILY_LIST: readonly ThemeFontFamily[] = THEME_FONT_OPTIONS.map(
+  (font) => font.family,
+);
+
 const DEFAULT_THEME_TEXT_FONT: ThemeFontFamily = "Inter";
-const DEFAULT_THEME_HEADING_FONT: ThemeFontFamily = "Inter";
-const DEFAULT_THEME_IS_FONT_LOCKED = true;
 const DEFAULT_THEME_DARK_MODE = false;
 
 export interface ThemeState {
   colorFamily: ThemeColorFamily;
   darkMode: boolean;
-  headingFont: ThemeFontFamily;
-  isFontLocked: boolean;
+  /** `null` follows the text font. */
+  headingFont: ThemeFontFamily | null;
   radius: ThemeRadius;
   shade: ThemeShade;
   textFont: ThemeFontFamily;
@@ -206,8 +210,7 @@ export interface ThemeState {
 export const DEFAULT_THEME_STATE: ThemeState = {
   colorFamily: DEFAULT_THEME_COLOR_FAMILY,
   darkMode: DEFAULT_THEME_DARK_MODE,
-  headingFont: DEFAULT_THEME_HEADING_FONT,
-  isFontLocked: DEFAULT_THEME_IS_FONT_LOCKED,
+  headingFont: null,
   radius: DEFAULT_THEME_RADIUS,
   shade: DEFAULT_THEME_SHADE,
   textFont: DEFAULT_THEME_TEXT_FONT,
@@ -284,13 +287,9 @@ function getFontOption(fontFamily: ThemeFontFamily) {
   return option;
 }
 
-function getFontStack(fontFamily: ThemeFontFamily): string {
+export function getFontStack(fontFamily: ThemeFontFamily): string {
   const option = getFontOption(fontFamily);
   return `"${option.family}", ${option.fallback}`;
-}
-
-export function getThemeFontStack(fontFamily: ThemeFontFamily): string {
-  return getFontStack(fontFamily);
 }
 
 function pickRandom<T>(values: readonly T[], exclude?: T): T {
@@ -365,7 +364,7 @@ function getThemeVariables(state: ThemeState = DEFAULT_THEME_STATE): {
     "--sidebar-primary": getColorVar(state.colorFamily, primaryShade),
     "--sidebar-primary-foreground": primaryForeground,
     "--sidebar-ring": getColorVar(state.colorFamily, shiftShade(primaryShade, -1)),
-    "--theme-heading-font": getFontStack(state.headingFont),
+    "--theme-heading-font": getFontStack(state.headingFont ?? state.textFont),
   };
 
   const dark: ThemeVariableRecord = {
@@ -421,23 +420,59 @@ export function getRandomThemeState(current?: ThemeState): ThemeState {
   const colorFamily = pickRandom(THEME_COLOR_FAMILY_LIST, current?.colorFamily);
   const shade = pickRandom(THEME_SHADE_LIST, current?.shade);
   const radius = pickRandom(THEME_RADIUS_LIST, current?.radius);
-  const isFontLocked = pickRandom(THEME_BOOLEAN_LIST, current?.isFontLocked);
   const darkMode = pickRandom(THEME_BOOLEAN_LIST, current?.darkMode);
 
-  const currentTextFont = current ? getFontOption(current.textFont) : undefined;
-  const currentHeadingFont = current ? getFontOption(current.headingFont) : undefined;
-  const textFont = pickRandom(THEME_FONT_OPTIONS, currentTextFont).family;
-  const headingFont = isFontLocked
-    ? textFont
-    : pickRandom(THEME_FONT_OPTIONS, currentHeadingFont).family;
+  const textFont = pickRandom(THEME_FONT_FAMILY_LIST, current?.textFont);
+  const headingFont = pickRandom(THEME_BOOLEAN_LIST)
+    ? null
+    : pickRandom(THEME_FONT_FAMILY_LIST, current?.headingFont ?? textFont);
 
   return {
     colorFamily,
     darkMode,
     headingFont,
-    isFontLocked,
     radius,
     shade,
     textFont,
   };
+}
+
+const oneOf = <T extends string>(values: readonly T[], value: string | null): T | undefined =>
+  values.find((candidate) => candidate === value);
+
+/** The theme a shared link describes. Anything missing or unknown keeps its default. */
+export function themeFromSearchParams(params: Pick<URLSearchParams, "get">): ThemeState {
+  return {
+    colorFamily:
+      oneOf(THEME_COLOR_FAMILY_LIST, params.get("color")) ?? DEFAULT_THEME_STATE.colorFamily,
+    darkMode: params.get("mode") === "dark",
+    headingFont: oneOf(THEME_FONT_FAMILY_LIST, params.get("heading")) ?? null,
+    radius: oneOf(THEME_RADIUS_LIST, params.get("radius")) ?? DEFAULT_THEME_STATE.radius,
+    shade: oneOf(THEME_SHADE_LIST, params.get("shade")) ?? DEFAULT_THEME_STATE.shade,
+    textFont: oneOf(THEME_FONT_FAMILY_LIST, params.get("font")) ?? DEFAULT_THEME_STATE.textFont,
+  };
+}
+
+/** The inverse. Defaults are left out, so the default theme has a clean URL. */
+export function themeToSearchParams(state: ThemeState): URLSearchParams {
+  const params = new URLSearchParams();
+  if (state.colorFamily !== DEFAULT_THEME_STATE.colorFamily) {
+    params.set("color", state.colorFamily);
+  }
+  if (state.shade !== DEFAULT_THEME_STATE.shade) {
+    params.set("shade", state.shade);
+  }
+  if (state.radius !== DEFAULT_THEME_STATE.radius) {
+    params.set("radius", state.radius);
+  }
+  if (state.textFont !== DEFAULT_THEME_STATE.textFont) {
+    params.set("font", state.textFont);
+  }
+  if (state.headingFont) {
+    params.set("heading", state.headingFont);
+  }
+  if (state.darkMode) {
+    params.set("mode", "dark");
+  }
+  return params;
 }

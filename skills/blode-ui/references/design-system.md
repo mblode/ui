@@ -37,7 +37,7 @@ Blode UI's visual defaults. Load this when styling a screen so the result sits a
 - Inputs use utility shadow; cards, menus, popovers, and tooltips use soft diffuse shadows
 - Overlays use a tinted scrim and blur
 - Hover and press transitions should usually stay in the `100ms` to `150ms` range
-- Sheet and dialog transitions can open around `500ms` and close around `300ms`
+- Dialogs open in `200ms` and close in `150ms`; sheets and drawers take `350ms` and `250ms`
 - Avoid neon gradients, glassmorphism, oversized shadows, and theatrical lift effects
 
 ## Shapes

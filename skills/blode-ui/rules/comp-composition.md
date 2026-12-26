@@ -30,7 +30,7 @@ Blode UI components assume their companion pieces are present. Missing titles, g
 <DialogContent>
   <DialogHeader>
     <DialogTitle>Edit profile</DialogTitle>
-    <DialogDescription>Update your public details.</DialogDescription>
+    <DialogDescription>Clients see this on every invoice.</DialogDescription>
   </DialogHeader>
 
   <Avatar>
@@ -51,6 +51,6 @@ Use these defaults:
 
 - `DialogTitle`, `SheetTitle`, and `DrawerTitle` are required
 - Item components stay inside their matching `*Group`
-- Use full `CardHeader` / `CardTitle` / `CardDescription` / `CardContent` / `CardFooter` composition
+- Build cards from `CardHeader`, `CardTitle`, `CardContent`, and `CardFooter`. `CardDescription` and `DialogDescription` are optional
 - Use `Alert`, `Empty`, `Separator`, `Skeleton`, and `Badge` instead of rebuilding those patterns with custom markup
-- Compose loading buttons with `Spinner`, `data-icon`, and `disabled`; do not invent `isLoading` or `isPending` props
+- Use the `loading` prop on `Button`, which keeps its width and name; do not invent `isLoading` or `isPending` props

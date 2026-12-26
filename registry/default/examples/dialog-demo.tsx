@@ -34,7 +34,7 @@ export const DialogDemo = () => {
         <DialogTrigger render={<Button size="sm" variant="outline" />}>Rename</DialogTrigger>
         <DialogContent className="sm:max-w-sm">
           {/* The form sits inside the content. Around the trigger it would be left
-              behind when the dialog portals, and Save would submit nothing. */}
+              behind when the dialog portals, and the button would submit nothing. */}
           <form className="grid gap-6" onSubmit={handleSubmit}>
             <DialogHeader>
               <DialogTitle>Rename project</DialogTitle>
@@ -54,7 +54,7 @@ export const DialogDemo = () => {
             </FieldGroup>
             <DialogFooter>
               <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-              <Button type="submit">Save</Button>
+              <Button type="submit">Rename project</Button>
             </DialogFooter>
           </form>
         </DialogContent>

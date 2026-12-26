@@ -32,7 +32,7 @@ export const DatePickerWithRange = () => {
 
   return (
     <Field className="mx-auto w-60">
-      <FieldLabel htmlFor="date-picker-range">Date Picker Range</FieldLabel>
+      <FieldLabel htmlFor="date-picker-range">Project dates</FieldLabel>
       <Popover>
         <PopoverTrigger
           render={

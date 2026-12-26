@@ -15,24 +15,19 @@ const items = new Map(
 
 export function ComponentsList() {
   return (
-    <div className="divide-y border-y">
+    <div className="flex flex-col gap-12 pt-6">
       {COMPONENT_CATEGORIES.map((category) => (
         <section
           aria-labelledby={`category-${category.id}`}
-          className="grid gap-x-8 gap-y-4 py-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+          className="grid gap-x-8 gap-y-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
           key={category.id}
         >
-          <div className="flex flex-col gap-1">
-            <h2
-              className="scroll-m-24 font-semibold text-base tracking-tight"
-              id={`category-${category.id}`}
-            >
-              {category.title}
-            </h2>
-            <p className="text-pretty text-muted-foreground text-sm leading-relaxed">
-              {category.description}
-            </p>
-          </div>
+          <h2
+            className="scroll-m-24 font-semibold text-base tracking-tight"
+            id={`category-${category.id}`}
+          >
+            {category.title}
+          </h2>
           {/* Lifts the first link onto the heading's baseline. */}
           <ul className="grid grid-cols-2 gap-x-2 sm:-mt-2">
             {category.slugs.map((slug) => {

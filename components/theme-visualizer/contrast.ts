@@ -34,7 +34,7 @@ const defaultContrastPairs: ContrastPair[] = [
   },
   {
     id: "background-muted-text",
-    label: "Background / Muted Text",
+    label: "Muted text",
     foregroundVar: "--muted-foreground",
     backgroundVar: "--background",
   },
@@ -58,7 +58,7 @@ const defaultContrastPairs: ContrastPair[] = [
   },
   {
     id: "muted",
-    label: "Muted",
+    label: "Muted text on muted",
     foregroundVar: "--muted-foreground",
     backgroundVar: "--muted",
   },
@@ -82,13 +82,13 @@ const defaultContrastPairs: ContrastPair[] = [
   },
   {
     id: "sidebar-primary",
-    label: "Sidebar Primary",
+    label: "Sidebar primary",
     foregroundVar: "--sidebar-primary-foreground",
     backgroundVar: "--sidebar-primary",
   },
   {
     id: "sidebar-accent",
-    label: "Sidebar Accent",
+    label: "Sidebar accent",
     foregroundVar: "--sidebar-accent-foreground",
     backgroundVar: "--sidebar-accent",
   },
@@ -462,6 +462,24 @@ function normalizeCssVariableName(cssVariableName: string): string {
   return `--${cssVariableName}`;
 }
 
+/**
+ * Lets the browser convert a colour the parsers above do not read. The CSS build
+ * rewrites part of the Tailwind palette to `lab()`, so this is not a rare case.
+ */
+function readPaintedColor(doc: Document, color: string): RgbColor | null {
+  const canvas = doc.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const context = canvas.getContext("2d");
+  if (!context) {
+    return null;
+  }
+  context.fillStyle = color;
+  context.fillRect(0, 0, 1, 1);
+  const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+  return { b, g, r };
+}
+
 function resolveCssVariableColor(scopeEl: HTMLElement, cssVariableName: string): RgbColor | null {
   if (typeof window === "undefined" || !scopeEl) {
     return null;
@@ -485,7 +503,7 @@ function resolveCssVariableColor(scopeEl: HTMLElement, cssVariableName: string):
 
   try {
     const resolvedColor = view.getComputedStyle(probe).color;
-    return parseRgbColor(resolvedColor);
+    return parseRgbColor(resolvedColor) ?? readPaintedColor(doc, resolvedColor);
   } finally {
     probe.remove();
   }

@@ -37,9 +37,11 @@ Load the matching rule file before writing component code. `rules/_sections.md` 
 | -------- | ----------------------------- | -------- | -------- | ----- |
 | 1        | Composition and accessibility | CRITICAL | `comp-`  | 1     |
 | 2        | Forms and validation          | HIGH     | `form-`  | 1     |
-| 3        | Styling and tokens            | HIGH     | `style-` | 1     |
-| 4        | Base UI Primitive APIs        | HIGH     | `api-`   | 1     |
-| 5        | Icons                         | MEDIUM   | `icon-`  | 1     |
+| 3        | Interface copy                | HIGH     | `copy-`  | 1     |
+| 4        | View behaviour                | HIGH     | `view-`  | 1     |
+| 5        | Styling and tokens            | HIGH     | `style-` | 1     |
+| 6        | Base UI Primitive APIs        | HIGH     | `api-`   | 1     |
+| 7        | Icons                         | MEDIUM   | `icon-`  | 1     |
 
 ## Gotchas
 
@@ -48,6 +50,7 @@ Load the matching rule file before writing component code. `rules/_sections.md` 
 - Blode wraps Base UI, not Radix. Compose through `render`. A few parts still take `asChild` so that shadcn code pastes in, but the CLI rewrites it to `render` on install. Radix habits are the most common source of broken Blode code.
 - `add` overwrites a customised component with no warning. Preview with `--diff` first.
 - The design system already settles accents, radii, motion, and surface treatments. Inventing new ones is how Blode work drifts into generic SaaS styling.
+- Generated screens fail on excess more often than on omission. Finish the screen, then delete text, borders, badges, and icons until something is missed.
 - Compose installed Blode components before hand-rolling markup that duplicates one.
 - No icon pack other than `blode-icons-react`.
 - Generic `@shadcn/*` examples are the wrong answer to a Blode request unless the user asked about upstream shadcn/ui.

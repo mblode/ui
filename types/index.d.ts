@@ -4,7 +4,6 @@ export interface NavItem {
   external?: boolean;
   href?: string;
   icon?: keyof typeof Icons;
-  label?: string;
   paid?: boolean;
   title: string;
 }

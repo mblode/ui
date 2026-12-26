@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 
 import { ColorPicker } from "@/registry/default/ui/color-picker";
-import { Field, FieldDescription, FieldLabel } from "@/registry/default/ui/field";
+import { Field, FieldLabel } from "@/registry/default/ui/field";
 
 export const ColorPickerField = () => {
   const id = useId();
@@ -13,7 +13,6 @@ export const ColorPickerField = () => {
     <Field className="w-64">
       <FieldLabel htmlFor={id}>Calendar colour</FieldLabel>
       <ColorPicker aria-label="Calendar colour" id={id} onValueChange={setColor} value={color} />
-      <FieldDescription>Events in this calendar are tinted with this colour.</FieldDescription>
     </Field>
   );
 };

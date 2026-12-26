@@ -1,6 +1,4 @@
 export interface ComponentCategory {
-  /** One sentence for the catalogue page. */
-  description: string;
   id: string;
   /** Doc slugs, in the order the catalogue shows them. */
   slugs: string[];
@@ -14,7 +12,6 @@ export interface ComponentCategory {
  */
 export const COMPONENT_CATEGORIES: ComponentCategory[] = [
   {
-    description: "Controls that do something, and say on the spot that they did it.",
     id: "actions",
     slugs: [
       "bulk-action-bar",
@@ -29,7 +26,6 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
     title: "Actions",
   },
   {
-    description: "Fields, pickers and the labels and errors that go with them.",
     id: "forms",
     slugs: [
       "autocomplete",
@@ -64,7 +60,6 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
     title: "Forms",
   },
   {
-    description: "Menus, dialogs and panels that open over the page.",
     id: "overlays",
     slugs: [
       "add-to-homescreen",
@@ -84,13 +79,11 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
     title: "Overlays",
   },
   {
-    description: "Ways to move around an app and see where you are in it.",
     id: "navigation",
     slugs: ["breadcrumb", "menubar", "navigation-menu", "pagination", "sidebar", "stepper", "tabs"],
     title: "Navigation",
   },
   {
-    description: "People, records, figures, media and code.",
     id: "data",
     slugs: [
       "avatar",
@@ -111,7 +104,6 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
     title: "Data display",
   },
   {
-    description: "Progress, loading, empty and finished states.",
     id: "feedback",
     slugs: [
       "alert",
@@ -127,7 +119,6 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
     title: "Feedback",
   },
   {
-    description: "Transcripts, composers and the visible work of an agent.",
     id: "chat",
     slugs: [
       "ask-user-questions",
@@ -145,7 +136,6 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
     title: "Chat and agents",
   },
   {
-    description: "Structure for what is inside a screen.",
     id: "layout",
     slugs: ["accordion", "aspect-ratio", "collapsible", "resizable", "scroll-area", "separator"],
     title: "Layout",

@@ -6,7 +6,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/registry/default/ui/inp
 
 export const InputOTPPattern = () => (
   <Field className="w-fit">
-    <FieldLabel htmlFor="digits-only">Digits Only</FieldLabel>
+    <FieldLabel htmlFor="digits-only">Security code</FieldLabel>
     <InputOTP id="digits-only" maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
       <InputOTPGroup>
         <InputOTPSlot index={0} />

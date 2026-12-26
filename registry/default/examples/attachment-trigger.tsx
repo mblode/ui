@@ -29,7 +29,7 @@ export default function AttachmentTriggerDemo() {
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>research-summary.pdf</AttachmentTitle>
-            <AttachmentDescription>Open preview dialog</AttachmentDescription>
+            <AttachmentDescription>2.4 MB</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Copy link">
@@ -44,10 +44,7 @@ export default function AttachmentTriggerDemo() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>research-summary.pdf</DialogTitle>
-            <DialogDescription>
-              The attachment trigger fills the card and opens the dialog, while the actions stay
-              independently clickable above it.
-            </DialogDescription>
+            <DialogDescription>Added by Cleo Marsh on 24 February.</DialogDescription>
           </DialogHeader>
         </DialogContent>
       </Dialog>

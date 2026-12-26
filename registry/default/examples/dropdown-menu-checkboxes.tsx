@@ -7,7 +7,6 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
-  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/registry/default/ui/dropdown-menu";
 
@@ -19,23 +18,22 @@ export const DropdownMenuCheckboxes = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">Open</Button>
+        <Button variant="outline">View</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-40">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
           <DropdownMenuCheckboxItem
             checked={showStatusBar ?? false}
             onCheckedChange={(checked) => setShowStatusBar(checked === true)}
           >
-            Status Bar
+            Status bar
           </DropdownMenuCheckboxItem>
           <DropdownMenuCheckboxItem
             checked={showActivityBar}
             disabled
             onCheckedChange={(checked) => setShowActivityBar(checked === true)}
           >
-            Activity Bar
+            Activity bar
           </DropdownMenuCheckboxItem>
           <DropdownMenuCheckboxItem
             checked={showPanel}

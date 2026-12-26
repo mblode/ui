@@ -51,9 +51,9 @@ const messages = [
 }[];
 
 const positions = [
-  { label: "start", value: "start" },
-  { label: "end", value: "end" },
-  { label: "last-anchor", value: "last-anchor" },
+  { label: "Start", value: "start" },
+  { label: "End", value: "end" },
+  { label: "Last question", value: "last-anchor" },
 ] satisfies {
   value: "start" | "end" | "last-anchor";
   label: string;
@@ -138,41 +138,36 @@ export default function MessageScrollerOpeningPosition() {
   const [position, setPosition] = React.useState<"start" | "end" | "last-anchor">("last-anchor");
 
   return (
-    <div className="relative flex flex-col gap-4">
-      <Card className="mx-auto h-140 w-full max-w-sm gap-0">
-        <CardHeader className="gap-1 border-b">
-          <CardTitle>Opening Position</CardTitle>
-          <CardDescription>Choose where a saved transcript opens.</CardDescription>
-        </CardHeader>
-        <CardContent className="flex-1 overflow-hidden p-0">
-          <MessageScrollerProvider>
-            <OpeningPositionScroller position={position} positionKey={positionKey} />
-          </MessageScrollerProvider>
-        </CardContent>
-        <CardFooter className="flex items-center justify-center border-t">
-          <Tabs
-            className="w-full"
-            onValueChange={(value) => {
-              if (value === "start" || value === "end" || value === "last-anchor") {
-                setPosition(value);
-                setPositionKey((key) => key + 1);
-              }
-            }}
-            value={position}
-          >
-            <TabsList className="w-full">
-              {positions.map((option) => (
-                <TabsTrigger key={option.value} value={option.value}>
-                  {option.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-        </CardFooter>
-      </Card>
-      <div className="mx-auto max-w-sm px-0.5 text-center text-muted-foreground text-xs">
-        Toggle the defaultScrollPosition to see where the transcript starts when you open the thread
-      </div>
-    </div>
+    <Card className="mx-auto h-140 w-full max-w-sm gap-0">
+      <CardHeader className="gap-1 border-b">
+        <CardTitle>Opening position</CardTitle>
+        <CardDescription>Choose where a saved transcript opens.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex-1 overflow-hidden p-0">
+        <MessageScrollerProvider>
+          <OpeningPositionScroller position={position} positionKey={positionKey} />
+        </MessageScrollerProvider>
+      </CardContent>
+      <CardFooter className="flex items-center justify-center border-t">
+        <Tabs
+          className="w-full"
+          onValueChange={(value) => {
+            if (value === "start" || value === "end" || value === "last-anchor") {
+              setPosition(value);
+              setPositionKey((key) => key + 1);
+            }
+          }}
+          value={position}
+        >
+          <TabsList className="w-full">
+            {positions.map((option) => (
+              <TabsTrigger key={option.value} value={option.value}>
+                {option.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      </CardFooter>
+    </Card>
   );
 }

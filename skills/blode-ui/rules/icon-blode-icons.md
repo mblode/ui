@@ -41,5 +41,6 @@ Use these icon rules:
 - Never use literal unicode or arrow glyphs (`→`, `↗`, `←`, `✓`, `×`) as icons; render the matching `blode-icons-react` component instead (e.g. `<ArrowRightIcon data-icon="inline-end" />`, not `→`)
 - Add `data-icon="inline-start"` or `data-icon="inline-end"` inside buttons
 - Do not add `size-*`, `w-*`, or `h-*` classes to icons inside Blode components
+- Pick an icon for what it means. No sparkles icon for AI features, and no icon that only fills a gap
 - Pass icon components as component objects, not string keys
 - If a downstream project explicitly uses another icon library, adapt there without changing Blode docs or repo examples

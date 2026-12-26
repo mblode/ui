@@ -5,10 +5,8 @@ export default function AlertDestructive() {
   return (
     <Alert className="max-w-md" variant="destructive">
       <AlertCircleIcon />
-      <AlertTitle>Payment failed</AlertTitle>
-      <AlertDescription>
-        Your payment could not be processed. Please check your payment method and try again.
-      </AlertDescription>
+      <AlertTitle>Invoice 1042 wasn’t sent</AlertTitle>
+      <AlertDescription>Add an email address for Northwind, then send it again.</AlertDescription>
     </Alert>
   );
 }

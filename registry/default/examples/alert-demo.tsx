@@ -6,17 +6,13 @@ export default function AlertDemo() {
     <div className="grid w-full max-w-md items-start gap-4">
       <Alert>
         <CheckCircle2Icon />
-        <AlertTitle>Payment successful</AlertTitle>
-        <AlertDescription>
-          Your payment of $29.99 has been processed. A receipt has been sent to your email address.
-        </AlertDescription>
+        <AlertTitle>Invoice 1042 paid</AlertTitle>
+        <AlertDescription>Northwind paid $4,200 by card.</AlertDescription>
       </Alert>
       <Alert>
         <CircleInfoIcon />
-        <AlertTitle>New feature available</AlertTitle>
-        <AlertDescription>
-          We’ve added dark mode support. You can enable it in your account settings.
-        </AlertDescription>
+        <AlertTitle>Your card expires in March</AlertTitle>
+        <AlertDescription>Add a new one to keep sending invoices.</AlertDescription>
       </Alert>
     </div>
   );

@@ -17,7 +17,7 @@ export default function AttachmentSizes() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>Default attachment</AttachmentTitle>
-          <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+          <AttachmentDescription>2.4 MB</AttachmentDescription>
         </AttachmentContent>
       </Attachment>
       <Attachment className="w-full" size="sm">
@@ -26,7 +26,7 @@ export default function AttachmentSizes() {
         </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>Small attachment</AttachmentTitle>
-          <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+          <AttachmentDescription>2.4 MB</AttachmentDescription>
         </AttachmentContent>
       </Attachment>
       <Attachment className="w-full" size="xs">
