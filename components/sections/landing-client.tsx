@@ -13,7 +13,7 @@ import { Faq } from "@/components/marketing/faq";
 import type { FaqItem } from "@/components/marketing/faq";
 import { CopyIcon, useCopyState } from "@/components/copy-state";
 import { ScrollablePre } from "@/components/scrollable-pre";
-import { Button } from "@/registry/default/ui/button";
+import { Button, buttonVariants } from "@/registry/default/ui/button";
 
 /*
  * The landing page is a server component. These are the few pieces that need
@@ -45,8 +45,8 @@ const PROMPT_ANNOUNCEMENT = {
 };
 
 /**
- * One way in: a prompt for a coding agent. The line underneath says what it is
- * for, and links the guide for anyone who would rather run the commands.
+ * A prompt for a coding agent, and the install guide for anyone who would
+ * rather run the commands.
  */
 export function HeroActions({ prompt }: { prompt: string }) {
   const { copy, state } = useCopyState();
@@ -55,43 +55,45 @@ export function HeroActions({ prompt }: { prompt: string }) {
 
   return (
     <div className="flex min-w-0 flex-col items-start gap-3">
-      <Button
-        data-state={state}
-        onClick={async () => {
-          const isCopied = await copy(prompt);
-          setHasFailed(!isCopied);
-          if (isCopied) {
-            trackInstallCommandCopied("hero:Agent prompt");
-          }
-        }}
-        size="lg"
-      >
-        <CopyIcon state={state} />
-        Copy prompt
-      </Button>
-      <p className="text-pretty text-muted-foreground text-sm">
-        {hasFailed
-          ? "Couldn’t copy. Select the prompt below and copy it by hand."
-          : "Paste it into your coding agent."}{" "}
+      <div className="flex flex-wrap gap-3">
+        <Button
+          data-state={state}
+          onClick={async () => {
+            const isCopied = await copy(prompt);
+            setHasFailed(!isCopied);
+            if (isCopied) {
+              trackInstallCommandCopied("hero:Agent prompt");
+            }
+          }}
+          size="lg"
+        >
+          <CopyIcon state={state} />
+          Copy prompt
+        </Button>
         {/* The guide is a doc, whose body hangs off `params` and so is not in the
             App Shell a plain prefetch pulls. Upgrading on hover carries the whole
             page. See the `dynamicOnHover` note in next.config.ts. */}
         <Link
-          className="rounded-sm text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={buttonVariants({ size: "lg", variant: "secondary" })}
           href="/docs/installation"
-          onClick={() => trackCtaClicked("hero", "Install guide")}
+          onClick={() => trackCtaClicked("hero", "Get started")}
           unstable_dynamicOnHover
         >
-          Install guide
+          Get started
         </Link>
-      </p>
+      </div>
       <output aria-live="polite" className="sr-only">
         {PROMPT_ANNOUNCEMENT[state]}
       </output>
       {hasFailed ? (
-        <ScrollablePre className="max-h-64 w-full select-all overflow-auto whitespace-pre-wrap rounded-xl border bg-code p-4 font-mono text-code-foreground text-xs leading-5 outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          {prompt}
-        </ScrollablePre>
+        <>
+          <p className="text-pretty text-muted-foreground text-sm">
+            Couldn’t copy. Select the prompt and copy it by hand.
+          </p>
+          <ScrollablePre className="max-h-64 w-full select-all overflow-auto whitespace-pre-wrap rounded-xl border bg-code p-4 font-mono text-code-foreground text-xs leading-5 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            {prompt}
+          </ScrollablePre>
+        </>
       ) : null}
     </div>
   );

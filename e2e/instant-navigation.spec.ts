@@ -20,7 +20,7 @@ test.describe("landing page (/ui)", () => {
         );
         await expect(page.locator("#pagination")).toBeVisible();
         await expect(
-          page.getByRole("link", { exact: true, name: "Install guide" }).first(),
+          page.getByRole("link", { exact: true, name: "Get started" }).first(),
         ).toBeVisible();
       },
       { baseURL },
@@ -38,7 +38,7 @@ test.describe("landing page (/ui)", () => {
 
   test("navigates to the install guide instantly from the hero", async ({ page }) => {
     await page.goto("/ui");
-    const guide = page.getByRole("link", { exact: true, name: "Install guide" }).first();
+    const guide = page.getByRole("link", { exact: true, name: "Get started" }).first();
     // A pointer reaches the link before it clicks, which is what upgrades the
     // prefetch from the App Shell to the full doc (`unstable_dynamicOnHover`).
     await guide.hover();
