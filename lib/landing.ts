@@ -12,11 +12,6 @@ export const hero = {
   title: "React components you own",
 } as const;
 
-export const installCommand = {
-  command: "npx shadcn@latest init https://blode.co/ui/r/ui.json",
-  label: "New project",
-} as const;
-
 /**
  * What the hero button copies: everything a coding agent needs to get from this
  * page to a working component, and nothing it would have to unlearn. Each line
@@ -107,7 +102,7 @@ ${agentPrompt}
 To run it by hand in a new project:
 
 \`\`\`bash
-${installCommand.command}
+npx shadcn@latest init https://blode.co/ui/r/ui.json
 \`\`\`
 
 [Install guide](${siteUrl}/docs/installation.md)

@@ -2,7 +2,7 @@
 
 import { ChevronDownIcon } from "blode-icons-react";
 
-import { CopyIcon, useCopyState } from "@/components/marketing/install-command";
+import { CopyIcon, useCopyState } from "@/components/copy-state";
 import { Button } from "@/registry/default/ui/button";
 import {
   DropdownMenu,

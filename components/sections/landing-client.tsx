@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import {
   observeSectionViews,
@@ -11,7 +11,7 @@ import {
 } from "@/analytics";
 import { Faq } from "@/components/marketing/faq";
 import type { FaqItem } from "@/components/marketing/faq";
-import { CopyIcon, InstallCommand, useCopyState } from "@/components/marketing/install-command";
+import { CopyIcon, useCopyState } from "@/components/copy-state";
 import { ScrollablePre } from "@/components/scrollable-pre";
 import { Button } from "@/registry/default/ui/button";
 
@@ -38,44 +38,41 @@ export function SectionViews({ ids }: { ids: string[] }) {
   return null;
 }
 
-const PROMPT_STATUS = {
+const PROMPT_ANNOUNCEMENT = {
   copied: "Prompt copied. Paste it into your coding agent.",
-  error: "Couldn’t copy. Select the prompt below and copy it by hand.",
-  idle: "Paste the prompt into your coding agent, or run the command yourself.",
+  error: "Couldn’t copy. The prompt is on the page to select.",
+  idle: "",
 };
 
 /**
- * Two ways in, for the two people who arrive: a prompt for a coding agent, and
- * the command it would run. The line underneath says what each is for, then
- * what to do next once the prompt is on the clipboard.
+ * One way in: a prompt for a coding agent. The line underneath says what it is
+ * for, and links the guide for anyone who would rather run the commands.
  */
-export function HeroActions({ command, prompt }: { command: string; prompt: string }) {
+export function HeroActions({ prompt }: { prompt: string }) {
   const { copy, state } = useCopyState();
+  // Outlasts the icon, which resets: selecting by hand takes longer than that.
+  const [hasFailed, setHasFailed] = useState(false);
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Button
-          className="self-start sm:self-auto"
-          data-state={state}
-          onClick={async () => {
-            if (await copy(prompt)) {
-              trackInstallCommandCopied("hero:Agent prompt");
-            }
-          }}
-          size="lg"
-        >
-          <CopyIcon state={state} />
-          Copy prompt
-        </Button>
-        <InstallCommand
-          className="sm:flex-1"
-          command={command}
-          onCopy={() => trackInstallCommandCopied("hero:New project")}
-        />
-      </div>
+    <div className="flex min-w-0 flex-col items-start gap-3">
+      <Button
+        data-state={state}
+        onClick={async () => {
+          const isCopied = await copy(prompt);
+          setHasFailed(!isCopied);
+          if (isCopied) {
+            trackInstallCommandCopied("hero:Agent prompt");
+          }
+        }}
+        size="lg"
+      >
+        <CopyIcon state={state} />
+        Copy prompt
+      </Button>
       <p className="text-pretty text-muted-foreground text-sm">
-        <output aria-live="polite">{PROMPT_STATUS[state]}</output>{" "}
+        {hasFailed
+          ? "Couldn’t copy. Select the prompt below and copy it by hand."
+          : "Paste it into your coding agent."}{" "}
         {/* The guide is a doc, whose body hangs off `params` and so is not in the
             App Shell a plain prefetch pulls. Upgrading on hover carries the whole
             page. See the `dynamicOnHover` note in next.config.ts. */}
@@ -88,8 +85,11 @@ export function HeroActions({ command, prompt }: { command: string; prompt: stri
           Install guide
         </Link>
       </p>
-      {state === "error" ? (
-        <ScrollablePre className="max-h-64 select-all overflow-auto whitespace-pre-wrap rounded-xl border bg-code p-4 font-mono text-code-foreground text-xs leading-5 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <output aria-live="polite" className="sr-only">
+        {PROMPT_ANNOUNCEMENT[state]}
+      </output>
+      {hasFailed ? (
+        <ScrollablePre className="max-h-64 w-full select-all overflow-auto whitespace-pre-wrap rounded-xl border bg-code p-4 font-mono text-code-foreground text-xs leading-5 outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {prompt}
         </ScrollablePre>
       ) : null}
