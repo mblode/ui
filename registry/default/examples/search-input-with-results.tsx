@@ -14,10 +14,10 @@ import { Item, ItemContent, ItemDescription, ItemTitle } from "@/registry/defaul
 import { SearchInput } from "@/registry/default/ui/search-input";
 
 const TEAMMATES = [
-  { email: "ada@example.com", id: "ada", name: "Ada Whitfield", role: "Design" },
-  { email: "bo@example.com", id: "bo", name: "Bo Nakamura", role: "Engineering" },
-  { email: "cleo@example.com", id: "cleo", name: "Cleo Marsh", role: "Writing" },
-  { email: "dev@example.com", id: "dev", name: "Dev Anand", role: "Operations" },
+  { id: "ada", name: "Ada Whitfield", role: "Design" },
+  { id: "bo", name: "Bo Nakamura", role: "Engineering" },
+  { id: "cleo", name: "Cleo Marsh", role: "Writing" },
+  { id: "dev", name: "Dev Anand", role: "Operations" },
 ];
 
 export const SearchInputWithResults = () => {
@@ -47,9 +47,7 @@ export const SearchInputWithResults = () => {
               <Item>
                 <ItemContent>
                   <ItemTitle>{teammate.name}</ItemTitle>
-                  <ItemDescription>
-                    {teammate.role} · {teammate.email}
-                  </ItemDescription>
+                  <ItemDescription>{teammate.role}</ItemDescription>
                 </ItemContent>
               </Item>
             </li>

@@ -10,12 +10,10 @@ import {
 export const CheckboxDescription = () => (
   <FieldGroup className="mx-auto w-72">
     <Field orientation="horizontal">
-      <Checkbox defaultChecked id="terms-checkbox-desc" name="terms-checkbox-desc" />
+      <Checkbox defaultChecked id="attach-pdf" name="attach-pdf" />
       <FieldContent>
-        <FieldLabel htmlFor="terms-checkbox-desc">Accept terms and conditions</FieldLabel>
-        <FieldDescription>
-          By clicking this checkbox, you agree to the terms and conditions.
-        </FieldDescription>
+        <FieldLabel htmlFor="attach-pdf">Attach a PDF</FieldLabel>
+        <FieldDescription>Clients can read it without opening the link.</FieldDescription>
       </FieldContent>
     </Field>
   </FieldGroup>

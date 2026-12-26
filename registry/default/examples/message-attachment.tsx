@@ -50,7 +50,7 @@ export default function MessageAttachmentDemo() {
             </AttachmentMedia>
             <AttachmentContent>
               <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-              <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
+              <AttachmentDescription>2.4 MB</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
               <AttachmentAction

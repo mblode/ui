@@ -89,7 +89,8 @@ export function TableOfContents({ toc, className }: TocProps) {
       </p>
       {flatItems.map((item) => (
         <a
-          className="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground data-[depth=3]:pl-4 data-[depth=4]:pl-6 data-[active=true]:font-medium data-[active=true]:text-foreground"
+          className="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground data-[depth=3]:pl-4 data-[depth=4]:pl-6 data-[active=true]:text-foreground"
+          aria-current={item.url === `#${activeHeading}` ? "location" : undefined}
           data-active={item.url === `#${activeHeading}`}
           data-depth={item.depth}
           href={item.url}

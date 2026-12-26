@@ -9,7 +9,6 @@ import {
   Card,
   CardAction,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -139,10 +138,7 @@ export default function MessageScrollerGroupChat() {
     <div className="relative flex flex-col gap-4">
       <Card className="mx-auto h-140 w-full max-w-sm gap-0">
         <CardHeader className="gap-1 border-b">
-          <CardTitle>Group Chat</CardTitle>
-          <CardDescription>
-            A group chat with several participants and an assistant. The Marker is marked as a turn.
-          </CardDescription>
+          <CardTitle>Group chat</CardTitle>
           <CardAction>
             <Tooltip>
               <TooltipTrigger

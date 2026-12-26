@@ -21,14 +21,14 @@ interface Item {
 }
 
 const items: Item[] = [
-  { icon: FileTextIcon, meta: "PDF · 1.4 MB", name: "briefing-notes.pdf" },
+  { icon: FileTextIcon, meta: "1.4 MB", name: "briefing-notes.pdf" },
   {
-    meta: "PNG · 820 KB",
+    meta: "820 KB",
     name: "workspace.png",
     src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80",
   },
-  { icon: TableIcon, meta: "CSV · 18 KB", name: "customers.csv" },
-  { icon: CodeIcon, meta: "TSX · 12 KB", name: "renderer.tsx" },
+  { icon: TableIcon, meta: "18 KB", name: "customers.csv" },
+  { icon: CodeIcon, meta: "12 KB", name: "renderer.tsx" },
 ];
 
 export default function AttachmentGroupDemo() {

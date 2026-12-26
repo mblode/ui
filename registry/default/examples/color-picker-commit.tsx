@@ -17,9 +17,12 @@ export const ColorPickerCommit = () => {
         onValueCommit={setSaved}
         value={color}
       />
-      <p className="tabular-figures text-muted-foreground text-sm">
-        Previewing {color} · saved {saved}
-      </p>
+      <dl className="grid grid-cols-[auto_auto] gap-x-3 gap-y-1 text-sm">
+        <dt className="text-muted-foreground">Preview</dt>
+        <dd className="tabular-figures">{color}</dd>
+        <dt className="text-muted-foreground">Saved</dt>
+        <dd className="tabular-figures">{saved}</dd>
+      </dl>
     </div>
   );
 };

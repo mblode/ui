@@ -406,6 +406,20 @@ Use the `tabular-figures` utility wherever figures align in a column (counters, 
 
 Reach for it on timestamps, counters, badge counts, meter readouts, and any table column of numbers.
 
+## Writing
+
+Words are the busiest thing on most screens. Delete every one a person can act without, then make what is left literal.
+
+- **State each fact once per page.** A heading, its description, and the first line of the body are often the same sentence three times.
+- **A label is enough for most fields.** Add a `FieldDescription` only for a consequence the label cannot carry, such as “Printed at the top of every invoice”. Never restate the label or the control: “Select a picture to upload” under a file input says nothing.
+- **A title is enough for most dialogs and cards.** The description is optional, and earns its place the same way.
+- **Buttons name the action and its object.** “Send invoice”, “Rename project”. Never “Submit”, “OK”, or a bare “Open”.
+- **Use the customer's word, and one word per concept.** An invoice is an invoice in the menu, the toast, and the empty state. Prop names, enum values, and error codes stay in the code.
+- **Write plain statements.** No slogans, no cute headings, and no “X, not Y”.
+- **Do not decorate text.** No eyebrow labels, no all caps, no “01” and “02”.
+- **Do not join facts with a dot or a pipe.** Use a second line, a column, or a gap. Often one of the facts can go: a file called `brief.pdf` does not need “PDF · 1.4 MB”.
+- **Put useful but secondary explanation in a tooltip**, unless someone needs it to finish the task.
+
 ## Layout and rhythm
 
 Layout follows an 8px rhythm with 4px micro-adjustments. Structure comes from spacing first, then tone, then borders.
@@ -427,7 +441,19 @@ Rhythm covers the gaps between things. This covers their arrangement.
 - **One focal object per screen region.** Give it the width, weight, or contrast the others do not get. If everything is the same size, the reader has to do the ranking that the layout should have done.
 - **Density is a decision, not a default.** Dashboards and tables earn tight spacing. Reading surfaces, empty states, and onboarding earn air. Do not apply one density everywhere and call it consistency.
 - **Align to something.** Every element sits on a shared edge, baseline, or grid line. An element that lines up with nothing is the fastest way to make a careful system look careless.
+- **Put each control beside the thing it changes.** Give sibling controls the same height, and let a toolbar wrap before it scrolls: an action past the edge does not exist.
+- **Keep the main content above the fold on a 14-inch laptop.** Check narrow widths separately.
 - **Let the page end.** Close on the action or the resolution, not on a ledger, a caveat, or whitespace that reads as a loading failure.
+
+## Behaviour
+
+- **Nothing moves unless the person moved it.** Reserve space for loading, hover, and selected states. Mark a selection with fill or colour, never with font weight, which reflows the label.
+- **One skeleton, shaped like the result.** Do not chain skeletons, and do not flash an empty state while data loads.
+- **Hide a section that does not apply.** Show an empty state only where the person can add what is missing, with the button that adds it.
+- **Make the whole row the target** when a row opens something, and show that it opens before anyone hovers.
+- **Summary first.** Cap a long list and offer “Show more”.
+- **Keep tabs, filters, and settings in the URL**, so a view survives a reload and can be shared. Leave defaults out of it.
+- **Do not open a dialog from a dialog.** Add a step inside the first one, or use a page. The exception is a short confirmation before work is lost.
 
 ## Shape
 
@@ -570,6 +596,8 @@ import { SearchIcon } from "blode-icons-react";
 - Outside components, `<SearchIcon size={24} />` is fine.
 - Icons inherit `currentColor`. Recolour through the surrounding `text-*` token.
 - One icon library per project.
+- Pick an icon for what it means. No sparkles for AI, and no icon that only fills a gap.
+- Show a brand, dependency, or integration as its logo when the logo is recognisable, with the name as its accessible label.
 
 ## Dark mode
 
@@ -613,7 +641,9 @@ These are the defaults that creep in when a screen is assembled rather than desi
 - Tiny muted prose used to make dense content fit.
 - Arbitrary font sizes or numeric weights outside the type scale.
 - Raw Tailwind colours where a semantic token exists.
-- A badge or pill around ordinary metadata.
+- A badge or pill around ordinary metadata, or around the default state. A badge marks the exception.
+- A coloured left border as an accent.
+- Counts, timestamps, and share bars nobody can act on.
 - Repeated metric boxes where one composed relationship would read faster.
 - Glassmorphism, neon gradients, glows, textures, and oversized shadows.
 - Mixed icon packs, mixed sans families, or mixed corner philosophies in one view.
@@ -625,7 +655,7 @@ These are the defaults that creep in when a screen is assembled rather than desi
 The exit gate. If any answer is no, the screen is not finished.
 
 - Squint until the text blurs. Does one thing still dominate, and is the reading path obvious?
-- Can any surface, border, icon, label, or divider be deleted without losing meaning or affordance?
+- Can any surface, border, icon, label, sentence, or divider be deleted without losing meaning or affordance? Delete it, then ask again.
 - Does every colour that is not neutral carry meaning, with a non-colour cue beside it?
 - Do hover, focus, pressed, disabled, loading, empty, and error all exist where the control can reach them?
 - Do controls hold their dimensions when the label, count, or loading text changes?

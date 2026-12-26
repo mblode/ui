@@ -9,7 +9,7 @@ import {
 export const MeterDemo = () => (
   <Meter className="w-full max-w-sm" value={24}>
     <div className="flex items-center justify-between gap-2">
-      <MeterLabel>Storage Used</MeterLabel>
+      <MeterLabel>Storage used</MeterLabel>
       <MeterValue />
     </div>
     <MeterTrack>

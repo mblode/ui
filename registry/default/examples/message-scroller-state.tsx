@@ -1,13 +1,7 @@
 "use client";
 
 import { Bubble, BubbleContent } from "@/registry/default/ui/bubble";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/registry/default/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/registry/default/ui/card";
 import { Message, MessageContent } from "@/registry/default/ui/message";
 import {
   MessageScroller,
@@ -60,8 +54,7 @@ export default function MessageScrollerState() {
   return (
     <Card className="mx-auto h-112 w-full max-w-md gap-0">
       <CardHeader className="border-b">
-        <CardTitle>Scroll State</CardTitle>
-        <CardDescription>Read scroll state in JavaScript with the state hook.</CardDescription>
+        <CardTitle>Scroll state</CardTitle>
       </CardHeader>
       <CardContent className="min-h-0 flex-1 p-0">
         <MessageScrollerProvider defaultScrollPosition="start">

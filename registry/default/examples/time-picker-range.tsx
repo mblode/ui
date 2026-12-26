@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 
-import { Field, FieldDescription, FieldLabel } from "@/registry/default/ui/field";
+import { Field, FieldLabel } from "@/registry/default/ui/field";
 import { TimePicker } from "@/registry/default/ui/time-picker";
 
 const STEP = 30;
@@ -51,7 +51,6 @@ export const TimePickerRange = () => {
           value={end}
         />
       </div>
-      <FieldDescription>Moving the start time pushes the end time along with it.</FieldDescription>
     </Field>
   );
 };

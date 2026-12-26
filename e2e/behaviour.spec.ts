@@ -121,3 +121,30 @@ test("docs: a page answers with Markdown at its .md address", async ({ request }
   const missing = await request.get("/ui/docs/not-a-page.md");
   expect(missing.status()).toBe(404);
 });
+
+test("theme visualiser: a theme lives in the URL and survives a reload", async ({ page }) => {
+  await page.goto("/ui/theme-visualizer");
+  const colour = page.getByRole("combobox", { name: "Colour" });
+
+  await untilInteractive(async () => {
+    await colour.click({ timeout: 1000 });
+    await expect(page.getByRole("option", { name: "Emerald" })).toBeVisible({ timeout: 500 });
+  });
+  await page.getByRole("option", { name: "Emerald" }).click();
+  await expect(page).toHaveURL(/\?color=emerald$/u);
+
+  await page.reload();
+  await expect(colour).toHaveText("Emerald");
+});
+
+test("theme visualiser: the contrast check measures every pair", async ({ page }) => {
+  await page.goto("/ui/theme-visualizer?color=emerald");
+  const dialog = page.getByRole("dialog", { name: "Contrast" });
+
+  await untilInteractive(async () => {
+    await page.getByRole("button", { name: "Check contrast" }).click({ timeout: 1000 });
+    await expect(dialog).toBeVisible({ timeout: 500 });
+  });
+  await expect(dialog.getByRole("row", { name: /^Primary/u })).toContainText(/\d\.\d:1/u);
+  await expect(dialog.getByRole("cell", { name: "—" })).toHaveCount(0);
+});

@@ -54,6 +54,7 @@ Node 22.12 or later (vitest and oxlint's floor; Next 16 alone needs 20.9); verif
 - The registry build publishes only the types listed in `registry/item-types.ts`.
 - **Write Blode dependencies as `@blode/<item>`.** A bare name in `registryDependencies` resolves to shadcn's registry, so the consumer gets shadcn's button. Demos are not published and use bare names.
 - **Use `render`, not `asChild`, inside registry components, and accept `render` on every part that takes `asChild`.** The CLI rewrites `asChild` JSX to `render` when it installs into a Base UI project, so a part without `render` works here and fails to compile there.
+- A demo's code panel can show old source after you edit the demo, because content-collections caches the compiled MDX. Delete `.content-collections/cache` and rebuild. A fresh checkout is not affected.
 - `npm run check:registry-deps` fails on bare Blode names, unknown items, missing files, wrong folder types, undeclared imports and relative imports, and `build:registry` stops on an item it cannot read.
 - `registry:base` items can ship without source files.
 - Dark mode uses a custom variant, `@custom-variant dark (&:is(.dark *));` in `styles/globals.css`, not Tailwind's built-in dark mode.
@@ -91,8 +92,9 @@ Verified with fontTools and measured contrast; do not undo them without re-measu
 - **Do not add `--drawer-swipe-movement` to the drawer.** Base UI already writes an inline transform while dragging; a second one doubles the distance.
 - **Press feedback has no ease-in.** Pair a pressed scale with `active:duration-0`, or the control answers a frame late and feels soft. Use `IconSwap` for an icon that changes with state, never a conditional render.
 - **`CollapsibleContent` puts `className` on an inner wrapper.** The panel animates its height, and padding or a border on the panel itself would make it jump at zero.
+- **Selection never changes font weight.** It reflows the label. Use fill or colour, as `SidebarMenuButton` and the table of contents do.
 - **Every component doc sits in one group** in `config/component-categories.ts`, which the catalogue page reads. A test fails when a new doc is missing.
-- **Demos share one world**: a small studio billing clients (Northwind, Lumen Labs, Fern & Co, Halyard; Ada Whitfield, Bo Nakamura, Cleo Marsh, Dev Anand, Esme Kowalski). Show a real task, name the object in every action, and draw people as initials rather than linking a real person's photo. Rendered copy uses ’ “ ” and …, not their keyboard stand-ins.
+- **Demos share one world**: a small studio billing clients (Northwind, Lumen Labs, Fern & Co, Halyard; Ada Whitfield, Bo Nakamura, Cleo Marsh, Dev Anand, Esme Kowalski). Show a real task, name the object in every action, add a description only when it says something the label or title does not, and draw people as initials rather than linking a real person's photo. Rendered copy uses ’ “ ” and …, not their keyboard stand-ins.
 - **Focus rings are `ring-2 ring-ring` at full strength**, with an offset where the control sits on the page. At half opacity the ring measured 1.54:1 against white and WCAG asks for 3:1; solid it measures 4.73:1 in light and 4.18:1 in dark. Text fields are the exception: their border turns `ring` and the halo is decoration.
 - **Every floating layer is `z-50`.** Portals stack in the order they open, so a menu inside a dialog lands on top by itself. A higher number on one layer breaks that.
 - **Motion's own animations ignore the global reduced-motion rule.** It reaches CSS only. Gate a repeating `motion` animation on `useReducedMotion()`.

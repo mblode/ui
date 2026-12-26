@@ -23,8 +23,8 @@ Blode UI is opinionated about taste. Prefer semantic tokens, built-in variants, 
 ```tsx
 <Card className="max-w-md">
   <CardContent className="flex items-center justify-between gap-3">
-    <Badge variant="secondary">+24%</Badge>
-    <Button variant="outline">View details</Button>
+    <span className="tabular-figures text-success">+24%</span>
+    <Button variant="outline">View revenue</Button>
   </CardContent>
 </Card>
 ```
@@ -35,6 +35,8 @@ Keep these defaults:
 - Prefer built-in variants before adding custom classes
 - Use `className` for layout, spacing, and sizing, not for overriding core colour or typography
 - Use `gap-*` instead of `space-*`
+- Use `Badge` for an exception someone must notice, never for the default state or plain metadata
+- Do not nest borders, and do not use a coloured left border as an accent
 - Use `size-*` when width and height match
 - Use `cn()` for conditional classes
 - Do not add manual `dark:` colour overrides or arbitrary `z-index` values to overlay components

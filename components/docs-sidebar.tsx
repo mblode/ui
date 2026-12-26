@@ -102,12 +102,6 @@ export function DocsSidebar({
                         >
                           <span className="absolute inset-0 flex w-(--sidebar-menu-width) bg-transparent" />
                           {item.title}
-                          {item.label && (
-                            <span
-                              className="flex size-2 rounded-full bg-blue-500"
-                              title={item.label}
-                            />
-                          )}
                         </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>

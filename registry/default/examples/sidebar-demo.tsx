@@ -20,7 +20,6 @@ import {
   PlusIcon,
   SendIcon,
   Settings2Icon,
-  SparklesIcon,
   TerminalIcon,
   Trash2Icon,
 } from "blode-icons-react";
@@ -427,13 +426,6 @@ const NavUser = ({
                     </div>
                   </div>
                 </DropdownMenuLabel>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  <SparklesIcon />
-                  Upgrade to Pro
-                </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
