@@ -1,42 +1,14 @@
 ---
 title: Textarea
-description: Displays a form textarea or a component that looks like a textarea.
+description: A text field for more than one line.
 component: true
 ---
 
-<ComponentPreview name="textarea-demo" description="Feedback on a file." />
+<ComponentPreview name="textarea-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/textarea.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="textarea" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="textarea" />
 
 ## Usage
 
@@ -45,31 +17,23 @@ import { Textarea } from "@/components/ui/textarea";
 ```
 
 ```tsx
-<Textarea />
+<Textarea aria-label="Notes" placeholder="Anything the client should know" />
 ```
 
 ## Examples
 
-### Default
-
-<ComponentPreview name="textarea-demo" description="Feedback on a file." />
-
 ### Disabled
 
-<ComponentPreview name="textarea-disabled" description="A disabled textarea" />
+<ComponentPreview name="textarea-disabled" />
 
-### With Label
+### With a label
 
-<ComponentPreview
-  name="textarea-with-label"
-  className="[&_div.grid]:w-full"
-  description="A textarea with a label"
-/>
+<ComponentPreview name="textarea-with-label" className="[&_div.grid]:w-full" />
 
-### With Text
+### With help text
 
-<ComponentPreview name="textarea-with-text" description="A textarea with text" />
+<ComponentPreview name="textarea-with-text" />
 
-### With Button
+### With a button
 
-<ComponentPreview name="textarea-with-button" description="A textarea with a button" />
+<ComponentPreview name="textarea-with-button" />

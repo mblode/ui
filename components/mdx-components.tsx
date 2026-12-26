@@ -1,8 +1,6 @@
-// @ts-nocheck
 "use client";
 
 import { useMDXComponent } from "@content-collections/mdx/react";
-import Image from "next/image";
 import Link from "next/link";
 import type * as React from "react";
 import type { NpmCommands } from "types/unist";
@@ -10,63 +8,41 @@ import { Callout } from "@/components/callout";
 import { CodeBlockCommand } from "@/components/code-block-command";
 import { CodeBlockWrapper } from "@/components/code-block-wrapper";
 import { CodeTabs } from "@/components/code-tabs";
-import { ComponentExample } from "@/components/component-example";
 import { ComponentPreview } from "@/components/component-preview";
-import { ComponentSource } from "@/components/component-source";
 import { ComponentsList } from "@/components/components-list";
 import { CopyButton } from "@/components/copy-button";
-import { FontWeightSlider } from "@/components/font-weight-slider";
-import { useConfig } from "@/hooks/use-config";
 import { ScrollablePre } from "@/components/scrollable-pre";
 import { cn } from "@/lib/utils";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/registry/default/ui/accordion";
-import { Alert, AlertDescription, AlertTitle } from "@/registry/default/ui/alert";
-import { AspectRatio } from "@/registry/default/ui/aspect-ratio";
-import { Button } from "@/registry/default/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/default/ui/tabs";
-import type { Style } from "@/registry/registry-styles";
+import { useOverflow } from "@/registry/default/hooks/use-overflow";
+import { TabsContent, TabsList, TabsTrigger } from "@/registry/default/ui/tabs";
+
+const LINK_CLASS = "font-medium underline underline-offset-4";
+
+/** Takes a tab stop while the table is wider than the page. */
+const ScrollableTable = ({ className, ...props }: React.ComponentProps<"table">) => {
+  const { isOverflowing, ref } = useOverflow<HTMLDivElement>();
+
+  return (
+    <div
+      className="my-6 w-full overflow-x-auto rounded-xl border outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      ref={ref}
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scroll container needs a tab stop to scroll by keyboard
+      tabIndex={isOverflowing ? 0 : undefined}
+    >
+      <table
+        className={cn("w-full text-sm [&_tbody_tr:last-child]:border-b-0", className)}
+        {...props}
+      />
+    </div>
+  );
+};
 
 const components = {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  Alert,
-  AlertDescription,
-  AlertTitle,
-  AspectRatio,
-  Button,
   Callout,
   CodeBlockWrapper,
   CodeTabs,
-  ComponentExample,
   ComponentPreview,
-  ComponentSource,
   ComponentsList,
-  FontWeightSlider,
-  Image,
-  Link: ({ className, ...props }: React.ComponentProps<typeof Link>) => (
-    <Link
-      unstable_dynamicOnHover
-      className={cn("font-medium underline underline-offset-4", className)}
-      {...props}
-    />
-  ),
-  LinkedCard: ({ className, ...props }: React.ComponentProps<typeof Link>) => (
-    <Link
-      unstable_dynamicOnHover
-      className={cn(
-        "flex w-full flex-col items-center rounded-xl bg-surface p-6 text-surface-foreground transition-colors hover:bg-surface/80 sm:p-10",
-        className,
-      )}
-      {...props}
-    />
-  ),
   Step: ({ className, children, ...props }: React.ComponentProps<"h3">) => (
     <h3
       className={cn(
@@ -87,20 +63,11 @@ const components = {
       {...props}
     />
   ),
-  Tabs: ({ className, ...props }: React.ComponentProps<typeof Tabs>) => (
-    <Tabs className={cn("relative mt-6 w-full", className)} {...props} />
-  ),
-  TabsContent: ({ className, ...props }: React.ComponentProps<typeof TabsContent>) => (
-    <TabsContent className={cn(className)} {...props} />
-  ),
-  TabsList: ({ className, ...props }: React.ComponentProps<typeof TabsList>) => (
-    <TabsList className={cn(className)} {...props} />
-  ),
-  TabsTrigger: ({ className, ...props }: React.ComponentProps<typeof TabsTrigger>) => (
-    <TabsTrigger className={cn(className)} {...props} />
-  ),
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   a: ({ className, children, href, ...props }: React.ComponentProps<"a">) => {
-    const linkClassName = cn("font-medium underline underline-offset-4", className);
+    const linkClassName = cn(LINK_CLASS, className);
 
     // Root-relative hrefs need the basePath, which next/link applies for us.
     if (href?.startsWith("/") && !href.startsWith("//")) {
@@ -216,23 +183,6 @@ const components = {
   hr: ({ ...props }: React.HTMLAttributes<HTMLHRElement>) => (
     <hr className="my-4 md:my-8" {...props} />
   ),
-  img: ({
-    className,
-    alt,
-    src,
-    width,
-    height,
-    ...props
-  }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <Image
-      alt={alt ?? ""}
-      className={cn("rounded-md", className)}
-      height={typeof height === "number" ? height : Number(height) || 630}
-      src={src ?? ""}
-      width={typeof width === "number" ? width : Number(width) || 1200}
-      {...props}
-    />
-  ),
   li: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <li className={cn("mt-2", className)} {...props} />
   ),
@@ -253,18 +203,11 @@ const components = {
     __pnpmCommand__,
     __bunCommand__,
     __withMeta__,
-    __src__,
-    __event__,
-    __style__,
     children,
     ...props
   }: React.HTMLAttributes<HTMLPreElement> & {
-    __style__?: Style["name"];
     __rawString__?: string;
     __withMeta__?: boolean;
-    __src__?: string;
-    /** Set by the rehype pipeline (content-collections.ts) when a code block names a tracked event; not currently read here, only stripped from the DOM spread. */
-    __event__?: string;
   } & NpmCommands) => {
     const isNpmCommand = __npmCommand__ && __yarnCommand__ && __pnpmCommand__ && __bunCommand__;
 
@@ -282,12 +225,12 @@ const components = {
     return (
       <ScrollablePre
         className={cn(
-          "no-scrollbar min-w-0 overflow-x-auto overflow-y-auto overscroll-y-auto overscroll-x-contain px-4 py-3.5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset has-[[data-slot=tabs]]:p-0 has-[[data-highlighted-line]]:px-0 has-[[data-line-numbers]]:px-0",
+          "no-scrollbar min-w-0 overflow-x-auto overflow-y-auto overscroll-y-auto overscroll-x-contain py-3.5 pr-12 pl-4 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset has-[[data-slot=tabs]]:p-0 has-[[data-highlighted-line]]:pl-0 has-[[data-line-numbers]]:pl-0",
           className,
         )}
         {...props}
       >
-        {__rawString__ && <CopyButton src={__src__} value={__rawString__} />}
+        {__rawString__ && <CopyButton value={__rawString__} />}
         {children}
       </ScrollablePre>
     );
@@ -295,21 +238,11 @@ const components = {
   strong: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <strong className={cn("font-medium", className)} {...props} />
   ),
-  table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
-    <div className="no-scrollbar my-6 w-full overflow-y-auto rounded-xl border">
-      <table
-        className={cn(
-          "relative w-full overflow-hidden border-none text-sm [&_tbody_tr:last-child]:border-b-0",
-          className,
-        )}
-        {...props}
-      />
-    </div>
-  ),
+  table: ScrollableTable,
   td: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <td
       className={cn(
-        "whitespace-nowrap px-4 py-2 text-left [&[align=center]]:text-center [&[align=right]]:text-right",
+        "px-4 py-2 text-left align-top leading-relaxed first:whitespace-nowrap last:min-w-56 [&[align=center]]:text-center [&[align=right]]:text-right",
         className,
       )}
       {...props}
@@ -318,7 +251,7 @@ const components = {
   th: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <th
       className={cn(
-        "px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
+        "whitespace-nowrap px-4 py-2 text-left font-medium [&[align=center]]:text-center [&[align=right]]:text-right",
         className,
       )}
       {...props}
@@ -337,10 +270,7 @@ interface MdxProps {
 }
 
 export function Mdx({ code }: MdxProps) {
-  const [config] = useConfig();
-  const Component = useMDXComponent(code, {
-    style: config.style,
-  });
+  const Component = useMDXComponent(code);
 
   return (
     <div className="mdx">

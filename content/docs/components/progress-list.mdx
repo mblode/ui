@@ -4,42 +4,11 @@ description: Show completed, active (spinning), and pending steps in a vertical 
 component: true
 ---
 
-<ComponentPreview
-  name="progress-list-demo"
-  description="A step list with a spinning current item."
-/>
+<ComponentPreview name="progress-list-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/progress-list.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="progress-list" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="progress-list" />
 
 ## Usage
 
@@ -49,8 +18,8 @@ import { ProgressItem, ProgressList } from "@/components/ui/progress-list";
 
 ```tsx
 <ProgressList>
-  <ProgressItem completed title="Account setup" />
-  <ProgressItem state="current" title="Invite team members" />
-  <ProgressItem completed={false} title="Publish project" />
+  <ProgressItem completed title="Contract signed" />
+  <ProgressItem state="current" title="Waiting for the deposit" />
+  <ProgressItem title="Kick-off call" />
 </ProgressList>
 ```

@@ -1,51 +1,16 @@
 ---
 title: Tabs
-description: A set of layered sections of content, known as tab panels, that are displayed one at a time.
+description: Switches between views in the same place, one at a time.
 component: true
 links:
   doc: https://base-ui.com/react/components/tabs
-  api: https://base-ui.com/react/components/tabs
 ---
 
 <ComponentPreview name="tabs-demo" previewClassName="h-96" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/tabs.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="tabs" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="tabs" />
 
 ## Usage
 
@@ -54,12 +19,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 ```
 
 ```tsx
-<Tabs defaultValue="account" className="w-[400px]">
+<Tabs defaultValue="invoices">
   <TabsList>
-    <TabsTrigger value="account">Account</TabsTrigger>
-    <TabsTrigger value="password">Password</TabsTrigger>
+    <TabsTrigger value="invoices">Invoices</TabsTrigger>
+    <TabsTrigger value="projects">Projects</TabsTrigger>
   </TabsList>
-  <TabsContent value="account">Make changes to your account here.</TabsContent>
-  <TabsContent value="password">Change your password here.</TabsContent>
+  <TabsContent value="invoices">…</TabsContent>
+  <TabsContent value="projects">…</TabsContent>
 </Tabs>
 ```

@@ -1,78 +1,33 @@
 ---
 title: Date Picker
-description: A date picker component with range and presets.
+description: A field that opens a calendar, for one date or a range.
 component: true
 ---
 
-<ComponentPreview name="date-picker-demo" description="A date picker in a popover" />
+<ComponentPreview name="date-picker-demo" />
 
 ## Installation
 
-The Date Picker is built using a composition of the `<Popover />` and the `<Calendar />` components.
+There is no date picker to install. It is a [Calendar](/docs/components/calendar) inside a [Popover](/docs/components/popover), so you decide what the field shows.
 
-See installation instructions for the [Popover](/docs/components/popover#installation) and the [Calendar](/docs/components/calendar#installation) components.
-
-## Usage
-
-```tsx
-"use client";
-
-import React from "react";
-import { format } from "date-fns";
-import { Calendar1Icon } from "blode-icons-react";
-
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-
-export function DatePickerDemo() {
-  const [date, setDate] = React.useState<Date>();
-
-  return (
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          size="input"
-          variant="input"
-          className={cn(
-            "w-[280px] justify-start text-left",
-            !date && "text-placeholder-foreground",
-          )}
-        >
-          <Calendar1Icon className="mr-2 h-4 w-4" />
-          {date ? format(date, "PPP") : <span>Pick a date</span>}
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-auto p-0">
-        <Calendar mode="single" selected={date} onSelect={setDate} initialFocus />
-      </PopoverContent>
-    </Popover>
-  );
-}
+```bash
+npx shadcn@latest add @blode/calendar @blode/popover @blode/button
 ```
 
-See the [React DayPicker](https://react-day-picker.js.org) documentation for more information.
+Copy the code under the demo above, or one of these.
 
 ## Examples
 
-### Date Picker
+### Date range
 
-<ComponentPreview name="date-picker-demo" description="A date picker in a popover" />
+<ComponentPreview name="date-picker-with-range" />
 
-### Date Range Picker
+### With presets
 
-<ComponentPreview name="date-picker-with-range" description="A date range picker" />
-
-### With Presets
-
-<ComponentPreview name="date-picker-with-presets" description="A date picker with presets" />
+<ComponentPreview name="date-picker-with-presets" />
 
 ### Range with Apply
 
-The range is staged in local state while the calendar is open, and written to the field only when Apply is pressed. Reset reverts the draft to the applied value, and reopening the popover always starts from what is committed, so an abandoned selection never leaks into the filter behind it.
+The range stays a draft until you press Apply. Reset goes back to the applied range, and so does closing the popover, so a half-finished choice never reaches the page behind it.
 
-<ComponentPreview
-  name="date-picker-with-range-apply"
-  description="A date range picker that defers commit until Apply"
-/>
+<ComponentPreview name="date-picker-with-range-apply" />

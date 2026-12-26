@@ -4,46 +4,11 @@ description: A frame for code with a title, copy button, line numbers and diff l
 component: true
 ---
 
-<ComponentPreview name="code-block-demo" description="A numbered code block with a copy button" />
+<ComponentPreview name="code-block-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/code-block.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install class-variance-authority cn
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="code-block" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="code-block" />
 
 ## Usage
 
@@ -81,7 +46,7 @@ the children of `CodeBlockContent`. With line numbers on, wrap each highlighted 
 
 ## Diff and highlighted lines
 
-<ComponentPreview name="code-block-diff" description="A diff with one line removed and one added" />
+<ComponentPreview name="code-block-diff" />
 
 Set `variant` on `CodeBlockLine` to `added`, `removed` or `highlighted`. Added and removed lines
 carry a `+` or `−` as well as a colour, and neither the signs nor the line numbers are copied with a

@@ -4,39 +4,11 @@ description: Displays a badge or a component that looks like a badge.
 component: true
 ---
 
-<ComponentPreview name="badge-demo" title="Badge" description="A default badge" />
+<ComponentPreview name="badge-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/badge.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="badge" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="badge" />
 
 ## Usage
 
@@ -45,39 +17,25 @@ import { Badge } from "@/components/ui/badge";
 ```
 
 ```tsx
-<Badge variant="outline">Badge</Badge>
+<Badge variant="success">Paid</Badge>
 ```
 
-### Link
+### As a link
 
-You can use the `badgeVariants` helper to create a link that looks like a badge.
-
-```tsx
-import { badgeVariants } from "@/components/ui/badge";
-```
+Pass your router’s link to `render`:
 
 ```tsx
-<Link className={badgeVariants({ variant: "outline" })}>Badge</Link>
+<Badge variant="outline" render={<Link href="/clients/northwind" />}>
+  Northwind
+</Badge>
 ```
 
 ## Examples
 
-### Default
+### Variants
 
-<ComponentPreview name="badge-demo" title="Badge" description="A default badge" />
+<ComponentPreview name="badge-outline" />
 
----
+### Status colours
 
-### Outline
-
-<ComponentPreview
-  name="badge-outline"
-  title="Badge"
-  description="A badge using outline as variant."
-/>
-
----
-
-### Destructive
-
-<ComponentPreview name="badge-destructive" description="A destructive badge." />
+<ComponentPreview name="badge-destructive" />

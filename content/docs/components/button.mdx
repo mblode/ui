@@ -5,48 +5,11 @@ featured: true
 component: true
 ---
 
-<ComponentPreview
-  name="button-demo"
-  description="Send, save and download actions for an invoice."
-/>
+<ComponentPreview name="button-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/button.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="button" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="button" />
 
 ## Usage
 
@@ -55,57 +18,35 @@ import { Button } from "@/components/ui/button";
 ```
 
 ```tsx
-<Button variant="secondary">Button</Button>
-```
-
-## Link
-
-You can use the `buttonVariants` helper to create a link that looks like a button.
-
-```tsx
-import { buttonVariants } from "@/components/ui/button";
-```
-
-```tsx
-<Link className={buttonVariants({ variant: "destructive" })}>Click here</Link>
-```
-
-Alternatively, you can set the `asChild` parameter and nest the link component.
-
-```tsx
-<Button asChild>
-  <Link href="#">Login</Link>
-</Button>
+<Button variant="secondary">Send invoice</Button>
 ```
 
 ## Examples
 
-### Default
+### Variants
 
-<ComponentPreview name="button-default" description="A default button" />
+<ComponentPreview name="button-variants" />
 
-### Secondary
+### Sizes
 
-<ComponentPreview name="button-secondary" description="A secondary button" />
+Use `size="input"` beside a field, so their heights match.
 
-### Destructive
+<ComponentPreview name="button-size" />
 
-<ComponentPreview name="button-destructive" description="A destructive button" />
+### With an icon
 
-### Ghost
+An icon sizes itself inside a button.
 
-<ComponentPreview name="button-ghost" description="A button using the ghost variant" />
-
-### Link
-
-<ComponentPreview name="button-link" description="A button using the link variant." />
+<ComponentPreview name="button-with-icon" />
 
 ### Loading
 
-Set the `loading` prop to render a centred spinner overlay while preserving the button’s width. Loading buttons are automatically `disabled` and receive `aria-busy="true"`. The `asChild` prop is ignored while `loading` is true so the spinner overlay can render inside a real `<button>`.
+`loading` puts a spinner over the label and keeps the button’s width. The button is disabled and `aria-busy` while it lasts.
 
-<ComponentPreview name="button-loading" description="A button with a loading state." />
+<ComponentPreview name="button-loading" />
 
-### As Child
+### As a link
 
-<ComponentPreview name="button-as-child" description="A button wrapping a custom Link component" />
+Pass your router’s link to `render`. The button keeps its look and becomes a real `a`.
+
+<ComponentPreview name="button-as-child" />

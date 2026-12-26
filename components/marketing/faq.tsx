@@ -43,7 +43,7 @@ const Faq = ({ className, items, onOpen, ...props }: FaqProps) => (
             : undefined
         }
       >
-        <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-md py-5 font-medium text-base outline-none transition-[color,box-shadow] hover:text-foreground/80 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-start justify-between gap-6 rounded-md py-5 font-medium text-base outline-none transition-[color,box-shadow] hover:text-foreground/80 focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
           <h3 className="text-pretty">{item.question}</h3>
           {/* A plus that loses its vertical bar when open. */}
           <span aria-hidden="true" className="relative mt-1.5 size-[11px] shrink-0">

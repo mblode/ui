@@ -4,42 +4,11 @@ description: Group related buttons and controls into a single, compact action ro
 component: true
 ---
 
-<ComponentPreview
-  name="button-group-demo"
-  description="A grouped action row with nested controls."
-/>
+<ComponentPreview name="button-group-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/button-group.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="button-group" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="button-group" />
 
 ## Usage
 
@@ -50,7 +19,23 @@ import { ButtonGroup } from "@/components/ui/button-group";
 
 ```tsx
 <ButtonGroup>
-  <Button variant="outline">Back</Button>
-  <Button variant="outline">Next</Button>
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Send reminder</Button>
 </ButtonGroup>
 ```
+
+## Examples
+
+### Split button
+
+<ComponentPreview name="button-group-split" />
+
+### With an input
+
+<ComponentPreview name="button-group-input" />
+
+### Vertical
+
+Set `orientation="vertical"`.
+
+<ComponentPreview name="button-group-orientation" />

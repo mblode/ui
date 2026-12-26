@@ -4,10 +4,7 @@ description: Pick any colour from a saturation area, a hue slider, a hex field, 
 component: true
 ---
 
-<ComponentPreview
-  name="color-picker-demo"
-  description="A saturation area, hue slider, hex field, and suggested swatches."
-/>
+<ComponentPreview name="color-picker-demo" />
 
 <Callout className="mt-6">
   Reach for `<input type="color">` first. It is one line, it opens the operating system’s own
@@ -18,41 +15,7 @@ component: true
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/color-picker.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react blode-icons-react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="color-picker" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="color-picker" />
 
 ## Usage
 
@@ -75,10 +38,7 @@ Hue, saturation, and brightness are held internally while the popover is open, a
 
 `onValueChange` fires on every frame of a drag, so a preview can track the pointer. `onValueCommit` fires once the gesture settles: pointer release, `Enter` or blur in the hex field, a swatch click. That is where a network write or an undo entry belongs.
 
-<ComponentPreview
-  name="color-picker-commit"
-  description="onValueChange previews on every frame; onValueCommit fires once the gesture settles."
-/>
+<ComponentPreview name="color-picker-commit" />
 
 ## Accessibility
 
@@ -105,17 +65,11 @@ The hex field commits on `Enter` or blur. While the text cannot be parsed it is 
 
 Pass your own palette through `swatches`. Each entry needs a `name`, which becomes the swatch’s accessible name. Selecting one leaves the popover open: a swatch is a starting point to refine, not a final answer. Pass an empty array to drop the section.
 
-<ComponentPreview
-  name="color-picker-custom-swatches"
-  description="A colour picker whose suggested row is a brand palette."
-/>
+<ComponentPreview name="color-picker-custom-swatches" />
 
 ## In a field
 
-<ComponentPreview
-  name="color-picker-field"
-  description="A colour picker with a label and a description."
-/>
+<ComponentPreview name="color-picker-field" />
 
 ## Eyedropper
 

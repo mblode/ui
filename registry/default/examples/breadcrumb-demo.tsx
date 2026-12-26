@@ -21,9 +21,7 @@ export const BreadcrumbDemo = () => (
   <Breadcrumb>
     <BreadcrumbList>
       <BreadcrumbItem>
-        <BreadcrumbLink asChild>
-          <Link href="#">Projects</Link>
-        </BreadcrumbLink>
+        <BreadcrumbLink render={<Link href="#" />}>Projects</BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
@@ -44,9 +42,7 @@ export const BreadcrumbDemo = () => (
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbLink asChild>
-          <Link href="#">Northwind redesign</Link>
-        </BreadcrumbLink>
+        <BreadcrumbLink render={<Link href="#" />}>Northwind redesign</BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>

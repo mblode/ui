@@ -13,9 +13,7 @@ export const BreadcrumbEllipsisDemo = () => (
   <Breadcrumb>
     <BreadcrumbList>
       <BreadcrumbItem>
-        <BreadcrumbLink asChild>
-          <Link href="/">Home</Link>
-        </BreadcrumbLink>
+        <BreadcrumbLink render={<Link href="#" />}>Clients</BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
@@ -23,13 +21,11 @@ export const BreadcrumbEllipsisDemo = () => (
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbLink asChild>
-          <Link href="/docs/components">Components</Link>
-        </BreadcrumbLink>
+        <BreadcrumbLink render={<Link href="#" />}>Website redesign</BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        <BreadcrumbPage>Homepage</BreadcrumbPage>
       </BreadcrumbItem>
     </BreadcrumbList>
   </Breadcrumb>

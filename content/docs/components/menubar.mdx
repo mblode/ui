@@ -4,48 +4,13 @@ description: A visually persistent menu common in desktop applications that prov
 component: true
 links:
   doc: https://base-ui.com/react/components/menubar
-  api: https://base-ui.com/react/components/menubar
 ---
 
-<ComponentPreview name="menubar-demo" description="File, Edit and View menus for a document." />
+<ComponentPreview name="menubar-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/menubar.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="menubar" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="menubar" />
 
 ## Usage
 
@@ -64,16 +29,14 @@ import {
 ```tsx
 <Menubar>
   <MenubarMenu>
-    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarTrigger>Invoice</MenubarTrigger>
     <MenubarContent>
       <MenubarItem>
-        New Tab <MenubarShortcut>⌘T</MenubarShortcut>
+        New invoice <MenubarShortcut>⌘N</MenubarShortcut>
       </MenubarItem>
-      <MenubarItem>New Window</MenubarItem>
+      <MenubarItem>Duplicate invoice</MenubarItem>
       <MenubarSeparator />
-      <MenubarItem>Share</MenubarItem>
-      <MenubarSeparator />
-      <MenubarItem>Print</MenubarItem>
+      <MenubarItem>Export as PDF</MenubarItem>
     </MenubarContent>
   </MenubarMenu>
 </Menubar>

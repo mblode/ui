@@ -1,4 +1,5 @@
-import { InboxIcon } from "blode-icons-react";
+import { FolderIcon } from "blode-icons-react";
+
 import {
   Item,
   ItemContent,
@@ -7,34 +8,24 @@ import {
   ItemTitle,
 } from "@/registry/default/ui/item";
 
+const VARIANTS = [
+  { description: "No fill or border", title: "Default", variant: "default" },
+  { description: "A border, for items on their own", title: "Outline", variant: "outline" },
+  { description: "A quiet fill, for secondary items", title: "Muted", variant: "muted" },
+] as const;
+
 export const ItemVariant = () => (
-  <div className="flex w-full max-w-md flex-col gap-6">
-    <Item>
-      <ItemMedia variant="icon">
-        <InboxIcon />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>Default Variant</ItemTitle>
-        <ItemDescription>Transparent background with no border.</ItemDescription>
-      </ItemContent>
-    </Item>
-    <Item variant="outline">
-      <ItemMedia variant="icon">
-        <InboxIcon />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>Outline Variant</ItemTitle>
-        <ItemDescription>Outlined style with a visible border.</ItemDescription>
-      </ItemContent>
-    </Item>
-    <Item variant="muted">
-      <ItemMedia variant="icon">
-        <InboxIcon />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>Muted Variant</ItemTitle>
-        <ItemDescription>Muted background for secondary content.</ItemDescription>
-      </ItemContent>
-    </Item>
+  <div className="flex w-full max-w-md flex-col gap-4">
+    {VARIANTS.map(({ description, title, variant }) => (
+      <Item key={variant} variant={variant}>
+        <ItemMedia variant="icon">
+          <FolderIcon />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>{title}</ItemTitle>
+          <ItemDescription>{description}</ItemDescription>
+        </ItemContent>
+      </Item>
+    ))}
   </div>
 );

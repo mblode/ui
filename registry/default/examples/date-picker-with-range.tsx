@@ -23,7 +23,7 @@ export const DatePickerWithRange = () => {
     if (date.to) {
       return (
         <>
-          {format(date.from, "LLL dd, y")} - {format(date.to, "LLL dd, y")}
+          {format(date.from, "LLL dd, y")} – {format(date.to, "LLL dd, y")}
         </>
       );
     }

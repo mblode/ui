@@ -30,9 +30,9 @@ export const TimePickerRange = () => {
   };
 
   return (
-    <Field className="w-72">
+    <Field className="max-w-md">
       <FieldLabel htmlFor={startId}>Availability</FieldLabel>
-      <div className="flex items-center gap-2">
+      <div className="grid items-center gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <TimePicker
           id={startId}
           locale="en-US"

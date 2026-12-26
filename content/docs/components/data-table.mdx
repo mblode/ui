@@ -1,191 +1,80 @@
 ---
 title: Data Table
-description: Powerful table and datagrids built using TanStack Table.
+description: Sort, filter, page and select rows, with TanStack Table behind the Table component.
 component: true
 links:
   doc: https://tanstack.com/table/v9/docs/introduction
 ---
 
-<ComponentPreview name="data-table-demo" className="[&_.preview]:items-start" />
+<ComponentPreview name="data-table-demo" align="start" />
 
-## Introduction
-
-Every data table or datagrid I’ve created has been unique. They all behave differently, have specific sorting and filtering requirements, and work with different data sources.
-
-It doesn’t make sense to combine all of these variations into a single component. If we do that, we’ll lose the flexibility that [headless UI](https://tanstack.com/table/v9/docs/introduction#what-is-headless-ui) provides.
-
-So instead of a data-table component, I thought it would be more helpful to provide a guide on how to build your own.
-
-We’ll start with the basic `<Table />` component and build a complex data table from scratch.
-
-<Callout className="mt-4">
-
-**Tip:** If you find yourself using the same table in multiple places in your app, you can always extract it into a reusable component.
-
-</Callout>
-
-## Table of Contents
-
-This guide will show you how to use [TanStack Table](https://tanstack.com/table/v9) and the `<Table />` component to build your own custom data table. We’ll cover the following topics:
-
-- [Basic Table](#basic-table)
-- [Row Actions](#row-actions)
-- [Pagination](#pagination)
-- [Sorting](#sorting)
-- [Filtering](#filtering)
-- [Visibility](#visibility)
-- [Row Selection](#row-selection)
-- [Reusable Components](#reusable-components)
+There is no data table to install, because no two need the same features. This guide builds one from [Table](/docs/components/table) and [TanStack Table](https://tanstack.com/table/v9) v9. The finished version is the code under the demo above.
 
 ## Installation
 
-1. Add the `<Table />` component to your project:
-
 ```bash
-npx shadcn@latest add "https://blode.co/ui/r/table.json"
-```
-
-2. Add `tanstack/react-table` dependency:
-
-```bash
+npx shadcn@latest add @blode/table @blode/button @blode/input @blode/checkbox
 npm install @tanstack/react-table
 ```
 
-<Callout className="mt-4">
+## Build the table
 
-**Note:** This guide uses TanStack Table v9. If you are upgrading an existing table from v8, the `@tanstack/react-table/legacy` entry point ships `useLegacyTable` and the old `get*RowModel` helpers so you can move over in stages.
+It takes four files. The first two are separate because both the columns and the table need the features’ type.
 
-</Callout>
+<Steps>
 
-## Prerequisites
+### List the features
 
-We are going to build a table to show recent payments. Here’s what our data looks like:
+You register each feature that the table uses. What you leave out never reaches the browser.
 
-```tsx showLineNumbers
-type Payment = {
-  id: string;
-  amount: number;
-  status: "pending" | "processing" | "success" | "failed";
-  email: string;
-};
-
-export const payments: Payment[] = [
-  {
-    id: "728ed52f",
-    amount: 100,
-    status: "pending",
-    email: "m@example.com",
-  },
-  {
-    id: "489e1d42",
-    amount: 125,
-    status: "processing",
-    email: "example@gmail.com",
-  },
-  // ...
-];
-```
-
-## Project Structure
-
-Start by creating the following file structure:
-
-```txt
-app
-└── payments
-    ├── data-table-features.ts
-    ├── columns.tsx
-    ├── data-table.tsx
-    └── page.tsx
-```
-
-I’m using a Next.js example here but this works for any other React framework.
-
-- `data-table-features.ts` declares which table features this table uses.
-- `columns.tsx` (client component) will contain our column definitions.
-- `data-table.tsx` (client component) will contain our `<DataTable />` component.
-- `page.tsx` (server component) is where we’ll fetch data and render our table.
-
-## Features
-
-In v9 you declare the features your table uses up front, and anything you don’t declare is tree-shaken out of your bundle. That declaration lives in its own file because both `columns.tsx` and `data-table.tsx` need to refer to its type.
-
-We’ll start with an empty set and add to it as the guide goes on. The core row model is always built, so a basic table needs no features at all.
-
-```tsx showLineNumbers title="app/payments/data-table-features.ts"
+```ts title="app/invoices/features.ts"
 import { tableFeatures } from "@tanstack/react-table";
 
 export const features = tableFeatures({});
 
-export type DataTableFeatures = typeof features;
+export type Features = typeof features;
 ```
 
-<Callout className="mt-4">
+### Describe the columns
 
-**Note:** Every section below adds one feature to this file. Each one is opt-in: a table that never sorts never pays for the sorting code.
+`accessorKey` picks the value from the row, and `cell` decides how it looks.
 
-</Callout>
-
-## Basic Table
-
-Let’s start by building a basic table.
-
-<Steps>
-
-### Column Definitions
-
-First, we’ll define our columns. Column definitions take the features type as their first type argument, so the table knows which per-column options are available.
-
-```tsx showLineNumbers title="app/payments/columns.tsx" {3-4,15-28}
+```tsx title="app/invoices/columns.tsx"
 "use client";
 
 import type { ColumnDef } from "@tanstack/react-table";
-import type { DataTableFeatures } from "./data-table-features";
+import type { Features } from "./features";
 
-// This type is used to define the shape of our data.
-// You can use a Zod schema here if you want.
-export type Payment = {
-  id: string;
+export interface Invoice {
   amount: number;
-  status: "pending" | "processing" | "success" | "failed";
-  email: string;
-};
+  client: string;
+  id: string;
+  status: "draft" | "sent" | "paid" | "overdue";
+}
 
-export const columns: ColumnDef<DataTableFeatures, Payment>[] = [
-  {
-    accessorKey: "status",
-    header: "Status",
-  },
-  {
-    accessorKey: "email",
-    header: "Email",
-  },
+const money = new Intl.NumberFormat("en-US", { currency: "USD", style: "currency" });
+
+export const columns: ColumnDef<Features, Invoice>[] = [
+  { accessorKey: "id", header: "Invoice" },
+  { accessorKey: "client", header: "Client" },
+  { accessorKey: "status", header: "Status" },
   {
     accessorKey: "amount",
-    header: "Amount",
+    cell: ({ row }) => (
+      <div className="text-right tabular-figures">{money.format(row.original.amount)}</div>
+    ),
+    header: () => <div className="text-right">Amount</div>,
   },
 ];
 ```
 
-<Callout className="mt-4">
+### Render the rows
 
-**Note:** Columns are where you define the core of what your table
-will look like. They define the data that will be displayed, how it will be
-formatted, sorted and filtered.
-
-</Callout>
-
-### `<DataTable />` component
-
-Next, we’ll create a `<DataTable />` component to render our table.
-
-Headers and cells render through `<table.FlexRender />`, which replaces v8’s standalone `flexRender` call.
-
-```tsx showLineNumbers title="app/payments/data-table.tsx"
+```tsx title="app/invoices/data-table.tsx"
 "use client";
 
 import { useTable } from "@tanstack/react-table";
-import type { ColumnDef, RowData } from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
 
 import {
   Table,
@@ -196,54 +85,51 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { features, type DataTableFeatures } from "./data-table-features";
+import type { Invoice } from "./columns";
+import { features } from "./features";
+import type { Features } from "./features";
 
-interface DataTableProps<TData extends RowData> {
-  columns: ColumnDef<DataTableFeatures, TData>[];
-  data: TData[];
-}
-
-export function DataTable<TData extends RowData>({ columns, data }: DataTableProps<TData>) {
-  const table = useTable({
-    features,
-    data,
-    columns,
-  });
+export function DataTable({
+  columns,
+  data,
+}: {
+  columns: ColumnDef<Features, Invoice>[];
+  data: Invoice[];
+}) {
+  const table = useTable({ columns, data, features, getRowId: (row) => row.id });
+  const { rows } = table.getRowModel();
 
   return (
-    <div className="rounded-md border">
+    <div className="overflow-hidden rounded-md border">
       <Table>
         <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => {
-                return (
-                  <TableHead key={header.id}>
-                    {header.isPlaceholder ? null : <table.FlexRender header={header} />}
-                  </TableHead>
-                );
-              })}
+          {table.getHeaderGroups().map((group) => (
+            <TableRow key={group.id}>
+              {group.headers.map((header) => (
+                <TableHead key={header.id}>
+                  {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+                </TableHead>
+              ))}
             </TableRow>
           ))}
         </TableHeader>
         <TableBody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
-                {row.getAllCells().map((cell) => (
-                  <TableCell key={cell.id}>
-                    <table.FlexRender cell={cell} />
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
+          {rows.map((row) => (
+            <TableRow key={row.id}>
+              {row.getAllCells().map((cell) => (
+                <TableCell key={cell.id}>
+                  <table.FlexRender cell={cell} />
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+          {rows.length === 0 ? (
             <TableRow>
               <TableCell colSpan={columns.length} className="h-24 text-center">
-                No results.
+                No invoices match.
               </TableCell>
             </TableRow>
-          )}
+          ) : null}
         </TableBody>
       </Table>
     </div>
@@ -251,164 +137,30 @@ export function DataTable<TData extends RowData>({ columns, data }: DataTablePro
 }
 ```
 
-<Callout className="mt-4">
+`getRowId` ties a row’s state to its own ID. Without it, a selection follows the row’s position and moves when you sort.
 
-**Note:** We use `row.getAllCells()` here because column visibility isn’t registered yet. Once you add it in the [Visibility](#visibility) section, switch to `row.getVisibleCells()` so hidden columns drop out.
+### Pass in the data
 
-</Callout>
-
-<Callout>
-
-**Tip**: If you find yourself using `<DataTable />` in multiple places, this is the component you could make reusable by extracting it to `components/ui/data-table.tsx`.
-
-`<DataTable columns={columns} data={data} />`
-
-</Callout>
-
-### Render the table
-
-Finally, we’ll render our table in our page component.
-
-```tsx showLineNumbers title="app/payments/page.tsx" {22}
-import { Payment, columns } from "./columns";
+```tsx title="app/invoices/page.tsx"
+import { columns } from "./columns";
 import { DataTable } from "./data-table";
 
-async function getData(): Promise<Payment[]> {
-  // Fetch data from your API here.
-  return [
-    {
-      id: "728ed52f",
-      amount: 100,
-      status: "pending",
-      email: "m@example.com",
-    },
-    // ...
-  ];
-}
+export default async function InvoicesPage() {
+  const invoices = await getInvoices();
 
-export default async function DemoPage() {
-  const data = await getData();
-
-  return (
-    <div className="container mx-auto py-10">
-      <DataTable columns={columns} data={data} />
-    </div>
-  );
+  return <DataTable columns={columns} data={invoices} />;
 }
 ```
 
 </Steps>
 
-## Cell Formatting
+## Add features
 
-Let’s format the amount cell to display the dollar amount. We’ll also align the cell to the right.
+Each one is a few lines in `features.ts`, then the control that uses it. Add only what you need, in any order.
 
-<Steps>
+### Pages
 
-### Update columns definition
-
-Update the `header` and `cell` definitions for amount as follows:
-
-```tsx showLineNumbers title="app/payments/columns.tsx" {4-15}
-export const columns: ColumnDef<DataTableFeatures, Payment>[] = [
-  {
-    accessorKey: "amount",
-    header: () => <div className="text-right">Amount</div>,
-    cell: ({ row }) => {
-      const amount = parseFloat(row.getValue("amount"));
-      const formatted = new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-      }).format(amount);
-
-      return <div className="text-right font-medium">{formatted}</div>;
-    },
-  },
-];
-```
-
-You can use the same approach to format other cells and headers.
-
-</Steps>
-
-## Row Actions
-
-Let’s add row actions to our table. We’ll use a `<Dropdown />` component for this.
-
-<Steps>
-
-### Update columns definition
-
-Update our columns definition to add a new `actions` column. The `actions` cell returns a `<Dropdown />` component.
-
-```tsx showLineNumbers title="app/payments/columns.tsx" {3-4,18-45}
-"use client";
-
-import type { ColumnDef } from "@tanstack/react-table";
-import { MoreHorizontal } from "blode-icons-react";
-
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
-export const columns: ColumnDef<DataTableFeatures, Payment>[] = [
-  // ...
-  {
-    id: "actions",
-    cell: ({ row }) => {
-      const payment = row.original;
-
-      return (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-xs" />}>
-            <span className="sr-only">Open menu</span>
-            <MoreHorizontal />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => navigator.clipboard.writeText(payment.id)}>
-                Copy payment ID
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>View customer</DropdownMenuItem>
-            <DropdownMenuItem>View payment details</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      );
-    },
-  },
-  // ...
-];
-```
-
-You can access the row data using `row.original` in the `cell` function. Use this to handle actions for your row eg. use the `id` to make a DELETE call to your API.
-
-<Callout className="mt-4">
-
-**Note:** `DropdownMenuLabel` must sit inside a `DropdownMenuGroup`. See the [dropdown menu](/docs/components/dropdown-menu) docs for the full structure.
-
-</Callout>
-
-</Steps>
-
-## Pagination
-
-Next, we’ll add pagination to our table.
-
-<Steps>
-
-### Register the pagination feature
-
-```tsx showLineNumbers title="app/payments/data-table-features.ts" {2-3,7-8}
+```ts title="features.ts"
 import {
   createPaginatedRowModel,
   rowPaginationFeature,
@@ -416,559 +168,158 @@ import {
 } from "@tanstack/react-table";
 
 export const features = tableFeatures({
-  rowPaginationFeature,
   paginatedRowModel: createPaginatedRowModel(),
+  rowPaginationFeature,
 });
-
-export type DataTableFeatures = typeof features;
 ```
 
-This will automatically paginate your rows into pages of 10. See the [pagination docs](https://tanstack.com/table/v9/docs/api/features/pagination) for more information on customizing page size and implementing manual pagination.
+Rows now come in pages of 10. Put the controls under the table:
 
-### Add pagination controls
-
-We can add pagination controls to our table using the `<Button />` component and the `table.previousPage()`, `table.nextPage()` API methods.
-
-```tsx showLineNumbers title="app/payments/data-table.tsx" {1,17-35}
-import { Button } from "@/components/ui/button"
-
-export function DataTable<TData extends RowData>({
-  columns,
-  data,
-}: DataTableProps<TData>) {
-  const table = useTable({
-    features,
-    data,
-    columns,
-  })
-
-  return (
-    <div>
-      <div className="rounded-md border">
-        <Table>
-          { // .... }
-        </Table>
-      </div>
-      <div className="flex items-center justify-end space-x-2 py-4">
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => table.previousPage()}
-          disabled={!table.getCanPreviousPage()}
-        >
-          Previous
-        </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => table.nextPage()}
-          disabled={!table.getCanNextPage()}
-        >
-          Next
-        </Button>
-      </div>
-    </div>
-  )
-}
+```tsx title="data-table.tsx"
+<Button disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>
+  Previous
+</Button>
+<Button disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
+  Next
+</Button>
 ```
 
-See [Reusable Components](#reusable-components) section for a more advanced pagination component.
+### Sorting
 
-</Steps>
+Register the feature, and a sort function for each kind of value:
 
-## Sorting
-
-Let’s make the email column sortable.
-
-<Steps>
-
-### Register the sorting feature
-
-Sorting needs a row model and a registry of sort functions, so column definitions can refer to them by name such as `"alphanumeric"`.
-
-```tsx showLineNumbers title="app/payments/data-table-features.ts" {3,6-7,13-15}
-import {
-  createPaginatedRowModel,
-  createSortedRowModel,
-  rowPaginationFeature,
-  rowSortingFeature,
-  sortFn_alphanumeric,
-  sortFn_text,
-  tableFeatures,
-} from "@tanstack/react-table";
-
+```ts title="features.ts"
 export const features = tableFeatures({
-  rowPaginationFeature,
   rowSortingFeature,
-  paginatedRowModel: createPaginatedRowModel(),
   sortedRowModel: createSortedRowModel(),
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 });
-
-export type DataTableFeatures = typeof features;
 ```
 
-### Update `<DataTable>`
+Then make the header a button:
 
-```tsx showLineNumbers title="app/payments/data-table.tsx" {3,6,11,15-17}
-"use client"
-
-import React from "react";
-import { useTable } from "@tanstack/react-table"
-import type { ColumnDef, RowData, SortingState } from "@tanstack/react-table"
-
-export function DataTable<TData extends RowData>({
-  columns,
-  data,
-}: DataTableProps<TData>) {
-  const [sorting, setSorting] = React.useState<SortingState>([])
-
-  const table = useTable({
-    features,
-    data,
-    columns,
-    onSortingChange: setSorting,
-    state: {
-      sorting,
-    },
-  })
-
-  return (
-    <div>
-      <div className="rounded-md border">
-        <Table>{ ... }</Table>
-      </div>
-    </div>
-  )
+```tsx title="columns.tsx"
+{
+  accessorKey: "client",
+  header: ({ column }) => (
+    <Button
+      variant="ghost"
+      onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+    >
+      Client
+      <ArrowUpDownIcon />
+    </Button>
+  ),
 }
 ```
 
-### Make header cell sortable
+### Filtering
 
-We can now update the `email` header cell to add sorting controls.
-
-```tsx showLineNumbers title="app/payments/columns.tsx" {4,9-19}
-"use client";
-
-import type { ColumnDef } from "@tanstack/react-table";
-import { ArrowUpDown } from "blode-icons-react";
-
-export const columns: ColumnDef<DataTableFeatures, Payment>[] = [
-  {
-    accessorKey: "email",
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          Email
-          <ArrowUpDown />
-        </Button>
-      );
-    },
-  },
-];
-```
-
-This will automatically sort the table (asc and desc) when the user toggles on the header cell.
-
-</Steps>
-
-## Filtering
-
-Let’s add a search input to filter emails in our table.
-
-<Steps>
-
-### Register the filtering feature
-
-```tsx showLineNumbers title="app/payments/data-table-features.ts" {2,5,7,15,17,19}
-import {
-  columnFilteringFeature,
-  createFilteredRowModel,
-  createPaginatedRowModel,
-  createSortedRowModel,
-  filterFn_includesString,
-  rowPaginationFeature,
-  rowSortingFeature,
-  sortFn_alphanumeric,
-  sortFn_text,
-  tableFeatures,
-} from "@tanstack/react-table";
-
+```ts title="features.ts"
 export const features = tableFeatures({
   columnFilteringFeature,
-  rowPaginationFeature,
-  rowSortingFeature,
   filteredRowModel: createFilteredRowModel(),
   filterFns: { includesString: filterFn_includesString },
-  paginatedRowModel: createPaginatedRowModel(),
-  sortedRowModel: createSortedRowModel(),
-  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 });
-
-export type DataTableFeatures = typeof features;
 ```
 
-### Update `<DataTable>`
+```tsx title="data-table.tsx"
+<Input
+  aria-label="Filter by client"
+  placeholder="Filter clients…"
+  value={(table.getColumn("client")?.getFilterValue() as string) ?? ""}
+  onChange={(event) => table.getColumn("client")?.setFilterValue(event.target.value)}
+/>
+```
 
-```tsx showLineNumbers title="app/payments/data-table.tsx" {5,12,19-21,29-37}
-"use client"
+### Hiding columns
 
-import React from "react";
-import { useTable } from "@tanstack/react-table"
-import type { ColumnDef, ColumnFiltersState, RowData, SortingState } from "@tanstack/react-table"
+Register `columnVisibilityFeature`, and render cells with `row.getVisibleCells()` instead of `row.getAllCells()`. Then list the columns in a [Dropdown Menu](/docs/components/dropdown-menu):
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+```tsx title="data-table.tsx"
+{
+  table
+    .getAllColumns()
+    .filter((column) => column.getCanHide())
+    .map((column) => (
+      <DropdownMenuCheckboxItem
+        key={column.id}
+        checked={column.getIsVisible()}
+        onCheckedChange={(value) => column.toggleVisibility(!!value)}
+      >
+        {column.id}
+      </DropdownMenuCheckboxItem>
+    ));
+}
+```
 
-export function DataTable<TData extends RowData>({
+### Selecting rows
+
+Register `rowSelectionFeature` and add a column of checkboxes:
+
+```tsx title="columns.tsx"
+{
+  id: "select",
+  header: ({ table }) => (
+    <Checkbox
+      aria-label="Select all"
+      checked={table.getIsAllPageRowsSelected()}
+      indeterminate={table.getIsSomePageRowsSelected()}
+      onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+    />
+  ),
+  cell: ({ row }) => (
+    <Checkbox
+      aria-label={`Select ${row.original.id}`}
+      checked={row.getIsSelected()}
+      onCheckedChange={(value) => row.toggleSelected(!!value)}
+    />
+  ),
+}
+```
+
+`table.getFilteredSelectedRowModel().rows` holds what is selected. Pair it with the [Bulk Action Bar](/docs/components/bulk-action-bar).
+
+### Actions on a row
+
+Add a column with a menu. `row.original` is the invoice itself:
+
+```tsx title="columns.tsx"
+{
+  id: "actions",
+  cell: ({ row }) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button aria-label={`Actions for ${row.original.id}`} size="icon-xs" variant="ghost" />
+        }
+      >
+        <MoreHorizontalIcon />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => sendReminder(row.original.id)}>
+          Send reminder
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+}
+```
+
+## Keep the state yourself
+
+The table holds its own state. To put sorting in the URL or load each page from a server, pass the value in `state` and handle its change:
+
+```tsx
+const [sorting, setSorting] = useState<SortingState>([]);
+
+const table = useTable({
   columns,
   data,
-}: DataTableProps<TData>) {
-  const [sorting, setSorting] = React.useState<SortingState>([])
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    []
-  )
-
-  const table = useTable({
-    features,
-    data,
-    columns,
-    onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
-    state: {
-      sorting,
-      columnFilters,
-    },
-  })
-
-  return (
-    <div>
-      <div className="flex items-center py-4">
-        <Input
-          placeholder="Filter emails..."
-          value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
-          onChange={(event) =>
-            table.getColumn("email")?.setFilterValue(event.target.value)
-          }
-          className="max-w-sm"
-        />
-      </div>
-      <div className="rounded-md border">
-        <Table>{ ... }</Table>
-      </div>
-    </div>
-  )
-}
-```
-
-Filtering is now enabled for the `email` column. You can add filters to other columns as well. See the [filtering docs](https://tanstack.com/table/v9/docs/guide/filters) for more information on customizing filters.
-
-</Steps>
-
-## Visibility
-
-Adding column visibility is fairly simple using the `@tanstack/react-table` visibility API.
-
-<Steps>
-
-### Register the visibility feature
-
-Column visibility needs no row model of its own, just the feature.
-
-```tsx showLineNumbers title="app/payments/data-table-features.ts" {3,17}
-import {
-  columnFilteringFeature,
-  columnVisibilityFeature,
-  createFilteredRowModel,
-  createPaginatedRowModel,
-  createSortedRowModel,
-  filterFn_includesString,
-  rowPaginationFeature,
-  rowSortingFeature,
-  sortFn_alphanumeric,
-  sortFn_text,
-  tableFeatures,
-} from "@tanstack/react-table";
-
-export const features = tableFeatures({
-  columnFilteringFeature,
-  columnVisibilityFeature,
-  rowPaginationFeature,
-  rowSortingFeature,
-  filteredRowModel: createFilteredRowModel(),
-  filterFns: { includesString: filterFn_includesString },
-  paginatedRowModel: createPaginatedRowModel(),
-  sortedRowModel: createSortedRowModel(),
-  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
+  features,
+  onSortingChange: setSorting,
+  state: { sorting },
 });
-
-export type DataTableFeatures = typeof features;
 ```
 
-Now that visibility is registered, swap the cell loop in `<DataTable />` from `row.getAllCells()` to `row.getVisibleCells()` so hidden columns stop rendering.
-
-### Update `<DataTable>`
-
-```tsx showLineNumbers title="app/payments/data-table.tsx" {6,15-17,25,32-56}
-"use client"
-
-import React from "react";
-import { useTable } from "@tanstack/react-table"
-import type {
-  ColumnDef,
-  ColumnFiltersState,
-  ColumnVisibilityState,
-  RowData,
-  SortingState,
-} from "@tanstack/react-table"
-
-import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-
-export function DataTable<TData extends RowData>({
-  columns,
-  data,
-}: DataTableProps<TData>) {
-  const [sorting, setSorting] = React.useState<SortingState>([])
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    []
-  )
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<ColumnVisibilityState>({})
-
-  const table = useTable({
-    features,
-    data,
-    columns,
-    onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
-    onColumnVisibilityChange: setColumnVisibility,
-    state: {
-      sorting,
-      columnFilters,
-      columnVisibility,
-    },
-  })
-
-  return (
-    <div>
-      <div className="flex items-center py-4">
-        <Input
-          placeholder="Filter emails..."
-          value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
-          onChange={(event) =>
-            table.getColumn("email")?.setFilterValue(event.target.value)
-          }
-          className="max-w-sm"
-        />
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="secondary" className="ml-auto" />}>
-            Columns
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {table
-              .getAllColumns()
-              .filter(
-                (column) => column.getCanHide()
-              )
-              .map((column) => {
-                return (
-                  <DropdownMenuCheckboxItem
-                    key={column.id}
-                    className="capitalize"
-                    checked={column.getIsVisible()}
-                    onCheckedChange={(value) =>
-                      column.toggleVisibility(!!value)
-                    }
-                  >
-                    {column.id}
-                  </DropdownMenuCheckboxItem>
-                )
-              })}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-      <div className="rounded-md border">
-        <Table>{ ... }</Table>
-      </div>
-    </div>
-  )
-}
-```
-
-This adds a dropdown menu that you can use to toggle column visibility.
-
-</Steps>
-
-## Row Selection
-
-Next, we’re going to add row selection to our table.
-
-<Steps>
-
-### Register the selection feature
-
-```tsx showLineNumbers title="app/payments/data-table-features.ts" {9,19}
-import {
-  columnFilteringFeature,
-  columnVisibilityFeature,
-  createFilteredRowModel,
-  createPaginatedRowModel,
-  createSortedRowModel,
-  filterFn_includesString,
-  rowPaginationFeature,
-  rowSelectionFeature,
-  rowSortingFeature,
-  sortFn_alphanumeric,
-  sortFn_text,
-  tableFeatures,
-} from "@tanstack/react-table";
-
-export const features = tableFeatures({
-  columnFilteringFeature,
-  columnVisibilityFeature,
-  rowPaginationFeature,
-  rowSelectionFeature,
-  rowSortingFeature,
-  filteredRowModel: createFilteredRowModel(),
-  filterFns: { includesString: filterFn_includesString },
-  paginatedRowModel: createPaginatedRowModel(),
-  sortedRowModel: createSortedRowModel(),
-  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
-});
-
-export type DataTableFeatures = typeof features;
-```
-
-### Update column definitions
-
-```tsx showLineNumbers title="app/payments/columns.tsx" {6,9-27}
-"use client";
-
-import type { ColumnDef } from "@tanstack/react-table";
-
-import { Badge } from "@/components/ui/badge";
-import { Checkbox } from "@/components/ui/checkbox";
-
-export const columns: ColumnDef<DataTableFeatures, Payment>[] = [
-  {
-    id: "select",
-    header: ({ table }) => (
-      <Checkbox
-        checked={table.getIsAllPageRowsSelected()}
-        indeterminate={table.getIsSomePageRowsSelected()}
-        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
-      />
-    ),
-    cell: ({ row }) => (
-      <Checkbox
-        checked={row.getIsSelected()}
-        onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
-      />
-    ),
-    enableSorting: false,
-    enableHiding: false,
-  },
-];
-```
-
-### Update `<DataTable>`
-
-Row selection state is a `RowSelectionState` — a map of row id to `true`.
-
-```tsx showLineNumbers title="app/payments/data-table.tsx" {7,17,24}
-export function DataTable<TData extends RowData>({ columns, data }: DataTableProps<TData>) {
-  const [sorting, setSorting] = React.useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
-  const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({});
-  const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
-
-  const table = useTable({
-    features,
-    data,
-    columns,
-    onSortingChange: setSorting,
-    onColumnFiltersChange: setColumnFilters,
-    onColumnVisibilityChange: setColumnVisibility,
-    onRowSelectionChange: setRowSelection,
-    state: {
-      sorting,
-      columnFilters,
-      columnVisibility,
-      rowSelection,
-    },
-  });
-
-  return (
-    <div>
-      <div className="rounded-md border">
-        <Table />
-      </div>
-    </div>
-  );
-}
-```
-
-This adds a checkbox to each row and a checkbox in the header to select all rows.
-
-<Callout className="mt-4">
-
-**Tip:** Rows are keyed by index by default. Pass `getRowId: (row) => row.id` to `useTable` so selection survives sorting, filtering, and refetches.
-
-</Callout>
-
-### Show selected rows
-
-You can show the number of selected rows using the `table.getFilteredSelectedRowModel()` API.
-
-```tsx
-<div className="flex-1 text-sm text-muted-foreground">
-  {table.getFilteredSelectedRowModel().rows.length} of {table.getFilteredRowModel().rows.length}{" "}
-  row(s) selected.
-</div>
-```
-
-</Steps>
-
-## Reusable Components
-
-Here are some components you can use to build your data tables.
-
-### Column header
-
-Make any column header sortable and hideable.
-
-```tsx {5}
-export const columns = [
-  {
-    accessorKey: "email",
-    header: ({ column }) => <DataTableColumnHeader column={column} title="Email" />,
-  },
-];
-```
-
-### Pagination
-
-Add pagination controls to your table including page size and selection count.
-
-```tsx
-<DataTablePagination table={table} />
-```
-
-### Column toggle
-
-A component to toggle column visibility.
-
-```tsx
-<DataTableViewOptions table={table} />
-```
+Moving from v8? `@tanstack/react-table/legacy` has `useLegacyTable`, so you can change one table at a time.

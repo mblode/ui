@@ -1,42 +1,14 @@
 ---
 title: Table
-description: A responsive table component.
+description: Rows and columns, with sideways scrolling when they don’t fit.
 component: true
 ---
 
-<ComponentPreview name="table-demo" description="Invoices with their client, status and amount." />
+<ComponentPreview name="table-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/table.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="table" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="table" />
 
 ## Usage
 
@@ -44,7 +16,6 @@ npx shadcn@latest add "https://blode.co/ui/r/table.json"
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -54,28 +25,23 @@ import {
 
 ```tsx
 <Table>
-  <TableCaption>A list of your recent invoices.</TableCaption>
   <TableHeader>
     <TableRow>
-      <TableHead className="w-[100px]">Invoice</TableHead>
-      <TableHead>Status</TableHead>
-      <TableHead>Method</TableHead>
+      <TableHead>Invoice</TableHead>
+      <TableHead>Client</TableHead>
       <TableHead className="text-right">Amount</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
-      <TableCell className="font-medium">INV001</TableCell>
-      <TableCell>Paid</TableCell>
-      <TableCell>Credit Card</TableCell>
-      <TableCell className="text-right">$250.00</TableCell>
+      <TableCell className="font-medium">INV-2041</TableCell>
+      <TableCell>Northwind</TableCell>
+      <TableCell className="text-right">$1,250.00</TableCell>
     </TableRow>
   </TableBody>
 </Table>
 ```
 
-## Data Table
+## Sorting, filtering and pages
 
-You can use the `<Table />` component to build more complex data tables. Combine it with [@tanstack/react-table](https://tanstack.com/table/v9) to create tables with sorting, filtering and pagination.
-
-See the [Data Table](/docs/components/data-table) documentation for more information, including an example of a fully featured data table.
+Use [Data Table](/docs/components/data-table), which adds [TanStack Table](https://tanstack.com/table/v9) to these parts.

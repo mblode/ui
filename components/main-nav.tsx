@@ -22,7 +22,7 @@ export function MainNav({
         <Button asChild className="px-2.5" key={item.href} size="sm" variant="ghost">
           <Link
             className="relative items-center"
-            data-active={pathname === item.href}
+            aria-current={pathname === item.href ? "page" : undefined}
             href={item.href}
             unstable_dynamicOnHover
           >

@@ -4,5 +4,3 @@ export const styles = [
     name: "default",
   },
 ] as const;
-
-export type Style = (typeof styles)[number];

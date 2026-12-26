@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
+import { asset } from "@/config/site";
 import {
   Sidebar,
   SidebarContent,
@@ -16,45 +18,35 @@ import {
 import type { SidebarNavItem } from "@/types";
 
 const MENU_BUTTON_CLASS =
-  "data-[active=true]:bg-accent data-[active=true]:border-accent 3xl:fixed:w-full 3xl:fixed:max-w-48 relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md";
-const EXTERNAL_HREF_PATTERN = /^(?:https?:)?\/\//u;
+  "relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md";
 
-function stripTrailingSlash(path: string) {
-  if (path.length > 1 && path.endsWith("/")) {
-    return path.slice(0, -1);
-  }
+/** Brings the current page's link into the sidebar's own view, and only then. */
+const useRevealActiveLink = (pathname: string) => {
+  const ref = useRef<HTMLDivElement>(null);
 
-  return path;
-}
+  useEffect(() => {
+    const list = ref.current;
+    const link = list?.querySelector(`a[href="${asset(pathname)}"]`);
+    if (!(list && link)) {
+      return;
+    }
 
-function isExternalHref(href: string) {
-  return EXTERNAL_HREF_PATTERN.test(href);
-}
+    const view = list.getBoundingClientRect();
+    const target = link.getBoundingClientRect();
+    if (target.top < view.top || target.bottom > view.bottom) {
+      list.scrollTop += target.top - view.top - view.height / 2;
+    }
+  }, [pathname]);
 
-function isItemActive(pathname: string, item: SidebarNavItem) {
-  if (!item.href || item.external || isExternalHref(item.href)) {
-    return false;
-  }
-
-  const currentPath = stripTrailingSlash(pathname);
-  const itemPath = stripTrailingSlash(item.href);
-
-  if (itemPath === "/docs") {
-    return currentPath === itemPath;
-  }
-
-  if (currentPath === itemPath) {
-    return true;
-  }
-
-  return item.items?.length ? currentPath.startsWith(`${itemPath}/`) : false;
-}
+  return ref;
+};
 
 export function DocsSidebar({
   items,
   ...props
 }: React.ComponentProps<typeof Sidebar> & { items: SidebarNavItem[] }) {
   const pathname = usePathname();
+  const listRef = useRevealActiveLink(pathname);
 
   return (
     <Sidebar
@@ -65,53 +57,44 @@ export function DocsSidebar({
       <div className="h-9" />
       <div className="absolute top-8 z-10 h-8 w-(--sidebar-menu-width) shrink-0 bg-gradient-to-b from-background via-background/80 to-background/50 blur-xs" />
       <div className="absolute top-12 right-2 bottom-0 hidden h-full w-px bg-gradient-to-b from-transparent via-border to-transparent lg:flex" />
-      <SidebarContent className="no-scrollbar mx-auto w-(--sidebar-menu-width) overflow-x-hidden px-2">
-        {items.map((group, index) => (
-          <SidebarGroup className={index === 0 ? "pt-6" : undefined} key={group.title}>
-            <SidebarGroupLabel className="font-medium text-muted-foreground">
-              {group.title}
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu className={index === 0 ? undefined : "gap-0.5"}>
-                {(group.title === "Components"
-                  ? [...(group.items ?? [])].toSorted((a, b) =>
-                      a.title.localeCompare(b.title, "en", {
-                        sensitivity: "base",
-                      }),
-                    )
-                  : (group.items ?? [])
-                ).map((item) => {
-                  if (!item.href) {
-                    return null;
-                  }
-
-                  const isExternal = item.external || isExternalHref(item.href);
-
-                  return (
-                    <SidebarMenuItem key={item.href}>
-                      <SidebarMenuButton
-                        asChild
-                        className={MENU_BUTTON_CLASS}
-                        isActive={isItemActive(pathname, item)}
-                      >
-                        <Link
-                          unstable_dynamicOnHover
-                          href={item.href}
-                          rel={isExternal ? "noreferrer" : undefined}
-                          target={isExternal ? "_blank" : undefined}
+      <SidebarContent
+        className="no-scrollbar mx-auto w-(--sidebar-menu-width) overflow-x-hidden px-2"
+        ref={listRef}
+      >
+        <nav aria-label="Docs" className="flex flex-col gap-2">
+          {items.map((group) => (
+            <SidebarGroup className="first:pt-6" key={group.title}>
+              <SidebarGroupLabel className="font-medium text-muted-foreground">
+                {group.title}
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu className="gap-0.5">
+                  {(group.items ?? []).map((item) =>
+                    item.href ? (
+                      <SidebarMenuItem key={item.href}>
+                        <SidebarMenuButton
+                          className={MENU_BUTTON_CLASS}
+                          isActive={pathname === item.href}
+                          render={
+                            <Link
+                              unstable_dynamicOnHover
+                              aria-current={pathname === item.href ? "page" : undefined}
+                              href={item.href}
+                            />
+                          }
                         >
                           <span className="absolute inset-0 flex w-(--sidebar-menu-width) bg-transparent" />
                           {item.title}
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  );
-                })}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        ))}
-        <div className="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs" />
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    ) : null,
+                  )}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          ))}
+          <div className="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs" />
+        </nav>
       </SidebarContent>
     </Sidebar>
   );

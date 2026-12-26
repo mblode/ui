@@ -19,9 +19,10 @@ export function CodeBlockCommand({
   const packageManager = config.packageManager || "npm";
   const tabs = React.useMemo(
     () => ({
-      bun: __bunCommand__,
       npm: __npmCommand__,
       pnpm: __pnpmCommand__,
+      // oxlint-disable-next-line sort-keys -- tab order: the most used first
+      bun: __bunCommand__,
       yarn: __yarnCommand__,
     }),
     [__npmCommand__, __pnpmCommand__, __yarnCommand__, __bunCommand__],

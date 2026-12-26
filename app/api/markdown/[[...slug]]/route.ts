@@ -1,4 +1,4 @@
-import { allDocs, allPages } from "content-collections";
+import { allDocs } from "content-collections";
 import { landingMarkdown } from "@/lib/landing";
 
 interface RouteParams {
@@ -51,11 +51,6 @@ export async function GET(_request: Request, { params }: RouteParams) {
     if (doc) {
       return markdownResponse(buildMarkdown(doc.title, doc.description, doc.body.raw));
     }
-  }
-
-  const page = allPages.find((entry) => entry.slugAsParams === path);
-  if (page) {
-    return markdownResponse(buildMarkdown(page.title, page.description, page.body.raw));
   }
 
   return new Response(`No markdown available for /${path}\n`, {

@@ -18,9 +18,9 @@ const people = [
 ];
 
 export const ItemGroupExample = () => (
-  <ItemGroup className="max-w-sm">
-    {people.map((person, _index) => (
-      <Item key={person.name} variant="outline">
+  <ItemGroup className="max-w-sm gap-2">
+    {people.map((person) => (
+      <Item className="flex-nowrap" key={person.name} variant="outline">
         <ItemMedia>
           <Avatar>
             <AvatarFallback>{person.initials}</AvatarFallback>
@@ -32,9 +32,9 @@ export const ItemGroupExample = () => (
         </ItemContent>
         <ItemActions>
           <Button
-            aria-label={`Add ${person.name}`}
+            aria-label={`Invite ${person.name}`}
             className="rounded-full"
-            size="icon"
+            size="icon-sm"
             variant="ghost"
           >
             <PlusIcon />

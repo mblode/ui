@@ -4,48 +4,11 @@ description: A sheet of platform-aware instructions for installing a web app to 
 component: true
 ---
 
-<ComponentPreview
-  name="add-to-homescreen-demo"
-  description="The iOS Safari recipe, pinned so the preview is deterministic."
-/>
+<ComponentPreview name="add-to-homescreen-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/add-to-homescreen.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install blode-icons-react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="add-to-homescreen" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="add-to-homescreen" />
 
 ## Usage
 
@@ -115,10 +78,7 @@ Anything the component cannot place falls through to a short explanation and the
 
 `steps` replaces the instructions entirely, and suppresses the arrow with them. `messages` overrides the built-in English copy, including the install button label. `showArrow` turns the pointer off.
 
-<ComponentPreview
-  name="add-to-homescreen-variants"
-  description="Every state the component can reach, pinned with the platform and browser props."
-/>
+<ComponentPreview name="add-to-homescreen-variants" />
 
 ## Accessibility
 

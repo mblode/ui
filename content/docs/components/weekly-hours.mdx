@@ -4,49 +4,11 @@ description: Set opening hours for each day of the week, with multiple ranges pe
 component: true
 ---
 
-<ComponentPreview
-  name="weekly-hours-demo"
-  description="A week of opening hours with a split Wednesday and a closed Sunday."
-  previewClassName="h-[42rem]"
-/>
+<ComponentPreview name="weekly-hours-demo" previewClassName="h-[42rem]" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/weekly-hours.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install blode-icons-react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="weekly-hours" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="weekly-hours" />
 
 ## Usage
 
@@ -122,8 +84,4 @@ Times use the `tabular-figures` utility so the columns hold still as values chan
 
 `WeeklyHours` takes no dependency on a form library. Wire it up with a `Controller`, as you would any other controlled input.
 
-<ComponentPreview
-  name="weekly-hours-rhf"
-  description="Weekly hours inside a react-hook-form form with a Zod schema."
-  previewClassName="h-[90rem]"
-/>
+<ComponentPreview name="weekly-hours-rhf" previewClassName="h-[90rem]" />

@@ -4,54 +4,46 @@ description: Build list rows with media, content, and actions.
 component: true
 ---
 
-<ComponentPreview
-  name="item-demo"
-  description="A late invoice and a link to files that need review."
-/>
+<ComponentPreview name="item-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/item.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="item" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="item" />
 
 ## Usage
 
 ```tsx
-import { Item, ItemActions, ItemContent, ItemTitle } from "@/components/ui/item";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
 ```
 
 ```tsx
 <Item variant="outline">
   <ItemContent>
-    <ItemTitle>Item title</ItemTitle>
+    <ItemTitle>Northwind redesign</ItemTitle>
+    <ItemDescription>Due 14 March</ItemDescription>
   </ItemContent>
-  <ItemActions>...</ItemActions>
+  <ItemActions>
+    <Button variant="outline" size="sm">
+      Open project
+    </Button>
+  </ItemActions>
 </Item>
 ```
+
+## Examples
+
+### Variants
+
+<ComponentPreview name="item-variant" />
+
+### Group
+
+`ItemGroup` stacks items. Give outlined ones a `gap`, and put `ItemSeparator` between plain ones.
+
+<ComponentPreview name="item-group" />
+
+### As a link
+
+Pass a link to `render` to make the whole row the target.
+
+<ComponentPreview name="item-link" />

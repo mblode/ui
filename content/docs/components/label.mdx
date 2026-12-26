@@ -3,49 +3,14 @@ title: Label
 description: Renders an accessible label associated with controls.
 component: true
 links:
-  doc: https://base-ui.com/react/components/label
-  api: https://base-ui.com/react/components/label
+  doc: https://base-ui.com/react/components/field
 ---
 
-<ComponentPreview name="label-demo" description="A label for a checkbox." />
+<ComponentPreview name="label-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/label.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="label" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="label" />
 
 ## Usage
 
@@ -54,5 +19,5 @@ import { Label } from "@/components/ui/label";
 ```
 
 ```tsx
-<Label htmlFor="email">Your email address</Label>
+<Label htmlFor="email">Work email</Label>
 ```

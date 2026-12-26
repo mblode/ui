@@ -4,58 +4,22 @@ description: Build rich top-level navigation with dropdown content panels.
 component: true
 links:
   doc: https://base-ui.com/react/components/navigation-menu
-  api: https://base-ui.com/react/components/navigation-menu
 ---
 
-<ComponentPreview
-  name="navigation-menu-demo"
-  description="A site menu with product and resource panels."
-/>
+<ComponentPreview name="navigation-menu-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/navigation-menu.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="navigation-menu" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="navigation-menu" />
 
 ## Usage
 
 ```tsx
 import {
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
+  NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
@@ -65,7 +29,11 @@ import {
 <NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Services</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/services/branding">Branding</NavigationMenuLink>
+        <NavigationMenuLink href="/services/websites">Websites</NavigationMenuLink>
+      </NavigationMenuContent>
     </NavigationMenuItem>
   </NavigationMenuList>
 </NavigationMenu>

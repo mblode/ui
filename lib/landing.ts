@@ -102,7 +102,7 @@ ${agentPrompt}
 To run it by hand in a new project:
 
 \`\`\`bash
-npx shadcn@latest init https://blode.co/ui/r/ui.json
+npx shadcn@latest init https://blode.co/ui/r/ui.json --template next --name my-app
 \`\`\`
 
 [Install guide](${siteUrl}/docs/installation.md)

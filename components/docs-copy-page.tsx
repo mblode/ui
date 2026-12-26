@@ -2,27 +2,20 @@
 
 import { ChevronDownIcon } from "blode-icons-react";
 
+import { asset, siteUrl } from "@/config/site";
 import { CopyIcon, useCopyState } from "@/components/copy-state";
 import { Button } from "@/registry/default/ui/button";
+import { ButtonGroup, ButtonGroupSeparator } from "@/registry/default/ui/button-group";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/registry/default/ui/dropdown-menu";
-import {
-  Popover,
-  PopoverAnchor,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/registry/default/ui/popover";
-import { Separator } from "@/registry/default/ui/separator";
 
 function getPromptUrl(baseURL: string, url: string) {
   return `${baseURL}?q=${encodeURIComponent(
-    `I'm looking at this Blode UI documentation: ${url}.
-Help me understand how to use it. Be ready to explain concepts, give examples, or help debug based on it.
-  `,
+    `Read ${url}.md, a page of the Blode UI docs, and help me use it. Be ready to explain it, give examples and help debug.`,
   )}`;
 }
 
@@ -78,73 +71,50 @@ const menuItems = {
   ),
 };
 
-export function DocsCopyPage({ page, url }: { page: string; url: string }) {
+const fetchMarkdown = async (slug: string) => {
+  const response = await fetch(asset(`${slug}.md`));
+  if (!response.ok) {
+    throw new Error(`No Markdown for ${slug}`);
+  }
+  return response.text();
+};
+
+export function DocsCopyPage({ slug }: { slug: string }) {
   const { copy, state } = useCopyState();
+  const url = `${siteUrl}${slug}`;
 
   return (
-    <Popover>
-      <div className="group/buttons relative flex rounded-lg bg-secondary *:[[data-slot=button]]:focus-visible:relative *:[[data-slot=button]]:focus-visible:z-10">
-        <PopoverAnchor />
-        <Button
-          className="h-8 shadow-none md:h-7 md:text-[0.8rem]"
-          onClick={() => copy(page)}
-          size="sm"
-          variant="secondary"
-        >
-          <CopyIcon state={state} />
-          {state === "error" ? "Copy failed" : "Copy Page"}
-        </Button>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild className="hidden sm:flex">
+    <ButtonGroup>
+      <Button
+        className="h-8 md:h-7 md:text-[0.8rem]"
+        data-state={state}
+        onClick={() => copy(() => fetchMarkdown(slug))}
+        size="sm"
+        variant="secondary"
+      >
+        <CopyIcon state={state} />
+        {state === "error" ? "Copy failed" : "Copy page"}
+      </Button>
+      <ButtonGroupSeparator />
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
             <Button
               aria-label="More ways to use this page"
-              className="peer -ml-0.5 size-8 shadow-none md:size-7 md:text-[0.8rem]"
-              size="sm"
+              className="size-8 md:size-7"
+              size="icon"
               variant="secondary"
-            >
-              <ChevronDownIcon className="rotate-180 sm:rotate-0" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="animate-none! rounded-lg shadow-none">
-            {Object.entries(menuItems).map(([key, value]) => (
-              <DropdownMenuItem asChild key={key}>
-                {value(url)}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <Separator
-          className="!bg-foreground/5 !h-6 sm:!h-5 absolute top-1 right-8 z-0 peer-focus-visible:opacity-0 sm:right-7"
-          orientation="vertical"
-        />
-        <PopoverTrigger asChild className="flex sm:hidden">
-          <Button
-            aria-label="More ways to use this page"
-            className="peer -ml-0.5 size-8 shadow-none md:size-7 md:text-[0.8rem]"
-            size="sm"
-            variant="secondary"
-          >
-            <ChevronDownIcon className="rotate-180 sm:rotate-0" />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent
-          align="start"
-          aria-label="More ways to use this page"
-          className="!origin-center w-52 rounded-lg bg-background/70 p-1 shadow-none backdrop-blur-sm dark:bg-background/60"
+            />
+          }
         >
-          {Object.entries(menuItems).map(([key, value]) => (
-            <Button
-              asChild
-              className="w-full justify-start font-normal text-base *:[svg]:text-muted-foreground"
-              key={key}
-              size="lg"
-              variant="ghost"
-            >
-              {value(url)}
-            </Button>
+          <ChevronDownIcon />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-48">
+          {Object.entries(menuItems).map(([key, link]) => (
+            <DropdownMenuItem key={key} render={link(url)} />
           ))}
-        </PopoverContent>
-      </div>
-    </Popover>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </ButtonGroup>
   );
 }

@@ -30,38 +30,33 @@ function flattenToc(toc: TocData, depth = 2): FlatItem[] {
   return result;
 }
 
+/** Just below the sticky header, where a heading lands when its link is clicked. */
+const READING_LINE = 120;
+
+/** The section being read: the last heading to pass the reading line. */
 function useActiveItem(itemIds: string[]) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: "0% 0% -80% 0%" },
-    );
+    const update = () => {
+      const { clientHeight, scrollHeight, scrollTop } = document.documentElement;
+      // The last sections of a page can be too short to ever reach the line.
+      const isAtEnd = scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 2;
+      const passed = itemIds.filter((id) => {
+        // By id, not a selector: a slug can start with a digit.
+        // oxlint-disable-next-line unicorn/prefer-query-selector
+        const heading = document.getElementById(id);
+        return heading && (isAtEnd || heading.getBoundingClientRect().top <= READING_LINE);
+      });
+      setActiveId(passed.at(-1) ?? null);
+    };
 
-    // CSS.escape: heading slugs are not always valid CSS identifiers. A leading digit
-    // ("11-03-2024-day_outside-colour") or a dot makes `#${id}` a syntax error, which
-    // throws out of the effect and takes the whole page down with the error boundary.
-    for (const id of itemIds ?? []) {
-      const element = document.querySelector(`#${CSS.escape(id)}`);
-      if (element) {
-        observer.observe(element);
-      }
-    }
-
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      for (const id of itemIds ?? []) {
-        const element = document.querySelector(`#${CSS.escape(id)}`);
-        if (element) {
-          observer.unobserve(element);
-        }
-      }
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, [itemIds]);
 
@@ -83,13 +78,19 @@ export function TableOfContents({ toc, className }: TocProps) {
   }
 
   return (
-    <div className={cn("flex flex-col gap-2 p-4 pt-0 text-sm", className)}>
-      <p className="sticky top-0 h-6 bg-background font-medium text-muted-foreground text-xs">
-        On This Page
+    <nav
+      aria-labelledby="toc-title"
+      className={cn("flex flex-col gap-2 p-4 pt-0 text-sm", className)}
+    >
+      <p
+        className="sticky top-0 h-6 bg-background font-medium text-muted-foreground text-xs"
+        id="toc-title"
+      >
+        On this page
       </p>
       {flatItems.map((item) => (
         <a
-          className="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground data-[depth=3]:pl-4 data-[depth=4]:pl-6 data-[active=true]:text-foreground"
+          className="rounded-sm text-[0.8rem] text-muted-foreground no-underline outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring hover:text-foreground data-[depth=3]:pl-4 data-[depth=4]:pl-6 data-[active=true]:text-foreground"
           aria-current={item.url === `#${activeHeading}` ? "location" : undefined}
           data-active={item.url === `#${activeHeading}`}
           data-depth={item.depth}
@@ -99,6 +100,6 @@ export function TableOfContents({ toc, className }: TocProps) {
           {item.title}
         </a>
       ))}
-    </div>
+    </nav>
   );
 }

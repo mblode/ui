@@ -1,42 +1,14 @@
 ---
 title: Skeleton
-description: Use to show a placeholder while content is loading.
+description: A placeholder in the shape of content that is still loading.
 component: true
 ---
 
-<ComponentPreview name="skeleton-demo" description="A skeleton component." />
+<ComponentPreview name="skeleton-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/skeleton.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="skeleton" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="skeleton" />
 
 ## Usage
 
@@ -45,14 +17,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 ```
 
 ```tsx
-<Skeleton className="w-[100px] h-[20px] rounded-full" />
+<Skeleton className="h-5 w-24 rounded-full" />
 ```
 
 ## Examples
 
 ### Card
 
-<ComponentPreview
-  name="skeleton-card"
-  description="A card with skeleton showing a loading state."
-/>
+<ComponentPreview name="skeleton-card" />

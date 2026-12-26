@@ -45,7 +45,10 @@ Node 22.12 or later (vitest and oxlint's floor; Next 16 alone needs 20.9); verif
 - **Icons**: use `blode-icons-react`; don't install other icon libraries.
 - **Base UI primitives**: Components wrap Base UI. Preserve Base UI's accessibility patterns (proper `aria-*` attributes, keyboard navigation).
 - **CVA + cn**: Use `cva` for variant definitions and `cn()` for class merging. Registry components import it straight from the package (`import { cn } from "cn"`), as the shadcn CLI writes it; the site itself uses `@/lib/utils`. It comes from the [`cn`](https://github.com/shadcn-ui/cn) package, which does clsx-style joining and Tailwind conflict resolution in one call. `clsx` and `tailwind-merge` are no longer direct dependencies; don't reintroduce them.
-- **Content collections**: MDX docs use `@content-collections/core`. Two collections: `documents` (docs) and `pages`.
+- **Content collections**: MDX docs use `@content-collections/core`, in one collection, `documents`. Its config cannot resolve `@/`, so `content-collections.ts` and everything it imports use relative paths.
+- **Write a doc once.** `<Installation name="button" />` becomes the install tabs, and `<ComponentPreview name="button-demo" />` gets the demo's source as its code panel. `lib/doc-source.ts` builds both from the registry, and makes the plain Markdown that `.md` addresses and `llms.txt` serve. Never paste an install command or a component's source into a component page.
+- **Navigation comes from the categories.** The sidebar, search, previous and next links and the catalogue all read `config/component-categories.ts`, so a new page needs one entry there. `config/docs.test.ts` fails without it, and when a page repeats a demo or names one that does not exist.
+- **Delete a demo when the last page stops showing it**: the file and its entry in `registry/default/examples/_registry.ts`.
 
 ## Gotchas
 
@@ -54,7 +57,7 @@ Node 22.12 or later (vitest and oxlint's floor; Next 16 alone needs 20.9); verif
 - The registry build publishes only the types listed in `registry/item-types.ts`.
 - **Write Blode dependencies as `@blode/<item>`.** A bare name in `registryDependencies` resolves to shadcn's registry, so the consumer gets shadcn's button. Demos are not published and use bare names.
 - **Use `render`, not `asChild`, inside registry components, and accept `render` on every part that takes `asChild`.** The CLI rewrites `asChild` JSX to `render` when it installs into a Base UI project, so a part without `render` works here and fails to compile there.
-- A demo's code panel can show old source after you edit the demo, because content-collections caches the compiled MDX. Delete `.content-collections/cache` and rebuild. A fresh checkout is not affected.
+- In `npm run dev`, a demo's code panel keeps the old source until its page is recompiled. Save the `.mdx` file or restart. A build is always right, because the source is part of what it compiles.
 - `npm run check:registry-deps` fails on bare Blode names, unknown items, missing files, wrong folder types, undeclared imports and relative imports, and `build:registry` stops on an item it cannot read.
 - `registry:base` items can ship without source files.
 - Dark mode uses a custom variant, `@custom-variant dark (&:is(.dark *));` in `styles/globals.css`, not Tailwind's built-in dark mode.
@@ -115,6 +118,10 @@ Do not "fix" these back toward upstream.
 The landing page's main button copies `agentPrompt` from `lib/landing.ts`, and `llms.txt` and the landing page's Markdown carry the same text. With no keyboard attached, shadcn stops at a question and still exits 0, so a command that asks anything reads as a success with nothing installed. Before changing a command in it, or the dependencies of `@blode/ui`, run it with `</dev/null` against an empty folder, a plain app and a stock shadcn app, then grep the CSS for `--field-radius`.
 
 `@blode/ui` has no `registryDependencies` for that reason. It used to pull `@blode/utils`, whose `lib/utils.ts` differed from shadcn's by a semicolon, and every project already on shadcn stopped there without its tokens.
+
+## Installing into a new app
+
+`init … --template <name>` writes shadcn's stock `button.tsx` before Blode's button arrives, so `add @blode/button` then stops at an overwrite prompt and exits 0. Checked on 25 Dec 2026 in Next, Vite, Astro, React Router and TanStack Start. Every install guide uses `--overwrite` for the button; keep it there.
 
 ## Registry directory
 

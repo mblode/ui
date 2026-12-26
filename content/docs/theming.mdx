@@ -1,232 +1,155 @@
 ---
 title: Theming
-description: Using CSS variables and colour utilities for theming.
+description: Change the colours, radius, fields and fonts of every component from your CSS.
 ---
 
-You can choose between using CSS variables (recommended) or utility classes for theming.
+Every component reads its colours, corners and sizes from CSS variables. `@blode/ui` writes them into your global CSS, so you change a value there and every component follows.
 
-## CSS Variables
+Try a colour, radius and font in the [Theme Visualiser](/theme-visualizer), then copy the CSS.
 
-```tsx /bg-background/ /text-foreground/
-<div className="bg-background text-foreground" />
-```
+## Change a colour
 
-To use CSS variables for theming set `tailwind.cssVariables` to `true` in your `components.json` file.
+Set the variable in `:root` for light mode and in `.dark` for dark mode:
 
-```json {8} title="components.json" showLineNumbers
-{
-  "style": "new-york",
-  "rsc": true,
-  "tailwind": {
-    "config": "",
-    "css": "styles/globals.css",
-    "baseColor": "neutral",
-    "cssVariables": true
-  },
-  "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/utils",
-    "ui": "@/components/ui",
-    "lib": "@/lib",
-    "hooks": "@/hooks"
-  },
-  "iconLibrary": "blode-icons-react"
-}
-```
-
-## Convention
-
-We use a simple `background` and `foreground` convention for colours. The `background` variable is used for the background colour of the component and the `foreground` variable is used for the text colour.
-
-<Callout className="mt-4">
-
-The `background` suffix is omitted when the variable is used for the background colour of the component.
-
-</Callout>
-
-Given the following CSS variables:
-
-```css
---primary: oklch(0.205 0 0);
---primary-foreground: oklch(0.985 0 0);
-```
-
-The `background` colour of the following component will be `var(--primary)` and the `foreground` colour will be `var(--primary-foreground)`.
-
-```tsx
-<div className="bg-primary text-primary-foreground">Hello</div>
-```
-
-## List of variables
-
-Here’s the list of variables available for customization:
-
-```css title="styles/globals.css" showLineNumbers
+```css title="globals.css"
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.97 0.01 17);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --surface: oklch(0.98 0 0);
-  --surface-foreground: var(--foreground);
-  --code: var(--surface);
-  --code-foreground: var(--surface-foreground);
-  --code-highlight: oklch(0.96 0 0);
-  --code-number: oklch(0.56 0 0);
-  --selection: oklch(0.145 0 0);
-  --selection-foreground: oklch(1 0 0);
-  --overlay: rgba(193, 201, 210, 0.7);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.58 0.22 27);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.439 0 0);
-  --surface: oklch(0.2 0 0);
-  --surface-foreground: oklch(0.708 0 0);
-  --code: var(--surface);
-  --code-foreground: var(--surface-foreground);
-  --code-highlight: oklch(0.27 0 0);
-  --code-number: oklch(0.72 0 0);
-  --selection: oklch(0.922 0 0);
-  --selection-foreground: oklch(0.205 0 0);
-  --overlay: rgba(43, 53, 68, 0.7);
+}
+```
+
+Then use the names as Tailwind classes:
+
+```tsx
+<div className="bg-primary text-primary-foreground">Paid</div>
+```
+
+A name on its own is a background. The same name with `-foreground` is the text and icons that sit on it. When you change one, check that the pair still has a contrast of 4.5:1.
+
+## Colours
+
+| Token         | Use it for                                                       |
+| ------------- | ---------------------------------------------------------------- |
+| `background`  | The page. Its `foreground` is the main text colour.              |
+| `card`        | Panels on the page.                                              |
+| `popover`     | Menus, popovers, selects and dialogs.                            |
+| `primary`     | The main action.                                                 |
+| `secondary`   | Quieter actions.                                                 |
+| `muted`       | Quiet fills. `muted-foreground` is for secondary text.           |
+| `accent`      | The highlighted item in a menu or a list.                        |
+| `destructive` | Deleting, and errors.                                            |
+| `success`     | Something finished or was paid.                                  |
+| `warning`     | Something needs attention soon.                                  |
+| `border`      | Lines between things.                                            |
+| `input`       | The edge of a field. `input-hover` is its hover state.           |
+| `ring`        | The focus ring.                                                  |
+| `overlay`     | The layer behind a dialog.                                       |
+| `surface`     | Tinted areas such as code blocks, which also have `code`.        |
+| `sidebar`     | The sidebar, which has its own `primary`, `accent` and `border`. |
+
+`success`, `warning` and their foregrounds ship in `@blode/ui`. In dark mode the status colours get brighter, so their text is near-black there, not white.
+
+## Add a colour
+
+Define the pair in both modes, then map it so Tailwind makes the classes:
+
+```css title="globals.css"
+:root {
+  --brand: oklch(0.55 0.2 280);
+  --brand-foreground: oklch(1 0 0);
+}
+
+.dark {
+  --brand: oklch(0.72 0.15 280);
+  --brand-foreground: oklch(0.2 0.05 280);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+}
+```
+
+Now `bg-brand` and `text-brand-foreground` work.
+
+## Radius
+
+One variable sets every corner:
+
+```css title="globals.css"
+:root {
+  --radius: 0.625rem;
+}
+```
+
+Each step adds or removes a fixed amount, from `rounded-sm` at 4px less to `rounded-4xl` at 16px more. shadcn/ui multiplies instead, so at a large radius its big panels get much rounder than Blode’s.
+
+## Fields
+
+Inputs, selects and field-sized buttons share these, so they line up in a row:
+
+```css title="globals.css"
+@theme inline {
+  --field-height: 48px;
+  --field-height-sm: 40px;
+  --field-radius: var(--radius-2xl);
+  --field-padding-x: 1rem;
+  --field-padding-y: 12px;
 }
 ```
 
 ## Shadows
 
-Here’s the list of shadow variables available for customization:
+| Class            | Use it for                                                    |
+| ---------------- | ------------------------------------------------------------- |
+| `shadow-input`   | Fields.                                                       |
+| `shadow-sm`      | Slider thumbs, the selected tab and other small raised parts. |
+| `shadow-popover` | Menus, popovers and other floating layers.                    |
+| `shadow-lg`      | Dialogs, sheets and drawers.                                  |
 
-```css title="styles/globals.css"
+`shadow-popover` and `shadow-lg` take their colour from `--elevation-key` and `--elevation-ambient`, which are darker in dark mode.
+
+## Fonts
+
+This site uses [Inter](https://rsms.me/inter/) for text and [Geist Mono](https://vercel.com/font) for code. `@blode/ui` doesn’t set a font, so your app keeps its own. To use the same pair in Next.js, load them in the root layout:
+
+```tsx title="app/layout.tsx"
+import { Geist_Mono, Inter } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+Then map them in your global CSS:
+
+```css title="globals.css"
 @theme inline {
-  --shadow-soft: 0 15px 50px 0 rgba(27, 32, 50, 0.1);
-  --shadow-input: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-popover:
-    0 24px 40px -12px oklch(0.255 0.078 116.06 / 0.08),
-    0 16px 28px -8px oklch(0.255 0.078 116.06 / 0.04),
-    0 4px 6px -2px oklch(0.255 0.078 116.06 / 0.04), 0 0 2px 0 oklch(0.255 0.078 116.06 / 0.04),
-    0 0 0 1px oklch(0.255 0.078 116.06 / 0.04);
-  --shadow-xs:
-    0 0 0 1px rgba(51, 51, 51, 0.04), 0 4px 8px -2px rgba(51, 51, 51, 0.06),
-    0 2px 4px rgba(51, 51, 51, 0.04), 0 1px 2px rgba(51, 51, 51, 0.04),
-    inset 0 -1px 1px -0.5px rgba(51, 51, 51, 0.06);
-  --shadow-sm:
-    0 0 0 1px rgba(51, 51, 51, 0.04), 0 16px 8px -8px rgba(51, 51, 51, 0.01),
-    0 12px 6px -6px rgba(51, 51, 51, 0.02), 0 5px 5px -2.5px rgba(51, 51, 51, 0.08),
-    0 1px 3px -1.5px rgba(51, 51, 51, 0.16), inset 0 -0.5px 0.5px rgba(51, 51, 51, 0.08);
-  --shadow-md:
-    0 0 0 1px rgba(51, 51, 51, 0.04), 0 1px 1px 0.5px rgba(51, 51, 51, 0.04),
-    0 3px 3px -1.5px rgba(51, 51, 51, 0.02), 0 6px 6px -3px rgba(51, 51, 51, 0.04),
-    0 12px 12px -6px rgba(51, 51, 51, 0.04), 0 24px 24px -12px rgba(51, 51, 51, 0.04),
-    0 48px 48px -24px rgba(51, 51, 51, 0.04), inset 0 -1px 1px -0.5px rgba(51, 51, 51, 0.06);
-  --shadow-lg:
-    0 0 0 1px rgba(51, 51, 51, 0.04), 0 1px 1px 0.5px rgba(51, 51, 51, 0.04),
-    0 3px 3px -1.5px rgba(51, 51, 51, 0.02), 0 6px 6px -3px rgba(51, 51, 51, 0.04),
-    0 12px 12px -6px rgba(51, 51, 51, 0.04), 0 24px 24px -12px rgba(51, 51, 51, 0.04),
-    0 48px 48px -24px rgba(51, 51, 51, 0.04), 0 96px 96px -32px rgba(51, 51, 51, 0.06),
-    inset 0 -1px 1px -0.5px rgba(51, 51, 51, 0.06);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
 }
 ```
 
-You can use shadow utilities in your components.
+For numbers in columns or counters, use the `tabular-figures` class. It switches to the mono font so digits line up.
 
-```tsx /shadow-sm/ /shadow-popover/
-<div className="shadow-sm" />
-<div className="shadow-popover" />
+## Dark mode
+
+Dark mode follows a `.dark` class on a parent, usually `<html>`. In Next.js, [next-themes](https://github.com/pacocoursey/next-themes) adds it for you:
+
+```tsx
+<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+  {children}
+</ThemeProvider>
 ```
-
-## Adding new colors
-
-To add new colors, you need to add them to your CSS file under the `:root` and `.dark` selectors. Then, use the `@theme inline` directive to make the colors available as Tailwind utilities.
-
-```css title="styles/globals.css" showLineNumbers
-:root {
-  --warning: oklch(0.84 0.16 84);
-  --warning-foreground: oklch(0.28 0.07 46);
-}
-
-.dark {
-  --warning: oklch(0.41 0.11 46);
-  --warning-foreground: oklch(0.99 0.02 95);
-}
-
-@theme inline {
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
-}
-```
-
-You can now use the `warning` utility class in your components.
-
-```tsx /bg-warning/ /text-warning-foreground/
-<div className="bg-warning text-warning-foreground" />
-```
-
-## Other colour formats
-
-See the [Tailwind CSS documentation](https://tailwindcss.com/docs/colors) for more information on using colours in Tailwind CSS.
-
-## Base Colors
-
-The available base colors are: **Neutral**, **Stone**, **Zinc**, **Mauve**, **Olive**, **Mist**, and **Taupe**.
-
-You can set the base colour when initialising your project using a preset or by updating the `baseColor` field in your `components.json` file.

@@ -4,48 +4,11 @@ description: Open the native share sheet, falling back to copying the link.
 component: true
 ---
 
-<ComponentPreview
-  name="share-demo"
-  description="An icon button that opens the share sheet where the browser has one."
-/>
+<ComponentPreview name="share-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/share.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install blode-icons-react motion sonner
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="share" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="share" />
 
 ## Usage
 
@@ -76,4 +39,4 @@ The tick appears only once the share resolves, so it means the sheet actually co
 Set `showLabel` to render `label` as visible text beside the icon. The accessible name
 then comes from the text itself, not from `aria-label`.
 
-<ComponentPreview name="share-with-text" description="A share button with a visible label." />
+<ComponentPreview name="share-with-text" />

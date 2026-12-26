@@ -8,12 +8,6 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/default/ui/popover";
 
-const EXTERNAL_HREF_PATTERN = /^(?:https?:)?\/\//u;
-
-function isExternalHref(href: string) {
-  return EXTERNAL_HREF_PATTERN.test(href);
-}
-
 export function MobileNav({
   items,
   className,
@@ -27,26 +21,23 @@ export function MobileNav({
     <div className={cn("flex items-center gap-1.5", className)}>
       <Popover onOpenChange={setOpen} open={open}>
         <PopoverTrigger asChild>
-          <Button
-            className="!p-0 -ml-3 size-10 touch-manipulation items-center justify-center hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 active:bg-transparent dark:hover:bg-transparent"
-            variant="ghost"
-          >
+          <Button className="-ml-3" size="icon" variant="ghost">
             <div className="relative flex size-4 items-center justify-center">
               <div className="relative size-4">
                 <span
                   className={cn(
-                    "absolute left-0 block h-0.5 w-4 bg-foreground transition-all duration-100",
+                    "absolute left-0 block h-0.5 w-4 bg-foreground transition-[top,rotate] duration-150 ease-move",
                     open ? "top-[0.4rem] -rotate-45" : "top-1",
                   )}
                 />
                 <span
                   className={cn(
-                    "absolute left-0 block h-0.5 w-4 bg-foreground transition-all duration-100",
+                    "absolute left-0 block h-0.5 w-4 bg-foreground transition-[top,rotate] duration-150 ease-move",
                     open ? "top-[0.4rem] rotate-45" : "top-2.5",
                   )}
                 />
               </div>
-              <span className="sr-only">Toggle Menu</span>
+              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
             </div>
           </Button>
         </PopoverTrigger>
@@ -75,24 +66,13 @@ export function MobileNav({
               <div className="flex flex-col gap-4" key={group.title}>
                 <div className="font-medium text-muted-foreground text-sm">{group.title}</div>
                 <div className="flex flex-col gap-3">
-                  {group.items?.map((item) => {
-                    if (!item.href) {
-                      return null;
-                    }
-                    const isExternal = item.external || isExternalHref(item.href);
-                    return (
-                      <MobileLink
-                        className="flex items-center gap-2"
-                        href={item.href}
-                        key={item.href}
-                        onOpenChange={setOpen}
-                        rel={isExternal ? "noreferrer" : undefined}
-                        target={isExternal ? "_blank" : undefined}
-                      >
+                  {group.items?.map((item) =>
+                    item.href ? (
+                      <MobileLink href={item.href} key={item.href} onOpenChange={setOpen}>
                         {item.title}
                       </MobileLink>
-                    );
-                  })}
+                    ) : null,
+                  )}
                 </div>
               </div>
             ))}
@@ -107,26 +87,19 @@ export function MobileNav({
 }
 
 function MobileLink({
+  children,
   href,
   onOpenChange,
-  className,
-  children,
-  onClick,
-  ...props
-}: React.ComponentProps<typeof Link> & {
-  onOpenChange?: (open: boolean) => void;
+}: {
   children: ReactNode;
-  className?: string;
+  href: string;
+  onOpenChange: (open: boolean) => void;
 }) {
   return (
     <Link
-      className={cn("flex items-center gap-2 font-medium text-2xl", className)}
+      className="rounded-md font-medium text-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
       href={href}
-      onClick={(event) => {
-        onClick?.(event);
-        onOpenChange?.(false);
-      }}
-      {...props}
+      onClick={() => onOpenChange(false)}
     >
       {children}
     </Link>

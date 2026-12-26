@@ -1,51 +1,16 @@
 ---
 title: Scroll Area
-description: Augments native scroll functionality for custom, cross-browser styling.
+description: A scrolling region with the same scrollbar in every browser.
 component: true
 links:
   doc: https://base-ui.com/react/components/scroll-area
-  api: https://base-ui.com/react/components/scroll-area
 ---
 
-<ComponentPreview name="scroll-area-demo" description="A project’s recent activity." />
+<ComponentPreview name="scroll-area-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/scroll-area.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="scroll-area" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="scroll-area" />
 
 ## Usage
 
@@ -54,17 +19,15 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 ```
 
 ```tsx
-<ScrollArea className="h-[200px] w-[350px] rounded-md border p-4">
-  Jokester began sneaking into the castle in the middle of the night and leaving jokes all over the
-  place: under the king's pillow, in his soup, even in the royal toilet. The king was furious, but
-  he couldn't seem to stop Jokester. And then, one day, the people of the kingdom discovered that
-  the jokes left by Jokester were so funny that they couldn't help but laugh. And once they started
-  laughing, they couldn't stop.
+<ScrollArea className="h-72 w-48 rounded-md border">
+  {invoices.map((invoice) => (
+    <InvoiceRow key={invoice.id} invoice={invoice} />
+  ))}
 </ScrollArea>
 ```
 
 ## Examples
 
-### Horizontal Scrolling
+### Horizontal
 
 <ComponentPreview name="scroll-area-horizontal-demo" />

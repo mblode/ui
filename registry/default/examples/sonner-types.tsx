@@ -1,49 +1,38 @@
 "use client";
 
 import { toast } from "sonner";
+
 import { Button } from "@/registry/default/ui/button";
 
+const wait = (ms: number) =>
+  // oxlint-disable-next-line promise/avoid-new -- setTimeout has no promise of its own
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+const TYPES = [
+  { label: "Default", show: () => toast("Draft saved") },
+  { label: "Success", show: () => toast.success("Invoice sent to Northwind") },
+  { label: "Info", show: () => toast.info("Lumen Labs opened the invoice") },
+  { label: "Warning", show: () => toast.warning("Fern & Co’s invoice is due tomorrow") },
+  { label: "Error", show: () => toast.error("Couldn’t send the invoice. Try again.") },
+  {
+    label: "Promise",
+    show: () =>
+      toast.promise(wait(2000), {
+        error: "Couldn’t export the invoice. Try again.",
+        loading: "Exporting invoice…",
+        success: "Invoice exported",
+      }),
+  },
+];
+
 export const SonnerTypes = () => (
-  <div className="flex flex-wrap gap-2">
-    <Button onClick={() => toast("Event has been created")} variant="outline">
-      Default
-    </Button>
-    <Button onClick={() => toast.success("Event has been created")} variant="outline">
-      Success
-    </Button>
-    <Button
-      onClick={() => toast.info("Be at the area 10 minutes before the event time")}
-      variant="outline"
-    >
-      Info
-    </Button>
-    <Button
-      onClick={() => toast.warning("Event start time cannot be earlier than 8am")}
-      variant="outline"
-    >
-      Warning
-    </Button>
-    <Button onClick={() => toast.error("Event has not been created")} variant="outline">
-      Error
-    </Button>
-    <Button
-      onClick={() => {
-        toast.promise<{ name: string }>(
-          () => {
-            const { promise, resolve } = Promise.withResolvers<{ name: string }>();
-            setTimeout(() => resolve({ name: "Event" }), 2000);
-            return promise;
-          },
-          {
-            error: "Error",
-            loading: "Loading…",
-            success: (data) => `${data.name} has been created`,
-          },
-        );
-      }}
-      variant="outline"
-    >
-      Promise
-    </Button>
+  <div className="flex flex-wrap justify-center gap-2">
+    {TYPES.map(({ label, show }) => (
+      <Button key={label} onClick={show} variant="outline">
+        {label}
+      </Button>
+    ))}
   </div>
 );

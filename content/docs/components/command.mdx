@@ -1,59 +1,16 @@
 ---
 title: Command
-description: Fast, composable, unstyled command menu for React.
+description: A search box over a list of commands, on the page or in a dialog.
 component: true
 links:
   doc: https://github.com/dip/cmdk
 ---
 
-<ComponentPreview
-  name="command-demo"
-  align="start"
-  className="[&_.preview>div]:max-w-[450px]"
-  description="Actions and places to go in a client work app."
-/>
-
-## About
-
-The `<Command />` component uses the [`cmdk`](https://github.com/dip/cmdk) component by [pacocoursey](https://twitter.com/pacocoursey).
+<ComponentPreview name="command-demo" align="start" className="[&_.preview>div]:max-w-[450px]" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/command.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install cmdk
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="command" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="command" />
 
 ## Usage
 
@@ -73,19 +30,18 @@ import {
 
 ```tsx
 <Command>
-  <CommandInput placeholder="Type a command or search..." />
+  <CommandInput placeholder="Search projects and actions…" />
   <CommandList>
-    <CommandEmpty>No results found.</CommandEmpty>
-    <CommandGroup heading="Suggestions">
-      <CommandItem>Calendar</CommandItem>
-      <CommandItem>Search Emoji</CommandItem>
-      <CommandItem>Calculator</CommandItem>
+    <CommandEmpty>Nothing matches.</CommandEmpty>
+    <CommandGroup heading="Projects">
+      <CommandItem>Northwind redesign</CommandItem>
+      <CommandItem>Halyard brand</CommandItem>
     </CommandGroup>
     <CommandSeparator />
-    <CommandGroup heading="Settings">
-      <CommandItem>Profile</CommandItem>
-      <CommandItem>Billing</CommandItem>
-      <CommandItem>Settings</CommandItem>
+    <CommandGroup heading="Actions">
+      <CommandItem>
+        New invoice <CommandShortcut>N</CommandShortcut>
+      </CommandItem>
     </CommandGroup>
   </CommandList>
 </Command>
@@ -93,43 +49,12 @@ import {
 
 ## Examples
 
-### Dialog
+### In a dialog
 
-<ComponentPreview name="command-dialog" description="A command menu in a dialog" />
+Use `CommandDialog` and open it from a shortcut. Listen for both the Command and Control keys, and prevent the browser’s own shortcut.
 
-To show the command menu in a dialog, use the `<CommandDialog />` component.
+<ComponentPreview name="command-dialog" />
 
-```tsx
-export function CommandMenu() {
-  const [open, setOpen] = React.useState(false);
+To pick a value for a form, use [Combobox](/docs/components/combobox) instead.
 
-  React.useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        setOpen((open) => !open);
-      }
-    };
-    document.addEventListener("keydown", down);
-    return () => document.removeEventListener("keydown", down);
-  }, []);
-
-  return (
-    <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Type a command or search..." />
-      <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup heading="Suggestions">
-          <CommandItem>Calendar</CommandItem>
-          <CommandItem>Search Emoji</CommandItem>
-          <CommandItem>Calculator</CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </CommandDialog>
-  );
-}
-```
-
-### Combobox
-
-You can use the `<Command />` component as a combobox. See the [Combobox](/docs/components/combobox) page for more information.
+[cmdk](https://github.com/dip/cmdk) does the filtering. Give an item `keywords` to match other names for it.

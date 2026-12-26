@@ -5,7 +5,6 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import type { Options } from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
-import { codeImport } from "remark-code-import";
 import remarkGfm from "remark-gfm";
 import { createHighlighter } from "shiki";
 import { visit } from "unist-util-visit";
@@ -13,10 +12,9 @@ import { z } from "zod";
 
 import { componentCount } from "./config/component-count";
 import { siteUrl } from "./config/site";
-import { rehypeComponent } from "./lib/rehype-component";
+import { expandMdx, toMarkdown } from "./lib/doc-source";
 import { rehypeNpmCommand } from "./lib/rehype-npm-command";
 
-const EVENT_META_REGEX = /event="(?<event>[^"]*)"/u;
 const INDEX_PATH_SUFFIX_REGEX = /(?:^|\/)index$/u;
 const WINDOWS_PATH_SEPARATOR_REGEX = /\\/gu;
 const COMPONENT_COUNT_REGEX = /\{componentCount\}/gu;
@@ -34,7 +32,7 @@ const GENERATED_DIR = "lib/generated";
 // The hook is attached after `defineCollection` returns, not passed to it.
 // `onSuccess` is typed against the collection's own transformed document, so
 // inside the call it is an inference site for that type: annotate the parameter
-// and every `Doc` and `Page` in the repo collapses to this shape, leave it
+// and every `Doc` in the repo collapses to this shape, leave it
 // inferred and the type is circular. Assigning afterwards is neither.
 interface Routable {
   published?: boolean;
@@ -88,31 +86,6 @@ const prettyCodeOptions: Options = {
   },
 };
 
-const pages = defineCollection({
-  directory: "content/pages",
-  include: "**/*.mdx",
-  name: "Page",
-  schema: z.object({
-    content: z.string(),
-    description: z.string(),
-    title: z.string(),
-  }),
-  transform: async (document, context) => {
-    const body = await compileMDX(context, document, {
-      remarkPlugins: [codeImport, remarkGfm],
-    });
-    return {
-      ...document,
-      body: {
-        code: body,
-        raw: document.content,
-      },
-      slug: `/${document._meta.path}`,
-      slugAsParams: document._meta.path,
-    };
-  },
-});
-
 const documents = defineCollection({
   directory: "content/docs",
   include: "**/*.mdx",
@@ -152,10 +125,10 @@ const documents = defineCollection({
     const slugAsParams = document._meta.path
       .replaceAll(WINDOWS_PATH_SEPARATOR_REGEX, "/")
       .replace(INDEX_PATH_SUFFIX_REGEX, "");
-    const body = await compileMDX(context, document, {
+    const expanded = { ...document, content: expandMdx(document.content) };
+    const body = await compileMDX(context, expanded, {
       rehypePlugins: [
         rehypeSlug,
-        rehypeComponent,
         () => (tree) => {
           visit(tree, (node) => {
             if (node?.type === "element" && node?.tagName === "pre") {
@@ -163,17 +136,7 @@ const documents = defineCollection({
               if (codeEl.tagName !== "code") {
                 return;
               }
-              if (codeEl.data?.meta) {
-                // Extract event from meta and pass it down the tree.
-                const match = codeEl.data?.meta.match(EVENT_META_REGEX);
-                if (match) {
-                  node.__event__ = match ? match[1] : null;
-                  codeEl.data.meta = codeEl.data.meta.replace(EVENT_META_REGEX, "");
-                }
-              }
               node.__rawString__ = codeEl.children?.[0].value;
-              node.__src__ = node.properties?.__src__;
-              node.__style__ = node.properties?.__style__;
             }
           });
         },
@@ -192,18 +155,6 @@ const documents = defineCollection({
 
               preElement.properties.__withMeta__ = node.children.at(0).tagName === "div";
               preElement.properties.__rawString__ = node.__rawString__;
-
-              if (node.__src__) {
-                preElement.properties.__src__ = node.__src__;
-              }
-
-              if (node.__event__) {
-                preElement.properties.__event__ = node.__event__;
-              }
-
-              if (node.__style__) {
-                preElement.properties.__style__ = node.__style__;
-              }
 
               const codeElement = preElement.children?.[0];
               if (codeElement?.type === "element" && codeElement?.tagName === "code") {
@@ -246,13 +197,13 @@ const documents = defineCollection({
           },
         ],
       ],
-      remarkPlugins: [codeImport, remarkGfm],
+      remarkPlugins: [remarkGfm],
     });
     return {
       ...document,
       body: {
         code: body,
-        raw: document.content,
+        raw: toMarkdown(document.content),
       },
       image: `${siteUrl}/og?title=${encodeURI(
         document.title,
@@ -266,5 +217,5 @@ const documents = defineCollection({
 documents.onSuccess = (items: Routable[]) => writeKnownPaths("doc-paths.json", items);
 
 export default defineConfig({
-  content: [documents, pages],
+  content: [documents],
 });

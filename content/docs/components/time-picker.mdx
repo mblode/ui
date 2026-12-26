@@ -4,10 +4,7 @@ description: Choose a time from a stepped list, stored as a locale-independent 2
 component: true
 ---
 
-<ComponentPreview
-  name="time-picker-demo"
-  description="A time picker stepping every fifteen minutes."
-/>
+<ComponentPreview name="time-picker-demo" />
 
 <Callout className="mt-6">
   Reach for `<input type="time">` first. It is one line, it needs no JavaScript, and it
@@ -18,41 +15,7 @@ component: true
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/time-picker.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="time-picker" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="time-picker" />
 
 ## Usage
 
@@ -85,14 +48,8 @@ A `value` that does not sit on the step grid, say a time saved before `step` cha
 
 Constrain the end of a range with `min`, and move it along when the start passes it.
 
-<ComponentPreview
-  name="time-picker-range"
-  description="A start and end pair where the end is always after the start."
-/>
+<ComponentPreview name="time-picker-range" />
 
 ## Forcing a 24-hour clock
 
-<ComponentPreview
-  name="time-picker-24-hour"
-  description="A time picker forced into 24-hour display."
-/>
+<ComponentPreview name="time-picker-24-hour" />

@@ -1,4 +1,4 @@
-import { ChevronDownIcon, DotIcon } from "blode-icons-react";
+import { ChevronDownIcon } from "blode-icons-react";
 import Link from "next/link";
 import {
   Breadcrumb,
@@ -20,35 +20,27 @@ export const BreadcrumbDropdown = () => (
   <Breadcrumb>
     <BreadcrumbList>
       <BreadcrumbItem>
-        <BreadcrumbLink asChild>
-          <Link href="/">Home</Link>
-        </BreadcrumbLink>
+        <BreadcrumbLink render={<Link href="#" />}>Clients</BreadcrumbLink>
       </BreadcrumbItem>
-      <BreadcrumbSeparator>
-        <DotIcon />
-      </BreadcrumbSeparator>
+      <BreadcrumbSeparator />
       <BreadcrumbItem>
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-1" type="button">
-              Components
-              <ChevronDownIcon data-icon="inline-end" />
-            </button>
+          <DropdownMenuTrigger className="flex items-center gap-1 rounded-sm outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+            Northwind
+            <ChevronDownIcon className="size-3.5" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
             <DropdownMenuGroup>
-              <DropdownMenuItem>Documentation</DropdownMenuItem>
-              <DropdownMenuItem>Themes</DropdownMenuItem>
-              <DropdownMenuItem>GitHub</DropdownMenuItem>
+              <DropdownMenuItem>Lumen Labs</DropdownMenuItem>
+              <DropdownMenuItem>Fern &amp; Co</DropdownMenuItem>
+              <DropdownMenuItem>Halyard</DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       </BreadcrumbItem>
-      <BreadcrumbSeparator>
-        <DotIcon />
-      </BreadcrumbSeparator>
+      <BreadcrumbSeparator />
       <BreadcrumbItem>
-        <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        <BreadcrumbPage>Invoices</BreadcrumbPage>
       </BreadcrumbItem>
     </BreadcrumbList>
   </Breadcrumb>

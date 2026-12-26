@@ -4,46 +4,11 @@ description: A chat composer with an auto-resizing textarea, action slots, a sen
 component: true
 ---
 
-<ComponentPreview name="input-message-demo" description="A chat message composer" />
+<ComponentPreview name="input-message-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/input-message.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react motion react-textarea-autosize
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="input-message" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="input-message" />
 
 ## Usage
 
@@ -64,16 +29,10 @@ const [value, setValue] = useState("");
 Wire the `leftSlot` render function to `openFilePicker`, and control attachments with `files` /
 `onFilesChange`. Files can also be dropped directly onto the composer.
 
-<ComponentPreview
-  name="input-message-with-attachments"
-  description="A composer with an attach button and file previews"
-/>
+<ComponentPreview name="input-message-with-attachments" />
 
 ### With slots
 
 Both `leftSlot` and `rightSlot` accept arbitrary content rendered around the built-in send button.
 
-<ComponentPreview
-  name="input-message-with-slots"
-  description="A composer with left and right action slots"
-/>
+<ComponentPreview name="input-message-with-slots" />

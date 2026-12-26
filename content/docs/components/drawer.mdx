@@ -4,51 +4,13 @@ description: Display a panel that slides in from the edge of the screen.
 component: true
 links:
   doc: https://base-ui.com/react/components/drawer
-  api: https://base-ui.com/react/components/drawer
 ---
 
-<ComponentPreview
-  name="drawer-demo"
-  description="A weekly budget to adjust, checked against the last eight weeks."
-/>
+<ComponentPreview name="drawer-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/drawer.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="drawer" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="drawer" />
 
 ## Usage
 
@@ -66,16 +28,19 @@ import {
 ```
 
 ```tsx
-<Drawer swipeDirection="right">
-  <DrawerTrigger>Open drawer</DrawerTrigger>
+<Drawer>
+  <DrawerTrigger>Log time</DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
-      <DrawerTitle>Drawer</DrawerTitle>
-      <DrawerDescription>This drawer uses Base UI's swipeable primitive.</DrawerDescription>
+      <DrawerTitle>Log time</DrawerTitle>
+      <DrawerDescription>Added to the Halyard brand project.</DrawerDescription>
     </DrawerHeader>
+    …
     <DrawerFooter>
-      <DrawerClose>Close</DrawerClose>
+      <DrawerClose>Cancel</DrawerClose>
     </DrawerFooter>
   </DrawerContent>
 </Drawer>
 ```
+
+It opens from the bottom. Set `swipeDirection` to `"left"`, `"right"` or `"up"` for another edge, and dragging that way closes it.

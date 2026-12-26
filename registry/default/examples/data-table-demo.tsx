@@ -29,10 +29,7 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/registry/default/ui/dropdown-menu";
 import { Input } from "@/registry/default/ui/input";
@@ -65,33 +62,28 @@ const features = tableFeatures({
 
 type DataTableFeatures = typeof features;
 
-const data: Payment[] = [
-  {
-    amount: 316,
-    email: "ken99@example.com",
-    id: "m5gr84i9",
-    status: "success",
-  },
-  {
-    amount: 242,
-    email: "Abe45@example.com",
-    id: "3u1reuv4",
-    status: "success",
-  },
+const data: Invoice[] = [
+  { amount: 1250, client: "Northwind", id: "INV-2041", status: "sent" },
+  { amount: 3800, client: "Lumen Labs", id: "INV-2040", status: "paid" },
+  { amount: 640, client: "Fern & Co", id: "INV-2039", status: "overdue" },
+  { amount: 2100, client: "Halyard", id: "INV-2038", status: "paid" },
+  { amount: 475, client: "Northwind", id: "INV-2037", status: "paid" },
 ];
 
-export interface Payment {
+export interface Invoice {
   amount: number;
-  email: string;
+  client: string;
   id: string;
-  status: "pending" | "processing" | "success" | "failed";
+  status: "draft" | "sent" | "paid" | "overdue";
 }
 
-export const columns: ColumnDef<DataTableFeatures, Payment>[] = [
+const money = new Intl.NumberFormat("en-US", { currency: "USD", style: "currency" });
+
+export const columns: ColumnDef<DataTableFeatures, Invoice>[] = [
   {
     cell: ({ row }) => (
       <Checkbox
-        aria-label="Select row"
+        aria-label={`Select ${row.original.id}`}
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
       />
@@ -101,11 +93,17 @@ export const columns: ColumnDef<DataTableFeatures, Payment>[] = [
     header: ({ table }) => (
       <Checkbox
         aria-label="Select all"
-        checked={table.getIsAllPageRowsSelected() || !!table.getIsSomePageRowsSelected()}
+        checked={table.getIsAllPageRowsSelected()}
+        indeterminate={table.getIsSomePageRowsSelected()}
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
       />
     ),
     id: "select",
+  },
+  {
+    accessorKey: "id",
+    cell: ({ row }) => <span className="font-medium">{row.original.id}</span>,
+    header: "Invoice",
   },
   {
     accessorKey: "status",
@@ -113,56 +111,44 @@ export const columns: ColumnDef<DataTableFeatures, Payment>[] = [
     header: "Status",
   },
   {
-    accessorKey: "email",
-    cell: ({ row }) => <div className="lowercase">{row.getValue("email")}</div>,
+    accessorKey: "client",
     header: ({ column }) => (
-      <Button onClick={() => column.toggleSorting(column.getIsSorted() === "asc")} variant="ghost">
-        Email
+      <Button
+        className="-ml-3"
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        variant="ghost"
+      >
+        Client
         <ArrowUpDown />
       </Button>
     ),
   },
   {
     accessorKey: "amount",
-    cell: ({ row }) => {
-      const amount = Number(row.getValue("amount"));
-
-      // Format the amount as a dollar amount.
-      const formatted = new Intl.NumberFormat("en-US", {
-        currency: "USD",
-        style: "currency",
-      }).format(amount);
-
-      return <div className="text-right font-medium">{formatted}</div>;
-    },
+    cell: ({ row }) => (
+      <div className="text-right tabular-figures">{money.format(row.original.amount)}</div>
+    ),
     header: () => <div className="text-right">Amount</div>,
   },
   {
-    cell: ({ row }) => {
-      const payment = row.original;
-
-      return (
-        <DropdownMenu>
-          <DropdownMenuTrigger render={<Button size="icon-xs" variant="ghost" />}>
-            <span className="sr-only">Open menu</span>
-            <MoreHorizontal />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-44">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>Actions</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => navigator.clipboard.writeText(payment.id)}>
-                Copy payment ID
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>View customer</DropdownMenuItem>
-              <DropdownMenuItem>View payment details</DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      );
-    },
+    cell: ({ row }) => (
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button aria-label={`Actions for ${row.original.id}`} size="icon-xs" variant="ghost" />
+          }
+        >
+          <MoreHorizontal />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-44">
+          <DropdownMenuItem>Send reminder</DropdownMenuItem>
+          <DropdownMenuItem>Duplicate invoice</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => navigator.clipboard.writeText(row.original.id)}>
+            Copy invoice number
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ),
     enableHiding: false,
     header: () => <span className="sr-only">Actions</span>,
     id: "actions",
@@ -180,6 +166,7 @@ export const DataTableDemo = () => {
     columns,
     data,
     features,
+    getRowId: (row) => row.id,
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
@@ -196,32 +183,30 @@ export const DataTableDemo = () => {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          aria-label="Filter by email"
+          aria-label="Filter by client"
           className="max-w-sm"
-          onChange={(event) => table.getColumn("email")?.setFilterValue(event.target.value)}
-          placeholder="Filter emails…"
-          value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
+          onChange={(event) => table.getColumn("client")?.setFilterValue(event.target.value)}
+          placeholder="Filter clients…"
+          value={(table.getColumn("client")?.getFilterValue() as string) ?? ""}
         />
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button className="ml-auto" variant="outline" />}>
             Columns <ChevronDown />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-44">
-            <DropdownMenuGroup>
-              {table
-                .getAllColumns()
-                .filter((column) => column.getCanHide())
-                .map((column) => (
-                  <DropdownMenuCheckboxItem
-                    checked={column.getIsVisible()}
-                    className="capitalize"
-                    key={column.id}
-                    onCheckedChange={(value) => column.toggleVisibility(!!value)}
-                  >
-                    {column.id}
-                  </DropdownMenuCheckboxItem>
-                ))}
-            </DropdownMenuGroup>
+            {table
+              .getAllColumns()
+              .filter((column) => column.getCanHide())
+              .map((column) => (
+                <DropdownMenuCheckboxItem
+                  checked={column.getIsVisible()}
+                  className="capitalize"
+                  key={column.id}
+                  onCheckedChange={(value) => column.toggleVisibility(!!value)}
+                >
+                  {column.id}
+                </DropdownMenuCheckboxItem>
+              ))}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -252,19 +237,19 @@ export const DataTableDemo = () => {
             ) : (
               <TableRow>
                 <TableCell className="h-24 text-center" colSpan={columns.length}>
-                  No results.
+                  No invoices match.
                 </TableCell>
               </TableRow>
             )}
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-end space-x-2 py-4">
+      <div className="flex items-center justify-end gap-2 py-4">
         <div className="flex-1 text-muted-foreground text-sm">
           {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
+          {table.getFilteredRowModel().rows.length} selected
         </div>
-        <div className="space-x-2">
+        <div className="flex gap-2">
           <Button
             disabled={!table.getCanPreviousPage()}
             onClick={() => table.previousPage()}

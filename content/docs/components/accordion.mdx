@@ -4,53 +4,16 @@ description: A vertically stacked set of interactive headings that each reveal a
 component: true
 links:
   doc: https://base-ui.com/react/components/accordion
-  api: https://base-ui.com/react/components/accordion
 ---
 
 <ComponentPreview
   name="accordion-demo"
   className="[&_.preview>[data-orientation=vertical]]:sm:max-w-[70%]"
-  description="Three billing questions, one open at a time."
 />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/accordion.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react motion
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="accordion" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="accordion" />
 
 ## Usage
 
@@ -64,17 +27,15 @@ import {
 ```
 
 ```tsx
-<Accordion type="single" collapsible defaultValue="item-1">
-  <AccordionItem value="item-1">
-    <AccordionTrigger>Is it accessible?</AccordionTrigger>
-    <AccordionContent>Yes. It adheres to the WAI-ARIA design pattern.</AccordionContent>
+<Accordion type="single" collapsible defaultValue="hours">
+  <AccordionItem value="hours">
+    <AccordionTrigger>Can I bill by the hour?</AccordionTrigger>
+    <AccordionContent>Yes. Add a rate to the project and log time against it.</AccordionContent>
   </AccordionItem>
 </Accordion>
 ```
 
 ## Composition
-
-Use the following composition to build an `Accordion`:
 
 ```text
 Accordion
@@ -88,46 +49,29 @@ Accordion
 
 ## Examples
 
-### Basic
-
-A basic accordion that shows one item at a time. The first item is open by default.
-
-<ComponentPreview
-  name="accordion-basic"
-  className="[&_.preview>[data-orientation=vertical]]:sm:max-w-[70%]"
-  description="A basic single accordion"
-/>
-
 ### Multiple
 
-Use `type="multiple"` to allow multiple items to be open at the same time.
+Set `type="multiple"` to let several items stay open.
 
 <ComponentPreview
   name="accordion-multiple"
   className="[&_.preview>[data-orientation=vertical]]:sm:max-w-[70%]"
-  description="An accordion with multiple items open"
 />
 
 ### Disabled
 
-Use the `disabled` prop on `AccordionItem` to disable individual items.
+Set `disabled` on an `AccordionItem`.
 
 <ComponentPreview
   name="accordion-disabled"
   className="[&_.preview>[data-orientation=vertical]]:sm:max-w-[70%]"
-  description="An accordion with a disabled item"
 />
 
 ### Card
 
-Wrap the `Accordion` in a `Card` component.
+Put the accordion inside a `Card`.
 
 <ComponentPreview
   name="accordion-card"
   className="[&_.preview>[data-orientation=vertical]]:sm:max-w-[70%]"
-  description="An accordion inside a card"
 />
-
-## API Reference
-
-See the [Base UI Accordion](https://base-ui.com/react/components/accordion) documentation for more information.
