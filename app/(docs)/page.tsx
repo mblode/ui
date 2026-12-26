@@ -3,18 +3,15 @@ import type * as React from "react";
 
 import { JsonLd } from "@/components/json-ld";
 import { ComponentWall } from "@/components/sections/component-wall";
-import { LandingThemeProvider } from "@/components/sections/landing-theme";
-import { BaseUiMedia, SectionViews, TrackedFaq } from "@/components/sections/landing-client";
+import { SectionViews, TrackedFaq } from "@/components/sections/landing-client";
 import ShowcaseHero from "@/components/sections/showcase-hero";
 import { ZoneBreadcrumb } from "@/components/zone-breadcrumb";
 import { componentCount } from "@/config/component-count";
 import { siteConfig, siteUrl } from "@/config/site";
-import { faqs, features, pointOfView, wall } from "@/lib/landing";
+import { faqs, wall } from "@/lib/landing";
 import { constructMetadata } from "@/lib/utils";
 import { zoneRootJsonLd } from "@/lib/zone-schema";
 import { faqJsonLd } from "@/components/marketing/faq";
-import { FeatureRows } from "@/components/marketing/feature-rows";
-import { ScrollablePre } from "@/components/scrollable-pre";
 import { getPagerForPath, PagerNav } from "@/components/pager";
 
 // Ranked at position 8.6 on 73 impressions for three months and earned no
@@ -54,7 +51,7 @@ const pageJsonLd = {
 
 // The `section_viewed` ids: each section's heading id, in page order. The hero
 // is not one of them.
-const sectionIds = ["components", "how-it-works", "faq"];
+const sectionIds = ["components", "faq"];
 
 function SectionHeading({
   children,
@@ -77,45 +74,6 @@ function SectionHeading({
   );
 }
 
-function CodeMedia({ lines }: { lines: React.ReactNode[] }) {
-  return (
-    <div className="overflow-hidden rounded-xl border bg-code">
-      <ScrollablePre className="no-scrollbar overflow-x-auto rounded-xl p-5 font-mono outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-[0.8125rem] text-code-foreground leading-7">
-        <code>
-          {lines.map((line, index) => (
-            // Static lines that never reorder.
-            // oxlint-disable-next-line react/no-array-index-key
-            <span className="block" key={index}>
-              {line}
-            </span>
-          ))}
-        </code>
-      </ScrollablePre>
-    </div>
-  );
-}
-
-const prompt = (
-  <span aria-hidden="true" className="select-none text-muted-foreground">
-    ${" "}
-  </span>
-);
-const comment = (text: string) => <span className="text-muted-foreground">{text}</span>;
-
-const featureMedia = [
-  <BaseUiMedia key="base-ui" />,
-  <CodeMedia
-    key="agent"
-    lines={[
-      <>{prompt}npx skills add mblode/ui</>,
-      "",
-      comment("# from blode.co/ui/design.md"),
-      "Motion confirms a state change and nothing else.",
-      "Focus ring. Always visible, never a glow.",
-    ]}
-  />,
-];
-
 // The landing page is the first entry in the docs sidebar, so it pages
 // forward into the docs like any other page.
 const pager = getPagerForPath("/");
@@ -127,30 +85,17 @@ export default function Home() {
       <SectionViews ids={sectionIds} />
       <div className="h-(--top-spacing) shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col gap-20 px-2 py-6 sm:gap-24 md:px-4 lg:py-8">
-        <LandingThemeProvider>
-          <div className="flex flex-col gap-8">
-            {/* Root page only. The docs and marketing pages have their own navigation. */}
-            <ZoneBreadcrumb product="Blode UI" />
-            <ShowcaseHero />
-          </div>
+        <div className="flex flex-col gap-8">
+          {/* Root page only. The docs and marketing pages have their own navigation. */}
+          <ZoneBreadcrumb product="Blode UI" />
+          <ShowcaseHero />
+        </div>
 
-          <section aria-labelledby="components" className="flex flex-col gap-6">
-            <SectionHeading description={wall.description} id="components">
-              {wall.title}
-            </SectionHeading>
-            <ComponentWall componentCount={componentCount} />
-          </section>
-        </LandingThemeProvider>
-
-        <section aria-labelledby="how-it-works" className="flex flex-col gap-12">
-          <SectionHeading description={pointOfView} id="how-it-works">
-            How it works
+        <section aria-labelledby="components" className="flex flex-col gap-6">
+          <SectionHeading description={wall.description} id="components">
+            {wall.title}
           </SectionHeading>
-          {/* The page's one once-only reveal. It starts well below the fold. */}
-          <FeatureRows
-            items={features.map((feature, index) => ({ ...feature, media: featureMedia[index] }))}
-            reveal
-          />
+          <ComponentWall componentCount={componentCount} />
         </section>
 
         <section aria-labelledby="faq" className="flex flex-col gap-6">

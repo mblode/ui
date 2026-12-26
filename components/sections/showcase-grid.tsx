@@ -202,14 +202,12 @@ export function ShowcaseGrid({
   className,
   onAnnounce,
   slugs,
-  style,
 }: {
   className?: string;
   /** Receives copy results, for a live region the grid's owner renders. */
   onAnnounce?: (message: string) => void;
   /** Doc slugs, in the order to show them. */
   slugs: string[];
-  style?: React.CSSProperties;
 }) {
   const items = React.useMemo(() => getShowcaseItems(slugs), [slugs]);
 
@@ -219,7 +217,6 @@ export function ShowcaseGrid({
         "grid grid-cols-1 gap-px overflow-hidden rounded-xl border bg-card sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4",
         className,
       )}
-      style={style}
     >
       {items.map((item) => (
         <ShowcaseCard key={item.demoName} onAnnounce={onAnnounce} {...item} />

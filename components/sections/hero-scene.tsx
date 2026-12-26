@@ -3,7 +3,6 @@
 import { CheckIcon } from "blode-icons-react";
 import * as React from "react";
 
-import { ThemePicker, useLandingTheme } from "@/components/sections/landing-theme";
 import { Avatar, AvatarFallback, AvatarGroup } from "@/registry/default/ui/avatar";
 import { Button } from "@/registry/default/ui/button";
 import {
@@ -231,28 +230,15 @@ function RetainerCard() {
 
 /**
  * The page's signature moment: a small working product, built only from the
- * registry. Everything in it is live, and the theme picker repaints it through
- * the same variables a project edits.
+ * registry. Everything in it is live.
  */
-export function HeroScene() {
-  const { style } = useLandingTheme();
-
-  return (
-    <div className="flex flex-col gap-3" data-slot="hero-scene">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p className="text-muted-foreground text-sm">
-          Live components. Try them, then switch theme.
-        </p>
-        <ThemePicker className="flex-wrap" />
-      </div>
-      <div
-        className="grid gap-3 rounded-2xl border bg-muted/50 p-3 text-foreground sm:gap-4 sm:p-4 md:grid-cols-2 lg:grid-cols-3"
-        style={style}
-      >
-        <InvoiceCard />
-        <LaunchCard />
-        <RetainerCard />
-      </div>
-    </div>
-  );
-}
+export const HeroScene = () => (
+  <div
+    className="grid gap-3 rounded-2xl border bg-muted/50 p-3 sm:gap-4 sm:p-4 md:grid-cols-2 lg:grid-cols-3"
+    data-slot="hero-scene"
+  >
+    <InvoiceCard />
+    <LaunchCard />
+    <RetainerCard />
+  </div>
+);

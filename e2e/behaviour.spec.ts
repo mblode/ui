@@ -83,15 +83,38 @@ test("landing: the hero invoice keeps its button's width and name while it sends
   await expect(scene.getByRole("button", { name: "Take back invoice" })).toBeVisible();
 });
 
-test("landing: a component group replaces the featured cards", async ({ page }) => {
+test("landing: the hero button copies the agent prompt, and says what to do next", async ({
+  context,
+  page,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/ui");
-  const wall = page.locator('section[aria-labelledby="components"]');
-  await expect(wall.getByRole("link", { exact: true, name: "Combobox" })).toBeVisible();
   await untilInteractive(async () => {
-    await wall.getByRole("button", { name: "Chat and agents" }).click({ timeout: 1000 });
-    await expect(wall.getByRole("link", { exact: true, name: "Trace" })).toBeVisible({
-      timeout: 500,
-    });
+    await page.getByRole("button", { name: "Copy prompt" }).click({ timeout: 1000 });
+    await expect(page.getByText("Paste it into your coding agent.")).toBeVisible({ timeout: 500 });
   });
-  await expect(wall.getByRole("link", { exact: true, name: "Combobox" })).toHaveCount(0);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "npx shadcn@latest add @blode/ui --yes",
+  );
+});
+
+test("landing: a failed copy leaves the prompt on the page to select", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+  });
+  await page.goto("/ui");
+  await untilInteractive(async () => {
+    await page.getByRole("button", { name: "Copy prompt" }).click({ timeout: 1000 });
+    await expect(page.getByText("Set up Blode UI in this project")).toBeVisible({ timeout: 500 });
+  });
+});
+
+test("docs: a page answers with Markdown at its .md address", async ({ request }) => {
+  for (const path of ["/ui/docs.md", "/ui/docs/installation.md", "/ui/docs/components/button.md"]) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()["content-type"], path).toContain("text/markdown");
+  }
+  const missing = await request.get("/ui/docs/not-a-page.md");
+  expect(missing.status()).toBe(404);
 });

@@ -8,7 +8,7 @@ export interface ComponentCategory {
 }
 
 /**
- * How the catalogue and the landing wall group the component docs. Every doc
+ * How the catalogue groups the component docs. Every doc
  * under `/docs/components` belongs to exactly one group;
  * `component-categories.test.ts` fails when one is missing or listed twice.
  */

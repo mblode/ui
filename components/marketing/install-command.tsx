@@ -6,6 +6,7 @@ import * as React from "react";
 import { ScrollablePre } from "@/components/scrollable-pre";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
+import { IconSwap } from "@/registry/default/ui/icon-swap";
 
 interface InstallCommandProps extends Omit<React.ComponentProps<"div">, "onCopy"> {
   command: string;
@@ -60,15 +61,12 @@ const useCopyState = () => {
   return { copy, state };
 };
 
-const CopyIcon = ({ state }: { state: CopyState }) => {
-  if (state === "copied") {
-    return <CheckIcon aria-hidden="true" />;
-  }
-  if (state === "error") {
-    return <CircleAlertIcon aria-hidden="true" />;
-  }
-  return <ClipboardIcon aria-hidden="true" />;
-};
+const CopyIcon = ({ state }: { state: CopyState }) => (
+  <IconSwap
+    icons={{ copied: <CheckIcon />, error: <CircleAlertIcon />, idle: <ClipboardIcon /> }}
+    value={state}
+  />
+);
 
 /**
  * A copyable install command.

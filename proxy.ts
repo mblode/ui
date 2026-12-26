@@ -5,10 +5,13 @@ import docPaths from "@/lib/generated/doc-paths.json";
 // "/" on its own: Next prefixes basePath onto each matcher, and `/ui/(...)`
 // needs the separator, so the second pattern alone misses the zone root.
 export const config = {
-  matcher: ["/", "/((?!_next|api|\\.well-known|r/|[\\w-]+\\.\\w+).*)"],
+  matcher: ["/", "/docs.md", "/((?!_next|api|\\.well-known|r/|[\\w-]+\\.\\w+).*)"],
 };
 
 const MARKDOWN_MEDIA_TYPE = /(?:^|,\s*)text\/markdown(?:\s*;|\s*,|\s*$)/iu;
+// `/docs/components/button.md`: the address an agent tries first, and the one
+// that works for a fetch tool that cannot set an Accept header.
+const MARKDOWN_DOC_PATH = /^(?<doc>\/docs(?:\/.+)?)\.md$/u;
 const TRAILING_SLASHES = /\/+$/u;
 
 /*
@@ -51,9 +54,11 @@ export default function proxy(request: NextRequest) {
   const accept = request.headers.get("accept");
   const pathname = request.nextUrl.pathname.replace(TRAILING_SLASHES, "") || "/";
 
-  if (prefersMarkdown(accept)) {
+  const markdownDoc = MARKDOWN_DOC_PATH.exec(pathname)?.groups?.doc;
+
+  if (markdownDoc || prefersMarkdown(accept)) {
     const url = request.nextUrl.clone();
-    url.pathname = `/api/markdown${pathname === "/" ? "" : pathname}`;
+    url.pathname = `/api/markdown${markdownDoc ?? (pathname === "/" ? "" : pathname)}`;
     const rewritten = NextResponse.rewrite(url);
     rewritten.headers.set("Vary", "Accept");
     return rewritten;

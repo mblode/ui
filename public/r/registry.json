@@ -13,7 +13,6 @@
         "class-variance-authority",
         "blode-icons-react"
       ],
-      "registryDependencies": ["@blode/utils"],
       "cssVars": {
         "theme": {
           "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
