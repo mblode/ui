@@ -4,39 +4,11 @@ description: Display an empty state with optional media, copy, and actions.
 component: true
 ---
 
-<ComponentPreview name="empty-demo" description="An invoice list with nothing in it yet." />
+<ComponentPreview name="empty-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/empty.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="empty" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="empty" />
 
 ## Usage
 
@@ -53,20 +25,17 @@ import {
 ```tsx
 <Empty>
   <EmptyHeader>
-    <EmptyTitle>No Results</EmptyTitle>
-    <EmptyDescription>Try changing your filters.</EmptyDescription>
+    <EmptyTitle>No invoices match</EmptyTitle>
+    <EmptyDescription>Try another client or a wider date range.</EmptyDescription>
   </EmptyHeader>
-  <EmptyContent>...</EmptyContent>
+  <EmptyContent>
+    <Button variant="outline">Clear filters</Button>
+  </EmptyContent>
 </Empty>
 ```
 
 ## Illustration
 
-`EmptyMedia` takes any node, not just an icon. Leave the variant at its default and drop an inline SVG straight in: `variant="icon"` adds the muted 40px tile that suits a glyph and crops an illustration. Reserve this for a first-run state you want to invest in; a glyph is the right weight for a routine empty list.
+`EmptyMedia` takes any node. Use `variant="icon"` for an icon. For a drawing, leave the variant off and put the SVG straight in, coloured with `text-muted` and `text-border` through `currentColor` so it follows the theme. Mark it `aria-hidden`: the title already says what it means.
 
-Draw it in tokens, not hex. `currentColor` on a wrapper carrying `text-muted` for fills and `text-border` for strokes tracks both themes with one asset, and an SVG stays sharp at any density. Mark it `aria-hidden="true"`: the title and description already carry the meaning, so a second announcement is just noise.
-
-<ComponentPreview
-  name="empty-illustration"
-  description="An empty state with a tokenised inline SVG illustration"
-/>
+<ComponentPreview name="empty-illustration" />

@@ -4,39 +4,11 @@ description: A styled native select for simple, accessible option picking.
 component: true
 ---
 
-<ComponentPreview name="native-select-demo" description="A project status picker." />
+<ComponentPreview name="native-select-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/native-select.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="native-select" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="native-select" />
 
 ## Usage
 
@@ -45,8 +17,15 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 ```
 
 ```tsx
-<NativeSelect>
-  <NativeSelectOption value="todo">Todo</NativeSelectOption>
-  <NativeSelectOption value="done">Done</NativeSelectOption>
+<NativeSelect aria-label="Invoice status">
+  <NativeSelectOption value="draft">Draft</NativeSelectOption>
+  <NativeSelectOption value="sent">Sent</NativeSelectOption>
+  <NativeSelectOption value="paid">Paid</NativeSelectOption>
 </NativeSelect>
 ```
+
+## Examples
+
+### Groups
+
+<ComponentPreview name="native-select-groups" />

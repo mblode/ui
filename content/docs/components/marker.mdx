@@ -4,49 +4,17 @@ description: A compact inline status line for activity feeds and transcripts, wi
 component: true
 ---
 
-<ComponentPreview
-  name="marker-demo"
-  description="A stack of markers showing branch, status, and separator states"
-/>
+<ComponentPreview name="marker-demo" />
 
 <Callout className="mt-6">
 
-**Note:** Requires shadcn &ge; 4.12.0 for the `shimmer` utility (used by the streaming marker example).
+The streaming example uses the `shimmer` utility, which needs shadcn 4.12.0 or later.
 
 </Callout>
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/marker.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="marker" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="marker" />
 
 ## Usage
 
@@ -69,40 +37,40 @@ import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
 
 Use the `variant` prop to switch between `default`, `separator`, and `border` styles.
 
-<ComponentPreview name="marker-variants" description="Default, separator, and border markers" />
+<ComponentPreview name="marker-variants" />
 
 ### Icon
 
 Wrap an icon in `MarkerIcon` to lead the line with a glyph.
 
-<ComponentPreview name="marker-icon" description="Markers with leading icons" />
+<ComponentPreview name="marker-icon" />
 
 ### Separator
 
-The `separator` variant centers the content between two rules, useful for timeline dividers.
+The `separator` variant centres the content between two rules, useful for timeline dividers.
 
-<ComponentPreview name="marker-separator" description="Separator markers dividing a timeline" />
+<ComponentPreview name="marker-separator" />
 
 ### Border
 
 The `border` variant adds a bottom rule, useful for row boundaries in a feed.
 
-<ComponentPreview name="marker-border" description="Border markers separating feed rows" />
+<ComponentPreview name="marker-border" />
 
 ### Status
 
 Add a `Spinner` inside `MarkerIcon` and `role="status"` to announce in-progress work.
 
-<ComponentPreview name="marker-status" description="Markers announcing in-progress activity" />
+<ComponentPreview name="marker-status" />
 
 ### Link and button
 
 Use the `render` prop to render the marker as a link or button.
 
-<ComponentPreview name="marker-link-button" description="Markers rendered as a link and a button" />
+<ComponentPreview name="marker-link-button" />
 
 ### Streaming
 
 Apply the `shimmer` utility to `MarkerContent` for a streaming, in-progress effect.
 
-<ComponentPreview name="marker-shimmer" description="Markers with a shimmering streaming effect" />
+<ComponentPreview name="marker-shimmer" />

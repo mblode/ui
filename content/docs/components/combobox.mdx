@@ -4,48 +4,13 @@ description: An autocomplete input with a filterable dropdown list.
 component: true
 links:
   doc: https://base-ui.com/react/components/combobox
-  api: https://base-ui.com/react/components/combobox
 ---
 
-<ComponentPreview name="combobox-demo" description="A client picker that filters as you type." />
+<ComponentPreview name="combobox-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/combobox.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react blode-icons-react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="combobox" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="combobox" />
 
 ## Usage
 
@@ -61,12 +26,12 @@ import {
 ```
 
 ```tsx
-const options = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const;
+const clients = ["Northwind", "Lumen Labs", "Fern & Co", "Halyard"];
 
-<Combobox items={options}>
-  <ComboboxInput placeholder="Select a framework" />
+<Combobox items={clients}>
+  <ComboboxInput placeholder="Choose a client" />
   <ComboboxContent>
-    <ComboboxEmpty>No items found.</ComboboxEmpty>
+    <ComboboxEmpty>No clients match.</ComboboxEmpty>
     <ComboboxList>
       {(item) => (
         <ComboboxItem key={item} value={item}>
@@ -86,7 +51,4 @@ Add `multiple` and swap `ComboboxInput` for `ComboboxChips`. Its child is a func
 that returns one keyed `ComboboxChip` per selected value; the field and its
 placeholder come with it. Backspace in an empty field removes the last chip.
 
-<ComponentPreview
-  name="combobox-multiple"
-  description="A combobox that accepts several picks as chips."
-/>
+<ComponentPreview name="combobox-multiple" />

@@ -1,36 +1,14 @@
 ---
 title: Spinner
 component: true
-date: 2025-05-07
-description: A loading indicator that displays a spinning animation.
-author: Matthew Blode
-published: true
+description: Shows that something is loading.
 ---
 
 <ComponentPreview name="spinner-demo" />
 
 ## Installation
 
-<Tabs defaultValue="cli">
-  <TabsList>
-    <TabsTrigger value="cli">CLI</TabsTrigger>
-    <TabsTrigger value="manual">Manual</TabsTrigger>
-  </TabsList>
-  <TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/spinner.json"
-```
-
-  </TabsContent>
-  <TabsContent value="manual">
-    <Steps>
-      <Step>Copy and paste the following code into your project.</Step>
-      <ComponentSource name="spinner" />
-      <Step>Update the import paths to match your project setup.</Step>
-    </Steps>
-  </TabsContent>
-</Tabs>
+<Installation name="spinner" />
 
 ## Usage
 
@@ -42,27 +20,17 @@ import { Spinner } from "@/components/ui/spinner";
 <Spinner />
 ```
 
+Inside a button, set `loading` on the [Button](/docs/components/button) instead.
+
 ## Examples
 
-### Default
-
-<ComponentPreview name="spinner-demo" />
-
-```tsx
-<Spinner />
-```
-
-### Custom Size
+### Sizes
 
 <ComponentPreview name="spinner-size" />
-
-```tsx
-<Spinner size={24} />
-```
 
 ## Props
 
 | Prop          | Type     | Default | Description                        |
 | ------------- | -------- | ------- | ---------------------------------- |
-| `size`        | `number` | 48      | The size of the spinner in pixels. |
-| `strokeWidth` | `number` | 2       | The width of the spinner stroke.   |
+| `size`        | `number` | `48`    | The size of the spinner in pixels. |
+| `strokeWidth` | `number` | `2`     | The width of the spinner stroke.   |

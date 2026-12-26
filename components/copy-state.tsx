@@ -9,10 +9,20 @@ type CopyState = "idle" | "copied" | "error";
 
 const RESET_MS = 2000;
 
+/** Text, or a function that fetches it. */
+type CopyValue = string | (() => Promise<string>);
+
 /** Whether the text reached the clipboard, which insecure origins do not have. */
-const writeToClipboard = async (value: string) => {
+const writeToClipboard = async (value: CopyValue) => {
   try {
-    await navigator.clipboard.writeText(value);
+    if (typeof value === "string") {
+      await navigator.clipboard.writeText(value);
+    } else {
+      // The write has to start inside the click, or Safari refuses it, so the
+      // clipboard is handed the promise and waits for the text itself.
+      const text = value().then((result) => new Blob([result], { type: "text/plain" }));
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
+    }
     return true;
   } catch {
     return false;
@@ -32,7 +42,7 @@ const useCopyState = () => {
     [],
   );
 
-  const copy = React.useCallback(async (value: string) => {
+  const copy = React.useCallback(async (value: CopyValue) => {
     if (timer.current) {
       clearTimeout(timer.current);
     }

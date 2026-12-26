@@ -4,39 +4,11 @@ description: Compose labels, descriptions, and controls into flexible form rows.
 component: true
 ---
 
-<ComponentPreview name="field-demo" description="Billing details for a client." />
+<ComponentPreview name="field-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/field.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="field" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="field" />
 
 ## Usage
 
@@ -49,6 +21,30 @@ import { Input } from "@/components/ui/input";
 <Field>
   <FieldLabel htmlFor="email">Email</FieldLabel>
   <Input id="email" type="email" />
-  <FieldDescription>We'll only use this for notifications.</FieldDescription>
+  <FieldDescription>Invoices are sent from this address.</FieldDescription>
 </Field>
 ```
+
+## Examples
+
+### Label beside the control
+
+`orientation="responsive"` puts the label beside the control when there is room and above it when there isn’t.
+
+<ComponentPreview name="field-responsive" />
+
+### Switch
+
+<ComponentPreview name="field-switch" />
+
+### Choice cards
+
+Wrap a `Field` in a `FieldLabel` to make the whole card the target.
+
+<ComponentPreview name="field-choice-card" />
+
+### Validation
+
+`FieldError` shows the message and announces it. Set `data-invalid` on the `Field` and `aria-invalid` on the control. This one uses React Hook Form and Zod.
+
+<ComponentPreview name="field-validation" />

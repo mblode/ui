@@ -1,24 +1,12 @@
 export interface NavItem {
-  disabled?: boolean;
-  event?: string;
-  external?: boolean;
   href?: string;
-  icon?: keyof typeof Icons;
-  paid?: boolean;
+  /** Other names search should match. */
+  keywords?: string[];
   title: string;
 }
 
-export interface NavItemWithChildren extends NavItem {
-  items?: NavItemWithChildren[];
-}
-
-export interface MainNavItem extends NavItem {}
-
-export interface SidebarNavItem extends NavItemWithChildren {}
-
-export interface DashboardConfig {
-  mainNav: MainNavItem[];
-  sidebarNav: SidebarNavItem[];
+export interface SidebarNavItem extends NavItem {
+  items?: SidebarNavItem[];
 }
 
 declare module "next/link" {

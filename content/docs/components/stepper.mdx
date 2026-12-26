@@ -4,48 +4,11 @@ description: Show progress through an ordered flow, horizontally or vertically.
 component: true
 ---
 
-<ComponentPreview
-  name="stepper-demo"
-  description="A checkout flow with the active step highlighted."
-/>
+<ComponentPreview name="stepper-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/stepper.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install blode-icons-react class-variance-authority
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="stepper" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="stepper" />
 
 ## Usage
 
@@ -93,15 +56,8 @@ step 9 to step 10.
 
 ## Vertical
 
-<ComponentPreview
-  name="stepper-vertical"
-  description="A vertical stepper with a description under each label."
-  previewClassName="h-96"
-/>
+<ComponentPreview name="stepper-vertical" previewClassName="h-96" />
 
 ## With description
 
-<ComponentPreview
-  name="stepper-with-description"
-  description="Wrap the label and description in StepContent to stack them beside the indicator."
-/>
+<ComponentPreview name="stepper-with-description" />

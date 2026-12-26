@@ -20,12 +20,14 @@ Every component rendered, with its source beside it.
 
 ## Install
 
-Point `init` at the design system. It registers the `@blode` namespace for you, sets the icon library, and writes Blode's tokens into your CSS:
+Create an app with the design system in it, then add a component from inside the app:
 
 ```bash
-npx shadcn@latest init https://blode.co/ui/r/ui.json
-npx shadcn@latest add @blode/button
+npx shadcn@latest init https://blode.co/ui/r/ui.json --template next --name my-app
+npx shadcn@latest add @blode/button --overwrite
 ```
+
+A new app comes with shadcn's own `button.tsx`, and `--overwrite` replaces it. For another framework, change `next` to `vite`, `astro`, `react-router` or `start` (TanStack Start). For an app you already have, leave out `--template` and `--name`.
 
 Already running shadcn? Add the design system yourself. `@blode` is listed in shadcn's registry directory, so no registry setup is needed:
 

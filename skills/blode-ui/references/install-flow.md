@@ -8,11 +8,20 @@ Blode UI is a third-party shadcn registry hosted at `blode.co/ui`. The setup flo
 
 ## Quick Start
 
-For a project that has not been initialised with shadcn yet, point `init` at the design system directly. It self-registers the `@blode` namespace from the item's own `config.registries`, sets `blode-icons-react` as the icon library, and writes Blode's tokens into the stylesheet:
+For a new app, `init` creates it with the design system in place. `--template` also takes `vite`, `astro`, `react-router` and `start` (TanStack Start):
+
+```bash
+npx shadcn@latest init https://blode.co/ui/r/ui.json --template next --name my-app
+npx shadcn@latest add @blode/button --overwrite
+```
+
+`init` writes shadcn's stock `button.tsx`, so without `--overwrite` the `add` stops at a prompt and the stock button stays.
+
+For an existing app that has not been initialised with shadcn yet, point `init` at the design system directly. It self-registers the `@blode` namespace from the item's own `config.registries`, sets `blode-icons-react` as the icon library, and writes Blode's tokens into the stylesheet:
 
 ```bash
 npx shadcn@latest init https://blode.co/ui/r/ui.json
-npx shadcn@latest add @blode/button
+npx shadcn@latest add @blode/button --overwrite
 ```
 
 For a project that already runs shadcn:
@@ -35,12 +44,6 @@ With no keyboard attached, the CLI stops at its first question and still exits 0
 - Confirm that the CSS defines `--field-radius` and that the project builds.
 
 ## Step Breakdown
-
-### Create or initialise a project
-
-```bash
-npx shadcn@latest init
-```
 
 ### Add the design system
 

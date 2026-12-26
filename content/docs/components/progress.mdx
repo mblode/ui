@@ -1,64 +1,16 @@
 ---
 title: Progress
-description: Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
+description: A bar that fills as a task gets closer to done.
 component: true
 links:
   doc: https://base-ui.com/react/components/progress
-  api: https://base-ui.com/react/components/progress
 ---
 
-<ComponentPreview name="progress-demo" description="An upload, counted in files." />
+<ComponentPreview name="progress-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/progress.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="progress" />
-
-<Step>Add the keyframes for a bar of unknown length to your global CSS.</Step>
-
-```css
-@keyframes progress-indeterminate {
-  from {
-    translate: -100%;
-  }
-  to {
-    translate: 300%;
-  }
-}
-```
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="progress" />
 
 ## Usage
 
@@ -67,16 +19,13 @@ import { Progress } from "@/components/ui/progress";
 ```
 
 ```tsx
-<Progress value={33} />
+<Progress aria-label="Upload" value={33} />
 ```
 
 ## Examples
 
 ### Unknown length
 
-Pass `value={null}` when you don't know how long the task will take. The bar then sweeps through the track.
+Pass `value={null}` when you don’t know how long the task will take. The bar then sweeps through the track.
 
-<ComponentPreview
-  name="progress-indeterminate"
-  description="A progress bar sweeping through its track while invoices export."
-/>
+<ComponentPreview name="progress-indeterminate" />

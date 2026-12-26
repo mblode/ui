@@ -13,23 +13,19 @@ export const BreadcrumbSeparatorDemo = () => (
   <Breadcrumb>
     <BreadcrumbList>
       <BreadcrumbItem>
-        <BreadcrumbLink asChild>
-          <Link href="#">Home</Link>
-        </BreadcrumbLink>
+        <BreadcrumbLink render={<Link href="#" />}>Clients</BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator>
         <DotIcon />
       </BreadcrumbSeparator>
       <BreadcrumbItem>
-        <BreadcrumbLink asChild>
-          <Link href="#">Components</Link>
-        </BreadcrumbLink>
+        <BreadcrumbLink render={<Link href="#" />}>Northwind</BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator>
         <DotIcon />
       </BreadcrumbSeparator>
       <BreadcrumbItem>
-        <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        <BreadcrumbPage>Invoices</BreadcrumbPage>
       </BreadcrumbItem>
     </BreadcrumbList>
   </Breadcrumb>

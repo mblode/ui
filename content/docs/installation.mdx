@@ -1,0 +1,81 @@
+---
+title: Installation
+description: Add the design system and install your first Blode UI component with the shadcn CLI.
+---
+
+Blode UI installs with the [shadcn CLI](https://ui.shadcn.com/docs/cli). Add the design system once, then add components one at a time.
+
+<Callout>
+
+Using a coding agent? Press **Copy prompt** on the [home page](/) and paste it in. It runs these steps and checks the result.
+
+</Callout>
+
+## New project
+
+Create an app with the design system already in it:
+
+```bash
+npx shadcn@latest init https://blode.co/ui/r/ui.json --template next --name my-app
+```
+
+For another framework, change `next` to `vite`, `astro`, `react-router` or `start` (TanStack Start).
+
+Then add a component from inside `my-app`:
+
+```bash
+npx shadcn@latest add @blode/button --overwrite
+```
+
+A new app comes with shadcn’s own `button.tsx`, and `--overwrite` replaces it. Leave the flag off for other components, so the CLI asks before it touches a file.
+
+## Existing app
+
+Your app needs Tailwind CSS v4 and the `@/*` import alias. Run this from its folder:
+
+```bash
+npx shadcn@latest init https://blode.co/ui/r/ui.json
+npx shadcn@latest add @blode/button --overwrite
+```
+
+## Existing shadcn project
+
+Add the design system on its own. Your `components.json` keeps its settings:
+
+```bash
+npx shadcn@latest add @blode/ui
+npx shadcn@latest add @blode/button
+```
+
+Two things to check first:
+
+- **Theme.** `@blode/ui` replaces theme values in your global CSS. If you have your own colours or radius, put them back afterwards.
+- **Names.** Components with the same name share a file, so `@blode/button` replaces your `button.tsx`. The CLI asks before it does.
+
+## Use it
+
+```tsx title="app/page.tsx"
+import { Button } from "@/components/ui/button";
+
+export default function Page() {
+  return <Button>Send invoice</Button>;
+}
+```
+
+## Troubleshooting
+
+### Components have square corners and the wrong height
+
+The design system is missing. Components take their size and shape from tokens such as `--field-radius` and `--field-height`. Run `npx shadcn@latest add @blode/ui`.
+
+### The CLI can’t find `@blode`
+
+Update the CLI, or register the address yourself. Type `{name}` exactly as it is:
+
+```bash
+npx shadcn@latest registry add @blode=https://blode.co/ui/r/{name}.json
+```
+
+### The command finished but nothing changed
+
+With no keyboard attached, as in CI or a coding agent, the CLI stops at its first question and still reports success. Pass `--yes`, and `--overwrite` for files you want replaced.

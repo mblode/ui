@@ -1,53 +1,18 @@
 ---
 title: Sheet
-description: Extends the Dialog component to display content that complements the main content of the screen.
+description: A panel that slides in from the edge of the screen, beside what you were doing.
 component: true
 links:
   doc: https://base-ui.com/react/components/dialog
-  api: https://base-ui.com/react/components/dialog
 ---
 
-<ComponentPreview name="sheet-demo" description="Invoice details to edit beside the page." />
+<ComponentPreview name="sheet-demo" />
 
 ## Installation
 
-<CodeTabs>
+<Installation name="sheet" />
 
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/sheet.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="sheet" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
-
-### Usage
+## Usage
 
 ```tsx
 import {
@@ -62,15 +27,13 @@ import {
 
 ```tsx
 <Sheet>
-  <SheetTrigger>Open</SheetTrigger>
+  <SheetTrigger render={<Button variant="outline" />}>Edit client</SheetTrigger>
   <SheetContent>
     <SheetHeader>
-      <SheetTitle>Are you absolutely sure?</SheetTitle>
-      <SheetDescription>
-        This action cannot be undone. This will permanently delete your account and remove your data
-        from our servers.
-      </SheetDescription>
+      <SheetTitle>Edit Northwind</SheetTitle>
+      <SheetDescription>These details appear on their invoices.</SheetDescription>
     </SheetHeader>
+    …
   </SheetContent>
 </Sheet>
 ```
@@ -79,25 +42,10 @@ import {
 
 ### Side
 
-Use the `side` property to `<SheetContent />` to indicate the edge of the screen where the component will appear. The values can be `top`, `right`, `bottom` or `left`.
+Set `side` to `top`, `right`, `bottom` or `left`.
 
 <ComponentPreview name="sheet-side" />
 
-### Size
+### Width
 
-You can adjust the size of the sheet using CSS classes:
-
-```tsx {3}
-<Sheet>
-  <SheetTrigger>Open</SheetTrigger>
-  <SheetContent className="w-[400px] sm:w-[540px]">
-    <SheetHeader>
-      <SheetTitle>Are you absolutely sure?</SheetTitle>
-      <SheetDescription>
-        This action cannot be undone. This will permanently delete your account and remove your data
-        from our servers.
-      </SheetDescription>
-    </SheetHeader>
-  </SheetContent>
-</Sheet>
-```
+Set it with a class on `SheetContent`, such as `w-[400px] sm:w-[540px]`.

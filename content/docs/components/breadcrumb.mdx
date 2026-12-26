@@ -4,43 +4,11 @@ description: Displays the path to the current resource using a hierarchy of link
 component: true
 ---
 
-<ComponentPreview
-  name="breadcrumb-demo"
-  className="[&_.preview]:p-2"
-  description="A path to a file, with the middle folders in a menu."
-/>
+<ComponentPreview name="breadcrumb-demo" className="[&_.preview]:p-2" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/breadcrumb.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="breadcrumb" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="breadcrumb" />
 
 ## Usage
 
@@ -59,134 +27,34 @@ import {
 <Breadcrumb>
   <BreadcrumbList>
     <BreadcrumbItem>
-      <BreadcrumbLink href="#">Home</BreadcrumbLink>
+      <BreadcrumbLink render={<Link href="/clients" />}>Clients</BreadcrumbLink>
     </BreadcrumbItem>
     <BreadcrumbSeparator />
     <BreadcrumbItem>
-      <BreadcrumbLink href="#">Components</BreadcrumbLink>
-    </BreadcrumbItem>
-    <BreadcrumbSeparator />
-    <BreadcrumbItem>
-      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+      <BreadcrumbPage>Northwind</BreadcrumbPage>
     </BreadcrumbItem>
   </BreadcrumbList>
 </Breadcrumb>
 ```
+
+`BreadcrumbLink` renders an `a`. Pass your router’s link to `render`, as above, or give it an `href`.
 
 ## Examples
 
 ### Custom separator
 
-Use a custom component as `children` for `<BreadcrumbSeparator />` to create a custom separator.
+Give `BreadcrumbSeparator` a child to replace the chevron.
 
-<ComponentPreview name="breadcrumb-separator" description="A breadcrumb with a custom separator" />
-
-```tsx showLineNumbers {1,10-12}
-import { SlashIcon } from "blode-icons-react"
-
-...
-
-<Breadcrumb>
-  <BreadcrumbList>
-    <BreadcrumbItem>
-      <BreadcrumbLink href="#">Home</BreadcrumbLink>
-    </BreadcrumbItem>
-    <BreadcrumbSeparator>
-      <Slash />
-    </BreadcrumbSeparator>
-    <BreadcrumbItem>
-      <BreadcrumbLink href="#">Components</BreadcrumbLink>
-    </BreadcrumbItem>
-  </BreadcrumbList>
-</Breadcrumb>
-```
-
----
+<ComponentPreview name="breadcrumb-separator" />
 
 ### Dropdown
 
-You can compose `<BreadcrumbItem />` with a `<DropdownMenu />` to create a dropdown in the breadcrumb.
+Put a `DropdownMenu` in a `BreadcrumbItem` to switch between siblings.
 
-<ComponentPreview
-  name="breadcrumb-dropdown"
-  className="[&_.preview]:p-2"
-  description="A breadcrumb with a dropdown."
-/>
-
-```tsx showLineNumbers {1-6,11-21}
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-
-...
-
-<BreadcrumbItem>
-  <DropdownMenu>
-    <DropdownMenuTrigger className="flex items-center gap-1">
-      Components
-      <ChevronDownIcon />
-    </DropdownMenuTrigger>
-    <DropdownMenuContent align="start">
-      <DropdownMenuItem>Documentation</DropdownMenuItem>
-      <DropdownMenuItem>Themes</DropdownMenuItem>
-      <DropdownMenuItem>GitHub</DropdownMenuItem>
-    </DropdownMenuContent>
-  </DropdownMenu>
-</BreadcrumbItem>
-```
-
----
+<ComponentPreview name="breadcrumb-dropdown" className="[&_.preview]:p-2" />
 
 ### Collapsed
 
-We provide a `<BreadcrumbEllipsis />` component to show a collapsed state when the breadcrumb is too long.
+Use `BreadcrumbEllipsis` for the middle of a long path.
 
-<ComponentPreview
-  name="breadcrumb-ellipsis"
-  className="[&_.preview]:p-2"
-  description="A breadcrumb showing a collapsed state."
-/>
-
-```tsx showLineNumbers {1,9}
-import { BreadcrumbEllipsis } from "@/components/ui/breadcrumb"
-
-...
-
-<Breadcrumb>
-  <BreadcrumbList>
-    {/* ... */}
-    <BreadcrumbItem>
-      <BreadcrumbEllipsis />
-    </BreadcrumbItem>
-    {/* ... */}
-  </BreadcrumbList>
-</Breadcrumb>
-```
-
----
-
-### Link component
-
-To use a custom link component from your routing library, you can use the `asChild` prop on `<BreadcrumbLink />`.
-
-<ComponentPreview name="breadcrumb-link" description="A breadcrumb with a custom Link component" />
-
-```tsx showLineNumbers {1,8-10}
-import { Link } from "next/link"
-
-...
-
-<Breadcrumb>
-  <BreadcrumbList>
-    <BreadcrumbItem>
-      <BreadcrumbLink asChild>
-        <Link href="#">Home</Link>
-      </BreadcrumbLink>
-    </BreadcrumbItem>
-    {/* ... */}
-  </BreadcrumbList>
-</Breadcrumb>
-```
+<ComponentPreview name="breadcrumb-ellipsis" className="[&_.preview]:p-2" />

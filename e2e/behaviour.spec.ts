@@ -148,3 +148,45 @@ test("theme visualiser: the contrast check measures every pair", async ({ page }
   await expect(dialog.getByRole("row", { name: /^Primary/u })).toContainText(/\d\.\d:1/u);
   await expect(dialog.getByRole("cell", { name: "—" })).toHaveCount(0);
 });
+
+test("docs: the contents list follows the page it is on", async ({ page }) => {
+  await page.goto("/ui/docs/installation");
+  const contents = page.getByRole("navigation", { name: "On this page" });
+  await expect(contents.getByRole("link", { name: "Existing app" })).toBeVisible();
+
+  await page.locator("#pagination").getByRole("link", { name: /Next/u }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Theming" })).toBeVisible();
+  await expect(contents.getByRole("link", { name: "Radius" })).toBeVisible();
+  await expect(contents.getByRole("link", { name: "Existing app" })).toHaveCount(0);
+});
+
+test("docs: search opens on a phone and finds a component", async ({ page }) => {
+  await page.setViewportSize({ height: 844, width: 390 });
+  await page.goto("/ui/docs");
+  await page.getByRole("button", { name: /search/iu }).click();
+  await page.getByRole("combobox").fill("toast");
+  await page.getByRole("option", { name: "Sonner" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Sonner" })).toBeVisible();
+});
+
+test("docs: an address that moved still leads to its page", async ({ page }) => {
+  await page.goto("/ui/docs/installation/next");
+  await expect(page).toHaveURL(/\/docs\/installation$/u);
+});
+
+test("sidebar: the demo opens on a phone and names the page it moved to", async ({ page }) => {
+  await page.setViewportSize({ height: 844, width: 390 });
+  await page.goto("/ui/docs/components/sidebar");
+  const demo = page.locator(preview).first();
+  const sheet = page.getByRole("dialog");
+
+  // The preview crops what does not fit, and once cropped this button away.
+  const trigger = demo.getByRole("button", { name: "Toggle Sidebar" });
+  await untilInteractive(async () => {
+    await trigger.click({ timeout: 500 });
+    await expect(sheet).toBeVisible({ timeout: 500 });
+  });
+  await sheet.getByRole("button", { name: "Clients" }).click();
+  await page.keyboard.press("Escape");
+  await expect(demo.getByText("Clients")).toBeVisible();
+});

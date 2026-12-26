@@ -1,18 +1,11 @@
 "use client";
 
-import {
-  CirclePlaceholderOnIcon,
-  FilesIcon,
-  MacbookAirIcon,
-  MoonIcon,
-  SunIcon,
-} from "blode-icons-react";
+import { MacbookAirIcon, MoonIcon, SearchIcon, SunIcon } from "blode-icons-react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import React from "react";
 
 import { docsConfig } from "@/config/docs";
-import { cn } from "@/lib/utils";
 import { Button } from "@/registry/default/ui/button";
 import {
   CommandDialog,
@@ -21,107 +14,114 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
 } from "@/registry/default/ui/command";
+import { Kbd, KbdGroup } from "@/registry/default/ui/kbd";
+import type { SidebarNavItem } from "@/types";
 
-type CommandMenuProps = React.ComponentProps<typeof CommandDialog>;
+const [start, components] = docsConfig.sidebarNav;
 
-export function CommandMenu({ ...props }: CommandMenuProps) {
+const GROUPS: SidebarNavItem[] = [
+  {
+    ...start,
+    items: [
+      ...(start.items ?? []),
+      {
+        href: "/theme-visualizer",
+        keywords: ["theme", "colours", "preview"],
+        title: "Theme Visualiser",
+      },
+    ],
+  },
+  components,
+];
+
+const THEMES = [
+  { icon: SunIcon, title: "Light", value: "light" },
+  { icon: MoonIcon, title: "Dark", value: "dark" },
+  { icon: MacbookAirIcon, title: "System", value: "system" },
+];
+
+const isTextField = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || target.matches("input, textarea, select"));
+
+export function CommandMenu() {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
   const { setTheme } = useTheme();
 
   React.useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || e.key === "/") {
-        if (
-          (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-          e.target instanceof HTMLInputElement ||
-          e.target instanceof HTMLTextAreaElement ||
-          e.target instanceof HTMLSelectElement
-        ) {
-          return;
-        }
+    const down = (event: KeyboardEvent) => {
+      const isModK = event.key === "k" && (event.metaKey || event.ctrlKey);
+      // "/" is a character someone may be typing. Mod+K is not.
+      const isSlash = event.key === "/" && !isTextField(event.target);
 
-        e.preventDefault();
-        setOpen((open) => !open);
+      if (event.defaultPrevented || !(isModK || isSlash)) {
+        return;
       }
+
+      event.preventDefault();
+      setOpen((current) => !current);
     };
 
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
   }, []);
 
-  const runCommand = React.useCallback((command: () => unknown) => {
+  const run = (command: () => void) => {
     setOpen(false);
     command();
-  }, []);
+  };
 
   return (
     <>
       <Button
-        className={cn(
-          "relative h-8 w-full justify-start rounded-lg pl-3 font-normal text-foreground shadow-none hover:bg-muted/50 sm:pr-12 md:w-48 lg:w-56 xl:w-64 dark:bg-card",
-        )}
+        aria-label="Search"
+        className="size-8 md:hidden"
+        onClick={() => setOpen(true)}
+        size="icon"
+        variant="ghost"
+      >
+        <SearchIcon />
+      </Button>
+      <Button
+        className="hidden h-8 w-48 justify-between rounded-lg pr-1.5 pl-3 font-normal text-muted-foreground shadow-none md:flex lg:w-56 xl:w-64 dark:bg-card"
         onClick={() => setOpen(true)}
         variant="outline"
-        {...props}
       >
-        <span className="hidden lg:inline-flex">Search documentation…</span>
-        <span className="inline-flex lg:hidden">Search…</span>
+        Search…
+        <KbdGroup aria-hidden="true">
+          <Kbd icon="mod" />
+          <Kbd>K</Kbd>
+        </KbdGroup>
       </Button>
       <CommandDialog onOpenChange={setOpen} open={open}>
-        <CommandInput placeholder="Type a command or search…" />
+        <CommandInput placeholder="Search components and docs…" />
         <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Links">
-            {docsConfig.mainNav
-              .filter((navitem) => !navitem.external)
-              .map((navItem) => (
-                <CommandItem
-                  key={navItem.href}
-                  onSelect={() => {
-                    runCommand(() => router.push(navItem.href as string));
-                  }}
-                  value={navItem.title}
-                >
-                  <FilesIcon className="mr-2 size-4" />
-                  {navItem.title}
-                </CommandItem>
-              ))}
-          </CommandGroup>
-          {docsConfig.sidebarNav.map((group) => (
+          <CommandEmpty>Nothing matches. Try another name.</CommandEmpty>
+          {GROUPS.map((group) => (
             <CommandGroup heading={group.title} key={group.title}>
-              {group.items?.map((navItem) => (
-                <CommandItem
-                  key={navItem.href}
-                  onSelect={() => {
-                    runCommand(() => router.push(navItem.href as string));
-                  }}
-                  value={navItem.title}
-                >
-                  <div className="mr-2 flex size-4 items-center justify-center">
-                    <CirclePlaceholderOnIcon className="size-3" />
-                  </div>
-                  {navItem.title}
-                </CommandItem>
-              ))}
+              {group.items?.map(({ href, keywords, title }) =>
+                href ? (
+                  <CommandItem
+                    key={href}
+                    keywords={keywords}
+                    onSelect={() => run(() => router.push(href))}
+                    value={title}
+                  >
+                    {title}
+                  </CommandItem>
+                ) : null,
+              )}
             </CommandGroup>
           ))}
-          <CommandSeparator />
-          <CommandGroup heading="Theme">
-            <CommandItem onSelect={() => runCommand(() => setTheme("light"))}>
-              <SunIcon className="mr-2 size-4" />
-              Light
-            </CommandItem>
-            <CommandItem onSelect={() => runCommand(() => setTheme("dark"))}>
-              <MoonIcon className="mr-2 size-4" />
-              Dark
-            </CommandItem>
-            <CommandItem onSelect={() => runCommand(() => setTheme("system"))}>
-              <MacbookAirIcon className="mr-2 size-4" />
-              System
-            </CommandItem>
+          <CommandGroup heading="Appearance">
+            {THEMES.map(({ icon: Icon, title, value }) => (
+              <CommandItem key={value} onSelect={() => run(() => setTheme(value))} value={title}>
+                <Icon />
+                {title}
+              </CommandItem>
+            ))}
           </CommandGroup>
         </CommandList>
       </CommandDialog>

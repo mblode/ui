@@ -2293,27 +2293,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "accordion-basic": {
-      name: "accordion-basic",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["accordion"],
-      files: [
-        {
-          path: "registry/default/examples/accordion-basic.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/accordion-basic.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "accordion-multiple": {
       name: "accordion-multiple",
       description: "",
@@ -2629,27 +2608,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "badge-secondary": {
-      name: "badge-secondary",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["badge"],
-      files: [
-        {
-          path: "registry/default/examples/badge-secondary.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/badge-secondary.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "breadcrumb-demo": {
       name: "breadcrumb-demo",
       description: "",
@@ -2734,48 +2692,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "breadcrumb-link": {
-      name: "breadcrumb-link",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["breadcrumb"],
-      files: [
-        {
-          path: "registry/default/examples/breadcrumb-link.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/breadcrumb-link.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "breadcrumb-responsive": {
-      name: "breadcrumb-responsive",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["breadcrumb"],
-      files: [
-        {
-          path: "registry/default/examples/breadcrumb-responsive.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/breadcrumb-responsive.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "bulk-action-bar-demo": {
       name: "bulk-action-bar-demo",
       description: "",
@@ -2818,126 +2734,21 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "button-default": {
-      name: "button-default",
+    "button-variants": {
+      name: "button-variants",
       description: "",
       type: "registry:example",
       registryDependencies: ["button"],
       files: [
         {
-          path: "registry/default/examples/button-default.tsx",
+          path: "registry/default/examples/button-variants.tsx",
           type: "registry:example",
           target: "",
         },
       ],
       categories: undefined,
       component: React.lazy(() =>
-        import("@/registry/default/examples/button-default.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-secondary": {
-      name: "button-secondary",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button"],
-      files: [
-        {
-          path: "registry/default/examples/button-secondary.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-secondary.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-destructive": {
-      name: "button-destructive",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button"],
-      files: [
-        {
-          path: "registry/default/examples/button-destructive.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-destructive.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-outline": {
-      name: "button-outline",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button"],
-      files: [
-        {
-          path: "registry/default/examples/button-outline.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-outline.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-ghost": {
-      name: "button-ghost",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button"],
-      files: [
-        {
-          path: "registry/default/examples/button-ghost.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-ghost.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-link": {
-      name: "button-link",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button"],
-      files: [
-        {
-          path: "registry/default/examples/button-link.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-link.tsx").then((mod) => ({
+        import("@/registry/default/examples/button-variants.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -2986,27 +2797,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "button-icon": {
-      name: "button-icon",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button"],
-      files: [
-        {
-          path: "registry/default/examples/button-icon.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-icon.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "button-as-child": {
       name: "button-as-child",
       description: "",
@@ -3022,27 +2812,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/button-as-child.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-rounded": {
-      name: "button-rounded",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button"],
-      files: [
-        {
-          path: "registry/default/examples/button-rounded.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-rounded.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -3091,69 +2860,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "button-group-nested": {
-      name: "button-group-nested",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button-group", "button", "input-group", "tooltip"],
-      files: [
-        {
-          path: "registry/default/examples/button-group-nested.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-group-nested.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-group-size": {
-      name: "button-group-size",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button-group"],
-      files: [
-        {
-          path: "registry/default/examples/button-group-size.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-group-size.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-group-separator": {
-      name: "button-group-separator",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button-group"],
-      files: [
-        {
-          path: "registry/default/examples/button-group-separator.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-group-separator.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "button-group-split": {
       name: "button-group-split",
       description: "",
@@ -3190,90 +2896,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/button-group-input.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-group-dropdown": {
-      name: "button-group-dropdown",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button-group"],
-      files: [
-        {
-          path: "registry/default/examples/button-group-dropdown.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-group-dropdown.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-group-select": {
-      name: "button-group-select",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button-group"],
-      files: [
-        {
-          path: "registry/default/examples/button-group-select.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-group-select.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-group-popover": {
-      name: "button-group-popover",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button-group", "button", "field", "popover", "textarea"],
-      files: [
-        {
-          path: "registry/default/examples/button-group-popover.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-group-popover.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "button-group-input-group": {
-      name: "button-group-input-group",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button-group", "button", "input-group", "tooltip"],
-      files: [
-        {
-          path: "registry/default/examples/button-group-input-group.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/button-group-input-group.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -3337,27 +2959,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/card-demo.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "card-with-form": {
-      name: "card-with-form",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["button", "card", "input", "label", "select"],
-      files: [
-        {
-          path: "registry/default/examples/card-with-form.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/card-with-form.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -3700,27 +3301,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "combobox-dropdown-menu": {
-      name: "combobox-dropdown-menu",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["command", "dropdown-menu", "button"],
-      files: [
-        {
-          path: "registry/default/examples/combobox-dropdown-menu.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/combobox-dropdown-menu.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "combobox-multiple": {
       name: "combobox-multiple",
       description: "",
@@ -3736,48 +3316,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/combobox-multiple.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "combobox-popover": {
-      name: "combobox-popover",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["popover", "button", "command"],
-      files: [
-        {
-          path: "registry/default/examples/combobox-popover.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/combobox-popover.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "combobox-responsive": {
-      name: "combobox-responsive",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["popover", "drawer", "button", "command"],
-      files: [
-        {
-          path: "registry/default/examples/combobox-responsive.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/combobox-responsive.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -4057,69 +3595,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "empty-icon": {
-      name: "empty-icon",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["empty"],
-      files: [
-        {
-          path: "registry/default/examples/empty-icon.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/empty-icon.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "empty-avatar": {
-      name: "empty-avatar",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["empty", "button", "avatar"],
-      files: [
-        {
-          path: "registry/default/examples/empty-avatar.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/empty-avatar.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "empty-avatar-group": {
-      name: "empty-avatar-group",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["empty", "button", "avatar"],
-      files: [
-        {
-          path: "registry/default/examples/empty-avatar-group.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/empty-avatar-group.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "empty-illustration": {
       name: "empty-illustration",
       description: "",
@@ -4135,69 +3610,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/empty-illustration.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "empty-input-group": {
-      name: "empty-input-group",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["empty", "input-group", "kbd"],
-      files: [
-        {
-          path: "registry/default/examples/empty-input-group.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/empty-input-group.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "empty-outline": {
-      name: "empty-outline",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["empty", "button"],
-      files: [
-        {
-          path: "registry/default/examples/empty-outline.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/empty-outline.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "empty-background": {
-      name: "empty-background",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["empty", "button"],
-      files: [
-        {
-          path: "registry/default/examples/empty-background.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/empty-background.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -4225,111 +3637,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "field-input": {
-      name: "field-input",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field"],
-      files: [
-        {
-          path: "registry/default/examples/field-input.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/field-input.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "field-textarea": {
-      name: "field-textarea",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "textarea"],
-      files: [
-        {
-          path: "registry/default/examples/field-textarea.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/field-textarea.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "field-fieldset": {
-      name: "field-fieldset",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field"],
-      files: [
-        {
-          path: "registry/default/examples/field-fieldset.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/field-fieldset.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "field-radio": {
-      name: "field-radio",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field"],
-      files: [
-        {
-          path: "registry/default/examples/field-radio.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/field-radio.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "field-checkbox": {
-      name: "field-checkbox",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field"],
-      files: [
-        {
-          path: "registry/default/examples/field-checkbox.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/field-checkbox.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "field-switch": {
       name: "field-switch",
       description: "",
@@ -4351,48 +3658,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "field-slider": {
-      name: "field-slider",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field"],
-      files: [
-        {
-          path: "registry/default/examples/field-slider.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/field-slider.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "field-select": {
-      name: "field-select",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field"],
-      files: [
-        {
-          path: "registry/default/examples/field-select.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/field-select.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "field-choice-card": {
       name: "field-choice-card",
       description: "",
@@ -4408,27 +3673,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/field-choice-card.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "field-group": {
-      name: "field-group",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "checkbox"],
-      files: [
-        {
-          path: "registry/default/examples/field-group.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/field-group.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -4498,436 +3742,21 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "form-rhf-demo": {
-      name: "form-rhf-demo",
+    "field-validation": {
+      name: "field-validation",
       description: "",
       type: "registry:example",
       registryDependencies: ["field", "input", "input-group", "button", "card"],
       files: [
         {
-          path: "registry/default/examples/form-rhf-demo.tsx",
+          path: "registry/default/examples/field-validation.tsx",
           type: "registry:example",
           target: "",
         },
       ],
       categories: undefined,
       component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-demo.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-rhf-input": {
-      name: "form-rhf-input",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "input", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-rhf-input.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-input.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-rhf-select": {
-      name: "form-rhf-select",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "select", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-rhf-select.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-select.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-rhf-checkbox": {
-      name: "form-rhf-checkbox",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "checkbox", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-rhf-checkbox.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-checkbox.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-rhf-switch": {
-      name: "form-rhf-switch",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "switch", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-rhf-switch.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-switch.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-rhf-textarea": {
-      name: "form-rhf-textarea",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "textarea", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-rhf-textarea.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-textarea.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-rhf-radiogroup": {
-      name: "form-rhf-radiogroup",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "radio-group", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-rhf-radiogroup.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-radiogroup.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-rhf-array": {
-      name: "form-rhf-array",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "input", "input-group", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-rhf-array.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-array.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-rhf-complex": {
-      name: "form-rhf-complex",
-      description: "",
-      type: "registry:example",
-      registryDependencies: [
-        "field",
-        "button",
-        "card",
-        "checkbox",
-        "radio-group",
-        "select",
-        "switch",
-      ],
-      files: [
-        {
-          path: "registry/default/examples/form-rhf-complex.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-complex.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-rhf-password": {
-      name: "form-rhf-password",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "input-group", "progress", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-rhf-password.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-rhf-password.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-tanstack-demo": {
-      name: "form-tanstack-demo",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "input", "input-group", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-tanstack-demo.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-tanstack-demo.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-tanstack-input": {
-      name: "form-tanstack-input",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "input", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-tanstack-input.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-tanstack-input.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-tanstack-textarea": {
-      name: "form-tanstack-textarea",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "textarea", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-tanstack-textarea.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-tanstack-textarea.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-tanstack-select": {
-      name: "form-tanstack-select",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "select", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-tanstack-select.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-tanstack-select.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-tanstack-checkbox": {
-      name: "form-tanstack-checkbox",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "checkbox", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-tanstack-checkbox.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-tanstack-checkbox.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-tanstack-switch": {
-      name: "form-tanstack-switch",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "switch", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-tanstack-switch.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-tanstack-switch.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-tanstack-radiogroup": {
-      name: "form-tanstack-radiogroup",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "radio-group", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-tanstack-radiogroup.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-tanstack-radiogroup.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-tanstack-array": {
-      name: "form-tanstack-array",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["field", "input", "input-group", "button", "card"],
-      files: [
-        {
-          path: "registry/default/examples/form-tanstack-array.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-tanstack-array.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "form-tanstack-complex": {
-      name: "form-tanstack-complex",
-      description: "",
-      type: "registry:example",
-      registryDependencies: [
-        "field",
-        "button",
-        "card",
-        "checkbox",
-        "radio-group",
-        "select",
-        "switch",
-      ],
-      files: [
-        {
-          path: "registry/default/examples/form-tanstack-complex.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/form-tanstack-complex.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "drawer-dialog": {
-      name: "drawer-dialog",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["drawer", "dialog", "button", "input", "label"],
-      files: [
-        {
-          path: "registry/default/examples/drawer-dialog.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/drawer-dialog.tsx").then((mod) => ({
+        import("@/registry/default/examples/field-validation.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -4991,35 +3820,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/dropdown-menu-radio-group.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "dropdown-menu-dialog": {
-      name: "dropdown-menu-dialog",
-      description: "",
-      type: "registry:example",
-      registryDependencies: [
-        "dropdown-menu",
-        "dialog",
-        "button",
-        "input",
-        "label",
-        "field",
-        "textarea",
-      ],
-      files: [
-        {
-          path: "registry/default/examples/dropdown-menu-dialog.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/dropdown-menu-dialog.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -5215,27 +4015,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "input-with-text": {
-      name: "input-with-text",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["input", "button", "label"],
-      files: [
-        {
-          path: "registry/default/examples/input-with-text.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/input-with-text.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "input-group-demo": {
       name: "input-group-demo",
       description: "",
@@ -5251,27 +4030,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/input-group-demo.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "input-group-label": {
-      name: "input-group-label",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["input-group", "label", "tooltip"],
-      files: [
-        {
-          path: "registry/default/examples/input-group-label.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/input-group-label.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -5299,111 +4057,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "input-group-tooltip": {
-      name: "input-group-tooltip",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["input-group", "tooltip"],
-      files: [
-        {
-          path: "registry/default/examples/input-group-tooltip.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/input-group-tooltip.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "input-group-button": {
-      name: "input-group-button",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["input-group", "popover"],
-      files: [
-        {
-          path: "registry/default/examples/input-group-button.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/input-group-button.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "input-group-button-group": {
-      name: "input-group-button-group",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["input-group", "button-group"],
-      files: [
-        {
-          path: "registry/default/examples/input-group-button-group.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/input-group-button-group.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "input-group-dropdown": {
-      name: "input-group-dropdown",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["input-group", "dropdown-menu", "button"],
-      files: [
-        {
-          path: "registry/default/examples/input-group-dropdown.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/input-group-dropdown.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "input-group-spinner": {
-      name: "input-group-spinner",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["input-group", "spinner"],
-      files: [
-        {
-          path: "registry/default/examples/input-group-spinner.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/input-group-spinner.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "input-group-textarea": {
       name: "input-group-textarea",
       description: "",
@@ -5419,48 +4072,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/input-group-textarea.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "input-group-icon": {
-      name: "input-group-icon",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["input-group"],
-      files: [
-        {
-          path: "registry/default/examples/input-group-icon.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/input-group-icon.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "input-group-custom": {
-      name: "input-group-custom",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["input-group"],
-      files: [
-        {
-          path: "registry/default/examples/input-group-custom.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/input-group-custom.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -5572,27 +4183,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "item-size": {
-      name: "item-size",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["item"],
-      files: [
-        {
-          path: "registry/default/examples/item-size.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/item-size.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "item-variant": {
       name: "item-variant",
       description: "",
@@ -5614,69 +4204,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "item-icon": {
-      name: "item-icon",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["item"],
-      files: [
-        {
-          path: "registry/default/examples/item-icon.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/item-icon.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "item-image": {
-      name: "item-image",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["item"],
-      files: [
-        {
-          path: "registry/default/examples/item-image.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/item-image.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "item-avatar": {
-      name: "item-avatar",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["item", "avatar", "button"],
-      files: [
-        {
-          path: "registry/default/examples/item-avatar.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/item-avatar.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "item-group": {
       name: "item-group",
       description: "",
@@ -5692,48 +4219,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/item-group.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "item-header": {
-      name: "item-header",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["item"],
-      files: [
-        {
-          path: "registry/default/examples/item-header.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/item-header.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "item-dropdown": {
-      name: "item-dropdown",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["item", "avatar", "button", "dropdown-menu"],
-      files: [
-        {
-          path: "registry/default/examples/item-dropdown.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/item-dropdown.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -5776,69 +4261,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/kbd-demo.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "kbd-tooltip": {
-      name: "kbd-tooltip",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["kbd", "tooltip", "button"],
-      files: [
-        {
-          path: "registry/default/examples/kbd-tooltip.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/kbd-tooltip.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "kbd-input-group": {
-      name: "kbd-input-group",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["kbd", "input-group"],
-      files: [
-        {
-          path: "registry/default/examples/kbd-input-group.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/kbd-input-group.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "kbd-button": {
-      name: "kbd-button",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["kbd", "button"],
-      files: [
-        {
-          path: "registry/default/examples/kbd-button.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/kbd-button.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -6013,48 +4435,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "native-select-disabled": {
-      name: "native-select-disabled",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["native-select"],
-      files: [
-        {
-          path: "registry/default/examples/native-select-disabled.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/native-select-disabled.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "native-select-invalid": {
-      name: "native-select-invalid",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["native-select"],
-      files: [
-        {
-          path: "registry/default/examples/native-select-invalid.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/native-select-invalid.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "password-input-demo": {
       name: "password-input-demo",
       description: "",
@@ -6223,27 +4603,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "resizable-demo-with-handle": {
-      name: "resizable-demo-with-handle",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["resizable"],
-      files: [
-        {
-          path: "registry/default/examples/resizable-demo-with-handle.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/resizable-demo-with-handle.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "resizable-vertical": {
       name: "resizable-vertical",
       description: "",
@@ -6259,27 +4618,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/resizable-vertical.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "resizable-handle": {
-      name: "resizable-handle",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["resizable"],
-      files: [
-        {
-          path: "registry/default/examples/resizable-handle.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/resizable-handle.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -6727,153 +5065,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "spinner-basic": {
-      name: "spinner-basic",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["spinner", "item"],
-      files: [
-        {
-          path: "registry/default/examples/spinner-basic.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/spinner-basic.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "spinner-button": {
-      name: "spinner-button",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["spinner", "button"],
-      files: [
-        {
-          path: "registry/default/examples/spinner-button.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/spinner-button.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "spinner-badge": {
-      name: "spinner-badge",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["spinner", "badge"],
-      files: [
-        {
-          path: "registry/default/examples/spinner-badge.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/spinner-badge.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "spinner-input-group": {
-      name: "spinner-input-group",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["spinner", "input-group"],
-      files: [
-        {
-          path: "registry/default/examples/spinner-input-group.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/spinner-input-group.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "spinner-empty": {
-      name: "spinner-empty",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["spinner"],
-      files: [
-        {
-          path: "registry/default/examples/spinner-empty.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/spinner-empty.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "spinner-color": {
-      name: "spinner-color",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["spinner", "item"],
-      files: [
-        {
-          path: "registry/default/examples/spinner-color.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/spinner-color.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "spinner-custom": {
-      name: "spinner-custom",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["spinner"],
-      files: [
-        {
-          path: "registry/default/examples/spinner-custom.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/spinner-custom.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "spinner-size": {
       name: "spinner-size",
       description: "",
@@ -6889,27 +5080,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/spinner-size.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "spinner-item": {
-      name: "spinner-item",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["spinner"],
-      files: [
-        {
-          path: "registry/default/examples/spinner-item.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/spinner-item.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -7357,111 +5527,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "toast-demo": {
-      name: "toast-demo",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["toast"],
-      files: [
-        {
-          path: "registry/default/examples/toast-demo.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/toast-demo.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "toast-destructive": {
-      name: "toast-destructive",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["toast"],
-      files: [
-        {
-          path: "registry/default/examples/toast-destructive.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/toast-destructive.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "toast-simple": {
-      name: "toast-simple",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["toast"],
-      files: [
-        {
-          path: "registry/default/examples/toast-simple.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/toast-simple.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "toast-with-action": {
-      name: "toast-with-action",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["toast"],
-      files: [
-        {
-          path: "registry/default/examples/toast-with-action.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/toast-with-action.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "toast-with-title": {
-      name: "toast-with-title",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["toast"],
-      files: [
-        {
-          path: "registry/default/examples/toast-with-title.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/toast-with-title.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "toggle-group-demo": {
       name: "toggle-group-demo",
       description: "",
@@ -7588,27 +5653,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "toggle-group-spacing": {
-      name: "toggle-group-spacing",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["toggle-group"],
-      files: [
-        {
-          path: "registry/default/examples/toggle-group-spacing.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/toggle-group-spacing.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "toggle-demo": {
       name: "toggle-demo",
       description: "",
@@ -7651,27 +5695,6 @@ export const Index: Record<string, unknown> = {
       source: "",
       meta: undefined,
     },
-    "toggle-lg": {
-      name: "toggle-lg",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["toggle"],
-      files: [
-        {
-          path: "registry/default/examples/toggle-lg.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/toggle-lg.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
     "toggle-outline": {
       name: "toggle-outline",
       description: "",
@@ -7687,48 +5710,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/toggle-outline.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "toggle-sm": {
-      name: "toggle-sm",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["toggle"],
-      files: [
-        {
-          path: "registry/default/examples/toggle-sm.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/toggle-sm.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "toggle-with-text": {
-      name: "toggle-with-text",
-      description: "",
-      type: "registry:example",
-      registryDependencies: ["toggle"],
-      files: [
-        {
-          path: "registry/default/examples/toggle-with-text.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/toggle-with-text.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),
@@ -8044,27 +6025,6 @@ export const Index: Record<string, unknown> = {
       categories: undefined,
       component: React.lazy(() =>
         import("@/registry/default/examples/typography-table.tsx").then((mod) => ({
-          default: resolveRegistryComponent(mod as Record<string, unknown>),
-        })),
-      ),
-      source: "",
-      meta: undefined,
-    },
-    "mode-toggle": {
-      name: "mode-toggle",
-      description: "",
-      type: "registry:example",
-      registryDependencies: undefined,
-      files: [
-        {
-          path: "registry/default/examples/mode-toggle.tsx",
-          type: "registry:example",
-          target: "",
-        },
-      ],
-      categories: undefined,
-      component: React.lazy(() =>
-        import("@/registry/default/examples/mode-toggle.tsx").then((mod) => ({
           default: resolveRegistryComponent(mod as Record<string, unknown>),
         })),
       ),

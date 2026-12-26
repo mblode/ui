@@ -1,4 +1,4 @@
-import { allDocs, allPages } from "content-collections";
+import { allDocs } from "content-collections";
 import type { MetadataRoute } from "next";
 
 import { siteUrl } from "@/config/site";
@@ -28,12 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModifiedFromGit(
         "app/(marketing)/theme-visualizer/page.tsx",
         "components/theme-visualizer/theme-visualizer-page.tsx",
-      ),
-    ),
-    ...allPages.map((page) =>
-      entry(
-        `${siteUrl}/${page.slugAsParams}`,
-        lastModifiedFromGit(`content/pages/${page._meta.filePath}`),
       ),
     ),
     ...allDocs

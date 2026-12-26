@@ -29,7 +29,7 @@ interface ShowcaseItem {
 // item of their own, so there is nothing for their card to install.
 const INSTALLABLE = new Set(ui.map((item) => item.name));
 const installCommandFor = (slug: string) =>
-  INSTALLABLE.has(slug) ? `npx shadcn@latest add https://blode.co/ui/r/${slug}.json` : undefined;
+  INSTALLABLE.has(slug) ? `npx shadcn@latest add @blode/${slug}` : undefined;
 
 // Components whose demos render a full-page layout that doesn't fit a grid cell.
 const EXCLUDED_SLUGS = new Set(["sidebar", "typography", "data-table", "form"]);

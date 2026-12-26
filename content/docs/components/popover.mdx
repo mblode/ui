@@ -4,48 +4,13 @@ description: Displays rich content in a portal, triggered by a button.
 component: true
 links:
   doc: https://base-ui.com/react/components/popover
-  api: https://base-ui.com/react/components/popover
 ---
 
-<ComponentPreview name="popover-demo" description="An invite form." />
+<ComponentPreview name="popover-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/popover.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="popover" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="popover" />
 
 ## Usage
 
@@ -55,7 +20,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 
 ```tsx
 <Popover>
-  <PopoverTrigger>Open</PopoverTrigger>
-  <PopoverContent>Place content for the popover here.</PopoverContent>
+  <PopoverTrigger render={<Button variant="outline" />}>Filter invoices</PopoverTrigger>
+  <PopoverContent>…</PopoverContent>
 </Popover>
 ```

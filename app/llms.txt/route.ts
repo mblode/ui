@@ -32,16 +32,10 @@ function section(title: string, lines: string[]) {
 
 function buildLlmsTxt() {
   const groups = docsConfig.sidebarNav.map((group) => {
-    const lines = (group.items ?? []).flatMap((item) => {
-      if (!item.href?.startsWith("/docs")) {
-        return [];
-      }
-      const children = (item.items ?? []).flatMap((child) =>
-        child.href?.startsWith("/docs") ? [`  ${linkLine(child.href, child.title)}`] : [],
-      );
-      return [linkLine(item.href, item.title), ...children];
-    });
-    return section(group.title === "Sections" ? "Docs" : group.title, lines);
+    const lines = (group.items ?? []).flatMap((item) =>
+      item.href?.startsWith("/docs") ? [linkLine(item.href, item.title)] : [],
+    );
+    return section(group.title === "Get started" ? "Docs" : group.title, lines);
   });
 
   return `# ${siteConfig.name}

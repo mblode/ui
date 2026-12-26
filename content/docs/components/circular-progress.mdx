@@ -8,35 +8,7 @@ component: true
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/circular-progress.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="circular-progress" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="circular-progress" />
 
 ## Usage
 
@@ -48,63 +20,14 @@ import { CircularProgress } from "@/components/ui/circular-progress";
 <CircularProgress aria-label="Upload" value={75} />
 ```
 
-## Examples
-
-### Basic
-
-<ComponentPreview name="circular-progress-demo" />
-
-### Without Text
-
-You can hide the percentage text by using the `hideText` prop:
-
-```tsx
-<CircularProgress hideText value={75} />
-```
-
-### Custom Stroke Width
-
-You can customise the thickness of the progress ring:
-
-```tsx
-<CircularProgress strokeWidth={8} value={75} />
-```
-
-### Dynamic Progress
-
-You can update the value programmatically to show progress:
-
-```tsx
-const [progress, setProgress] = useState(0);
-
-useEffect(() => {
-  const timer = setInterval(() => {
-    setProgress((previousProgress) => {
-      const nextProgress = previousProgress + 5;
-      if (nextProgress >= 100) {
-        clearInterval(timer);
-        return 100;
-      }
-      return nextProgress;
-    });
-  }, 500);
-
-  return () => {
-    clearInterval(timer);
-  };
-}, []);
-
-return <CircularProgress value={progress} />;
-```
-
 ## Props
 
-| Prop          | Type      | Default | Description                             |
-| ------------- | --------- | ------- | --------------------------------------- |
-| `value`       | `number`  | -       | The progress value (0–100)              |
-| `strokeWidth` | `number`  | `4`     | The width of the progress circle stroke |
-| `hideText`    | `boolean` | `false` | Whether to hide the percentage text     |
-| `className`   | `string`  | -       | Additional CSS class name               |
+| Prop          | Type      | Default | Description                         |
+| ------------- | --------- | ------- | ----------------------------------- |
+| `value`       | `number`  | -       | How far along it is, from 0 to 100. |
+| `strokeWidth` | `number`  | `4`     | Thickness of the ring.              |
+| `hideText`    | `boolean` | `false` | Hides the percentage.               |
+| `className`   | `string`  | -       | Classes for the root.               |
 
 ## Accessibility
 

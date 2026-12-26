@@ -2,54 +2,13 @@
 title: Aspect Ratio
 description: Displays content within a desired ratio.
 component: true
-links:
-  doc: https://base-ui.com/react/components/aspect-ratio
-  api: https://base-ui.com/react/components/aspect-ratio
 ---
 
-<ComponentPreview
-  name="aspect-ratio-demo"
-  title="Aspect Ratio"
-  description="A project cover held at 16:9."
-/>
+<ComponentPreview name="aspect-ratio-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/aspect-ratio.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="aspect-ratio" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="aspect-ratio" />
 
 ## Usage
 
@@ -60,9 +19,12 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 ```
 
 ```tsx
-<div className="w-[450px]">
-  <AspectRatio ratio={16 / 9}>
-    <Image src="..." alt="Image" className="rounded-md object-cover" />
-  </AspectRatio>
-</div>
+<AspectRatio ratio={16 / 9}>
+  <Image
+    src="/projects/lumen-labs.jpg"
+    alt="Lumen Labs homepage"
+    fill
+    className="rounded-md object-cover"
+  />
+</AspectRatio>
 ```

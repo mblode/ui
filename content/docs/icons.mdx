@@ -1,12 +1,11 @@
 ---
 title: Icons
-description: Install and use blode-icons-react, a drop-in replacement for lucide-react.
+description: Install and use blode-icons-react, the icon set Blode UI components draw from.
 links:
   doc: https://blode.co/icons
-  api: https://github.com/mblode/icons
 ---
 
-## Installation
+Blode UI components use [blode-icons-react](https://blode.co/icons). `@blode/ui` sets it as your project’s icon library, and the CLI installs it with the first component that needs it.
 
 ```bash
 npm install blode-icons-react
@@ -14,48 +13,31 @@ npm install blode-icons-react
 
 ## Usage
 
-Import icons by name and use them as React components.
-
 ```tsx
-import { SearchIcon, PlusIcon } from "blode-icons-react";
+import { PlusIcon, SearchIcon } from "blode-icons-react";
 
-<SearchIcon size={32} />
-<PlusIcon color="red" strokeWidth={1.5} />
+<SearchIcon />
+<PlusIcon className="size-5 text-muted-foreground" />
 ```
 
-## Lucide Compatibility
+Inside a `Button`, an icon sizes itself. Give an icon-only button an `aria-label`.
 
-Drop-in replacement for `lucide-react`. Same names, same props.
+## Coming from Lucide
 
-```tsx
-// Lucide-compatible names (drop-in replacement)
-import { ChevronDown, Search, Plus } from "blode-icons-react";
+Props match `lucide-react`, and 579 Lucide names work as they are, with or without the `Icon` suffix. A name that has no match fails at build time, so nothing renders the wrong drawing. [Search the set](https://blode.co/icons) for the closest one.
 
-// Full library names (with Icon suffix)
-import { ChevronDownIcon, SearchIcon } from "blode-icons-react";
-```
+| Prop          | Default        | Description                 |
+| ------------- | -------------- | --------------------------- |
+| `size`        | `24`           | Width and height in pixels. |
+| `color`       | `currentColor` | Stroke colour.              |
+| `strokeWidth` | `2`            | Line thickness.             |
 
-## Props
+## Icons chosen at runtime
 
-All icons accept the same props as `lucide-react`.
-
-| Prop          | Type               | Default        |
-| ------------- | ------------------ | -------------- |
-| `size`        | `string \| number` | `24`           |
-| `color`       | `string`           | `currentColor` |
-| `strokeWidth` | `string \| number` | `2`            |
-
-## Dynamic Imports
-
-Load icons by name at runtime. Useful when the icon comes from a database or API.
+Load an icon by name when it comes from a database or an API:
 
 ```tsx
 import { DynamicIcon } from "blode-icons-react/dynamic";
 
-<DynamicIcon name="SearchIcon" size={24} fallback={<span>Loading...</span>} />;
+<DynamicIcon name="SearchIcon" size={20} fallback={<span className="size-5" />} />;
 ```
-
-## Resources
-
-- [Browse all icons](https://blode.co/icons)
-- [GitHub](https://github.com/mblode/icons)

@@ -1,11 +1,12 @@
-import { Field, FieldLabel } from "@/registry/default/ui/field";
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@/registry/default/ui/field";
 import { Switch } from "@/registry/default/ui/switch";
 
-export default function FieldSwitch() {
-  return (
-    <Field className="w-fit" orientation="horizontal">
-      <FieldLabel htmlFor="2fa">Multi-factor authentication</FieldLabel>
-      <Switch id="2fa" />
-    </Field>
-  );
-}
+export const FieldSwitch = () => (
+  <Field className="max-w-sm" orientation="horizontal">
+    <FieldContent>
+      <FieldLabel htmlFor="auto-reminders">Automatic reminders</FieldLabel>
+      <FieldDescription>Emails the client three days after the due date</FieldDescription>
+    </FieldContent>
+    <Switch defaultChecked id="auto-reminders" />
+  </Field>
+);

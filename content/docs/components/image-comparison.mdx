@@ -4,49 +4,11 @@ description: Reveal one image over another with a draggable, keyboard-operable d
 component: true
 ---
 
-<ComponentPreview
-  name="image-comparison-demo"
-  description="A before and after photo split by a draggable divider."
-  previewClassName="h-auto"
-/>
+<ComponentPreview name="image-comparison-demo" previewClassName="h-auto" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/image-comparison.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install blode-icons-react class-variance-authority
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="image-comparison" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="image-comparison" />
 
 ## Usage
 
@@ -98,8 +60,4 @@ const [position, setPosition] = useState(40);
 
 Set `orientation="vertical"` to split the frame top and bottom. The arrow keys follow the axis, and the handle icon turns with it.
 
-<ComponentPreview
-  name="image-comparison-vertical"
-  description="A vertical divider driven by controlled state."
-  previewClassName="h-auto"
-/>
+<ComponentPreview name="image-comparison-vertical" previewClassName="h-auto" />

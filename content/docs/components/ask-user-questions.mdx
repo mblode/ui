@@ -4,51 +4,11 @@ description: A stepped questionnaire with single- or multi-select options, free-
 component: true
 ---
 
-<ComponentPreview
-  name="ask-user-questions-demo"
-  description="A single-select question"
-  align="end"
-  previewClassName="h-[460px]"
-/>
+<ComponentPreview name="ask-user-questions-demo" align="end" previewClassName="h-[460px]" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/ask-user-questions.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install motion
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="ask-user-questions" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="ask-user-questions" />
 
 ## Usage
 
@@ -60,11 +20,11 @@ import { AskUserQuestions } from "@/components/ui/ask-user-questions";
 <AskUserQuestions
   questions={[
     {
-      id: "framework",
-      title: "Which framework should we scaffold with?",
+      id: "client",
+      title: "Which client is this for?",
       options: [
-        { id: "next", title: "Next.js", description: "App Router, RSC" },
-        { id: "vite", title: "Vite", description: "Fast dev server" },
+        { id: "northwind", title: "Northwind", description: "Two open projects" },
+        { id: "halyard", title: "Halyard", description: "New this month" },
       ],
     },
   ]}
@@ -79,9 +39,4 @@ import { AskUserQuestions } from "@/components/ui/ask-user-questions";
 Set `multiSelect` to allow more than one answer, and `allowOther` to reveal a free-form textarea.
 Multi-select questions advance with an explicit Next / Finish button.
 
-<ComponentPreview
-  name="ask-user-questions-multi-select"
-  description="A multi-select question with a free-form answer"
-  align="end"
-  previewClassName="h-[460px]"
-/>
+<ComponentPreview name="ask-user-questions-multi-select" align="end" previewClassName="h-[460px]" />

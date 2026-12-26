@@ -4,47 +4,16 @@ description: A card for files and images with upload, processing, error, and don
 component: true
 ---
 
-<ComponentPreview
-  name="attachment-demo"
-  description="Image thumbnails, an uploading file, and a done file"
-/>
+<ComponentPreview name="attachment-demo" />
 
 <Callout className="mt-6">
-  Requires shadcn ≥ 4.12.0 for the `shimmer` and `scroll-fade` utilities.
+  The uploading state and the group use the `shimmer` and `scroll-fade` utilities, which need shadcn
+  4.12.0 or later.
 </Callout>
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/attachment.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="attachment" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="attachment" />
 
 ## Usage
 
@@ -83,37 +52,28 @@ import {
 
 Set `state` to `idle`, `uploading`, `processing`, `error`, or `done` to reflect the upload lifecycle.
 
-<ComponentPreview
-  name="attachment-states"
-  description="Idle, uploading, processing, error, and done states"
-/>
+<ComponentPreview name="attachment-states" />
 
 ### Sizes
 
 Use the `size` prop to switch between `default`, `sm`, and `xs`.
 
-<ComponentPreview name="attachment-sizes" description="Default, small, and extra small sizes" />
+<ComponentPreview name="attachment-sizes" />
 
 ### Image
 
 Set `variant="image"` on `AttachmentMedia` to render an image preview.
 
-<ComponentPreview
-  name="attachment-image"
-  description="Vertical image attachments with a full-card link"
-/>
+<ComponentPreview name="attachment-image" />
 
 ### Group
 
 Wrap attachments in `AttachmentGroup` for a horizontally scrollable row.
 
-<ComponentPreview name="attachment-group" description="A scrollable row of file attachments" />
+<ComponentPreview name="attachment-group" />
 
 ### Trigger
 
 Use `AttachmentTrigger` to make the whole card open a dialog while actions stay clickable above it.
 
-<ComponentPreview
-  name="attachment-trigger"
-  description="A full-card trigger that opens a preview dialog"
-/>
+<ComponentPreview name="attachment-trigger" />

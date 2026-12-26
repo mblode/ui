@@ -4,48 +4,11 @@ description: A search field with a leading icon, a clear button, and an optional
 component: true
 ---
 
-<ComponentPreview
-  name="search-input-demo"
-  description="A search field with a clear button that returns focus to the input."
-/>
+<ComponentPreview name="search-input-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/search-input.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install blode-icons-react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="search-input" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="search-input" />
 
 ## Usage
 
@@ -79,10 +42,7 @@ The button exists only while `value` is non-empty. Override its â€œClear searchâ
 
 Pass `placeholders` to type and delete a list of phrases in the placeholder.
 
-<ComponentPreview
-  name="search-input-cycling"
-  description="A placeholder that types through four search suggestions."
-/>
+<ComponentPreview name="search-input-cycling" />
 
 The animation stops while the input has focus, stops as soon as the field holds a value, and never starts under reduced motion. The component subscribes to `matchMedia("(prefers-reduced-motion: reduce)")` itself and reacts to changes in it, rather than reading the preference once at mount.
 
@@ -90,8 +50,4 @@ Assistive technology gets the stable string: `placeholder` is exposed through `a
 
 ## With results
 
-<ComponentPreview
-  name="search-input-with-results"
-  description="Filtering a local list, with an empty state when nothing matches."
-  previewClassName="h-[30rem]"
-/>
+<ComponentPreview name="search-input-with-results" previewClassName="h-[30rem]" />

@@ -1,16 +1,16 @@
-import { GitBranchesIcon, GitForkIcon } from "blode-icons-react";
+import { ArrowRightIcon, PlusIcon } from "blode-icons-react";
+
 import { Button } from "@/registry/default/ui/button";
 
-export default function ButtonWithIcon() {
-  return (
-    <div className="flex gap-2">
-      <Button variant="outline">
-        <GitBranchesIcon data-icon="inline-start" /> New Branch
-      </Button>
-      <Button variant="outline">
-        Fork
-        <GitForkIcon data-icon="inline-end" />
-      </Button>
-    </div>
-  );
-}
+export const ButtonWithIcon = () => (
+  <div className="flex flex-wrap justify-center gap-2">
+    <Button variant="outline">
+      <PlusIcon data-icon="inline-start" />
+      New invoice
+    </Button>
+    <Button variant="outline">
+      Review invoice
+      <ArrowRightIcon data-icon="inline-end" />
+    </Button>
+  </div>
+);

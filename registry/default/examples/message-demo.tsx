@@ -70,7 +70,7 @@ export default function MessageDemo() {
       </Message>
       <Marker render={<output />}>
         <MarkerContent className="shimmer">
-          <span className="font-medium">Oliver</span> is typing...
+          <span className="font-medium">Bo</span> is typing…
         </MarkerContent>
       </Marker>
     </div>

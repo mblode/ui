@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { DocNavButtons } from "@/components/doc-nav-buttons";
 import { DocsCopyPage } from "@/components/docs-copy-page";
 import { Mdx } from "@/components/mdx-components";
-import { getPagerForDoc, PagerNav } from "@/components/pager";
+import { getPagerForPath, PagerNav } from "@/components/pager";
 import { TableOfContents } from "@/components/toc";
 import { siteConfig } from "@/config/site";
 import { getTableOfContents } from "@/lib/toc";
@@ -105,7 +105,7 @@ async function DocBody({ params }: DocPageProps) {
     notFound();
   }
 
-  const pager = getPagerForDoc(doc);
+  const pager = getPagerForPath(doc.slug);
 
   return (
     <>
@@ -129,7 +129,7 @@ async function DocBody({ params }: DocPageProps) {
             </h1>
             <div className="docs-nav flex items-center gap-2">
               <div>
-                <DocsCopyPage page={doc.body.raw} url={absoluteUrl(doc.slug)} />
+                <DocsCopyPage slug={doc.slug} />
               </div>
               <DocNavButtons next={pager?.next} prev={pager?.prev} />
             </div>
@@ -154,7 +154,7 @@ async function DocToc({ params }: DocPageProps) {
     return null;
   }
 
-  const toc = await getTableOfContents(doc.body.raw);
+  const toc = await getTableOfContents(doc.content);
 
   return (
     <div className="no-scrollbar flex flex-col gap-8 overflow-y-auto px-8">

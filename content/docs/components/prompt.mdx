@@ -8,26 +8,7 @@ component: true
 
 ## Installation
 
-<Tabs defaultValue="cli">
-  <TabsList>
-    <TabsTrigger value="cli">CLI</TabsTrigger>
-    <TabsTrigger value="manual">Manual</TabsTrigger>
-  </TabsList>
-  <TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/prompt.json"
-```
-
-  </TabsContent>
-  <TabsContent value="manual">
-    <Steps>
-      <Step>Copy and paste the following code into your project.</Step>
-      <ComponentSource name="prompt" />
-      <Step>Update the import paths to match your project setup.</Step>
-    </Steps>
-  </TabsContent>
-</Tabs>
+<Installation name="prompt" />
 
 ## Usage
 
@@ -39,14 +20,14 @@ import { Prompt } from "@/components/ui/prompt";
 <Prompt open={isOpen}>
   <Prompt.Content>
     <Prompt.Header>
-      <Prompt.Title>Delete Account</Prompt.Title>
+      <Prompt.Title>Delete the Halyard project?</Prompt.Title>
       <Prompt.Description>
-        This action cannot be undone. This will permanently delete your account.
+        Its files and comments go with it. You can’t undo this.
       </Prompt.Description>
     </Prompt.Header>
     <Prompt.Footer>
-      <Prompt.Cancel onClick={() => setIsOpen(false)}>Cancel</Prompt.Cancel>
-      <Prompt.Action onClick={() => handleDelete()}>Delete</Prompt.Action>
+      <Prompt.Cancel onClick={() => setIsOpen(false)}>Keep project</Prompt.Cancel>
+      <Prompt.Action onClick={deleteProject}>Delete project</Prompt.Action>
     </Prompt.Footer>
   </Prompt.Content>
 </Prompt>
@@ -61,23 +42,4 @@ unlocks. The name sits next to a copy button so it can be pasted rather than ret
 
 <ComponentPreview name="prompt-confirm" />
 
-## Props
-
-### Root
-
-| Prop       | Type        | Default | Description                                   |
-| ---------- | ----------- | ------- | --------------------------------------------- |
-| `open`     | `boolean`   | `-`     | Controls the visibility of the prompt dialog. |
-| `children` | `ReactNode` | `-`     | The content to display in the dialog.         |
-
-### Content, Header, Footer
-
-These are layout components that help structure the dialog content.
-
-### Title, Description
-
-Used to display the main text content in the dialog.
-
-### Action, Cancel
-
-Button components for confirming or canceling the prompt action.
+Opening and closing is yours: `Prompt` shows while `open` is true. For a trigger that does it for you, use [Alert Dialog](/docs/components/alert-dialog).

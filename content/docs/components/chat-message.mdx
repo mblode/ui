@@ -4,49 +4,11 @@ description: A chat transcript entry that styles user and assistant messages, wi
 component: true
 ---
 
-<ComponentPreview
-  name="chat-message-demo"
-  description="A multi-turn conversation with hover-revealed actions"
-/>
+<ComponentPreview name="chat-message-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/chat-message.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install motion
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="chat-message" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="chat-message" />
 
 ## Usage
 
@@ -68,7 +30,4 @@ import { ChatMessage } from "@/components/ui/chat-message";
 Pass `File` objects to `files` to render attachment thumbnails above the message. Images show a
 preview; other files show an icon and name.
 
-<ComponentPreview
-  name="chat-message-with-attachments"
-  description="A message with file attachments"
-/>
+<ComponentPreview name="chat-message-with-attachments" />

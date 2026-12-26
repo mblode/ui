@@ -4,48 +4,11 @@ description: Search every IANA time zone, grouped by region and showing the curr
 component: true
 ---
 
-<ComponentPreview
-  name="timezone-picker-demo"
-  description="A searchable time zone picker defaulting to the viewer's own zone."
-/>
+<ComponentPreview name="timezone-picker-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/timezone-picker.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="timezone-picker" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="timezone-picker" />
 
 ## Usage
 
@@ -88,7 +51,4 @@ Pass `name` to submit the IANA identifier with a plain HTML form; the field carr
 
 ## In a field
 
-<ComponentPreview
-  name="timezone-picker-field"
-  description="A time zone picker with a label and a description."
-/>
+<ComponentPreview name="timezone-picker-field" />

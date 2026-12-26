@@ -1,30 +1,19 @@
 "use client";
 
 import {
-  AudioLinesIcon,
-  BadgeCheckIcon,
-  BellIcon,
-  BookIcon,
-  BotIcon,
   ChevronRightIcon,
   ChevronsUpDownIcon,
-  CommandIcon,
-  CreditCardIcon,
   FolderIcon,
-  FrameIcon,
-  GalleryVerticalEndIcon,
   LogOutIcon,
-  MapIcon,
   MoreHorizontalIcon,
-  PieChartIcon,
-  PlusIcon,
-  SendIcon,
+  ReceiptBillIcon,
   Settings2Icon,
-  TerminalIcon,
   Trash2Icon,
+  PeopleIcon,
 } from "blode-icons-react";
 import { useState } from "react";
-import type { ComponentProps, ElementType } from "react";
+import type { ComponentProps } from "react";
+
 import { Avatar, AvatarFallback } from "@/registry/default/ui/avatar";
 import {
   Collapsible,
@@ -34,11 +23,8 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/registry/default/ui/dropdown-menu";
 import {
@@ -51,6 +37,7 @@ import {
   SidebarInset,
   SidebarMenu,
   SidebarMenuAction,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
@@ -62,423 +49,159 @@ import {
   useSidebar,
 } from "@/registry/default/ui/sidebar";
 
-const data = {
-  navMain: [
-    {
-      icon: TerminalIcon,
-      isActive: true,
-      items: [
-        {
-          title: "History",
-          url: "#",
-        },
-        {
-          title: "Starred",
-          url: "#",
-        },
-        {
-          title: "Settings",
-          url: "#",
-        },
-      ],
-      title: "Playground",
-      url: "#",
-    },
-    {
-      icon: BotIcon,
-      items: [
-        {
-          title: "Genesis",
-          url: "#",
-        },
-        {
-          title: "Explorer",
-          url: "#",
-        },
-        {
-          title: "Quantum",
-          url: "#",
-        },
-      ],
-      title: "Models",
-      url: "#",
-    },
-    {
-      icon: BookIcon,
-      items: [
-        {
-          title: "Introduction",
-          url: "#",
-        },
-        {
-          title: "Get Started",
-          url: "#",
-        },
-        {
-          title: "Tutorials",
-          url: "#",
-        },
-        {
-          title: "Changelog",
-          url: "#",
-        },
-      ],
-      title: "Documentation",
-      url: "#",
-    },
-    {
-      icon: Settings2Icon,
-      items: [
-        {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
-        },
-      ],
-      title: "Settings",
-      url: "#",
-    },
-  ],
-  projects: [
-    {
-      icon: FrameIcon,
-      name: "Design Engineering",
-      url: "#",
-    },
-    {
-      icon: PieChartIcon,
-      name: "Sales & Marketing",
-      url: "#",
-    },
-    {
-      icon: MapIcon,
-      name: "Travel",
-      url: "#",
-    },
-  ],
-  teams: [
-    {
-      logo: GalleryVerticalEndIcon,
-      name: "Northwind",
-      plan: "Enterprise",
-    },
-    {
-      logo: AudioLinesIcon,
-      name: "Lumen Labs",
-      plan: "Startup",
-    },
-    {
-      logo: CommandIcon,
-      name: "Halyard",
-      plan: "Free",
-    },
-  ],
-  user: {
-    email: "ada@northwind.com",
-    name: "Ada Whitfield",
-  },
-};
+const LINKS = [
+  { badge: "3", icon: ReceiptBillIcon, title: "Invoices" },
+  { icon: PeopleIcon, title: "Clients" },
+  { icon: Settings2Icon, title: "Settings" },
+];
 
-const TeamSwitcher = ({
-  teams,
-}: {
-  teams: {
-    name: string;
-    logo: ElementType;
-    plan: string;
-  }[];
-}) => {
+const PROJECTS = ["Northwind redesign", "Lumen Labs launch", "Halyard brand"];
+
+const ProjectMenu = ({ project }: { project: string }) => {
   const { isMobile } = useSidebar();
-  const [activeTeam, setActiveTeam] = useState(teams[0]);
-
-  if (!activeTeam) {
-    return null;
-  }
 
   return (
-    <SidebarGroup>
-      <SidebarMenu>
-        <SidebarMenuItem>
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <SidebarMenuButton
-                  className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
-                  size="lg"
-                />
-              }
-            >
-              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                <activeTeam.logo className="size-4" />
-              </div>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{activeTeam.name}</span>
-                <span className="truncate text-xs">{activeTeam.plan}</span>
-              </div>
-              <ChevronsUpDownIcon className="ml-auto" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="start"
-              className="w-(--anchor-width) min-w-56 rounded-lg"
-              side={isMobile ? "bottom" : "right"}
-              sideOffset={4}
-            >
-              <DropdownMenuGroup>
-                <DropdownMenuLabel className="text-muted-foreground text-xs">
-                  Teams
-                </DropdownMenuLabel>
-                {teams.map((team, index) => (
-                  <DropdownMenuItem
-                    className="gap-2 p-2"
-                    key={team.name}
-                    onClick={() => setActiveTeam(team)}
-                  >
-                    <div className="flex size-6 items-center justify-center rounded-md border">
-                      <team.logo className="size-3.5 shrink-0" />
-                    </div>
-                    {team.name}
-                    <DropdownMenuShortcut>{`⌘${index + 1}`}</DropdownMenuShortcut>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem className="gap-2 p-2">
-                  <div className="flex size-6 items-center justify-center rounded-md border bg-transparent">
-                    <PlusIcon className="size-4" />
-                  </div>
-                  <div className="font-medium text-muted-foreground">Add team</div>
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </SidebarMenuItem>
-      </SidebarMenu>
-    </SidebarGroup>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={<SidebarMenuAction aria-label={`Actions for ${project}`} showOnHover />}
+      >
+        <MoreHorizontalIcon />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align={isMobile ? "end" : "start"}
+        className="w-44"
+        side={isMobile ? "bottom" : "right"}
+      >
+        <DropdownMenuItem>
+          <FolderIcon />
+          Open project
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive">
+          <Trash2Icon />
+          Delete project
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 };
 
-const NavMain = ({
-  items,
-}: {
-  items: {
-    title: string;
-    url: string;
-    icon?: ElementType;
-    isActive?: boolean;
-    items?: {
-      title: string;
-      url: string;
-    }[];
-  }[];
-}) => (
-  <SidebarGroup>
-    <SidebarGroupLabel>Platform</SidebarGroupLabel>
+const AccountMenu = () => {
+  const { isMobile } = useSidebar();
+
+  return (
     <SidebarMenu>
-      {items.map((item) => (
-        <Collapsible
-          className="group/collapsible"
-          defaultOpen={item.isActive}
-          key={item.title}
-          render={<SidebarMenuItem />}
-        >
-          <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />}>
-            {item.icon && <item.icon />}
-            <span>{item.title}</span>
-            <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
-          </CollapsibleTrigger>
-          <CollapsibleContent>
-            <SidebarMenuSub>
-              {item.items?.map((subItem) => (
-                <SidebarMenuSubItem key={subItem.title}>
-                  <SidebarMenuSubButton href={subItem.url}>
-                    <span>{subItem.title}</span>
-                  </SidebarMenuSubButton>
-                </SidebarMenuSubItem>
-              ))}
-            </SidebarMenuSub>
-          </CollapsibleContent>
-        </Collapsible>
-      ))}
+      <SidebarMenuItem>
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
+            <Avatar className="size-8">
+              <AvatarFallback>AW</AvatarFallback>
+            </Avatar>
+            <div className="grid flex-1 text-left leading-tight">
+              <span className="truncate font-medium text-sm">Ada Whitfield</span>
+              <span className="truncate text-xs">ada@northwind.com</span>
+            </div>
+            <ChevronsUpDownIcon className="ml-auto" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-48" side={isMobile ? "bottom" : "right"}>
+            <DropdownMenuItem>
+              <Settings2Icon />
+              Account settings
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>
+              <LogOutIcon />
+              Log out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarMenuItem>
     </SidebarMenu>
-  </SidebarGroup>
-);
-
-const NavProjects = ({
-  projects,
-}: {
-  projects: {
-    name: string;
-    url: string;
-    icon: ElementType;
-  }[];
-}) => {
-  const { isMobile } = useSidebar();
-
-  return (
-    <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Projects</SidebarGroupLabel>
-      <SidebarMenu>
-        {projects.map((item) => (
-          <SidebarMenuItem key={item.name}>
-            <SidebarMenuButton asChild>
-              <a className="flex w-full items-center gap-2" href={item.url}>
-                <item.icon />
-                <span>{item.name}</span>
-              </a>
-            </SidebarMenuButton>
-            <DropdownMenu>
-              <DropdownMenuTrigger render={<SidebarMenuAction showOnHover />}>
-                <MoreHorizontalIcon />
-                <span className="sr-only">More</span>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align={isMobile ? "end" : "start"}
-                className="w-48 rounded-lg"
-                side={isMobile ? "bottom" : "right"}
-              >
-                <DropdownMenuItem>
-                  <FolderIcon className="text-muted-foreground" />
-                  <span>View Project</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <SendIcon className="text-muted-foreground" />
-                  <span>Share Project</span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <Trash2Icon className="text-muted-foreground" />
-                  <span>Delete Project</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </SidebarMenuItem>
-        ))}
-        <SidebarMenuItem>
-          <SidebarMenuButton className="text-sidebar-foreground/70">
-            <MoreHorizontalIcon className="text-sidebar-foreground/70" />
-            <span>More</span>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      </SidebarMenu>
-    </SidebarGroup>
   );
 };
 
-const NavUser = ({
-  user,
-}: {
-  user: {
-    name: string;
-    email: string;
-  };
-}) => {
-  const { isMobile } = useSidebar();
+export default function SidebarDemo(props: ComponentProps<typeof Sidebar>) {
+  const [page, setPage] = useState("Invoices");
 
-  return (
-    <SidebarGroup>
-      <SidebarMenu>
-        <SidebarMenuItem>
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <SidebarMenuButton
-                  className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
-                  size="lg"
-                />
-              }
-            >
-              <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarFallback className="rounded-lg">AW</AvatarFallback>
-              </Avatar>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{user.name}</span>
-                <span className="truncate text-xs">{user.email}</span>
-              </div>
-              <ChevronsUpDownIcon className="ml-auto size-4" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              className="w-(--anchor-width) min-w-56 rounded-lg"
-              side={isMobile ? "bottom" : "right"}
-              sideOffset={4}
-            >
-              <DropdownMenuGroup>
-                <DropdownMenuLabel className="p-0 font-normal">
-                  <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                    <Avatar className="h-8 w-8 rounded-lg">
-                      <AvatarFallback className="rounded-lg">AW</AvatarFallback>
-                    </Avatar>
-                    <div className="grid flex-1 text-left text-sm leading-tight">
-                      <span className="truncate font-medium">{user.name}</span>
-                      <span className="truncate text-xs">{user.email}</span>
-                    </div>
-                  </div>
-                </DropdownMenuLabel>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  <BadgeCheckIcon />
-                  Account
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <CreditCardIcon />
-                  Billing
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <BellIcon />
-                  Notifications
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  <LogOutIcon />
-                  Log out
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </SidebarMenuItem>
-      </SidebarMenu>
-    </SidebarGroup>
-  );
-};
-
-export default function SidebarDemo({ ...props }: ComponentProps<typeof Sidebar>) {
   return (
     <SidebarProvider>
       <Sidebar collapsible="icon" {...props}>
         <SidebarHeader>
-          <TeamSwitcher teams={data.teams} />
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton onClick={() => setPage("Invoices")} size="lg">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary font-medium text-sidebar-primary-foreground">
+                  N
+                </div>
+                <span className="truncate font-medium">Northwind</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
         </SidebarHeader>
         <SidebarContent>
-          <NavMain items={data.navMain} />
-          <NavProjects projects={data.projects} />
+          <SidebarGroup>
+            <SidebarMenu>
+              <Collapsible className="group/collapsible" defaultOpen render={<SidebarMenuItem />}>
+                <CollapsibleTrigger render={<SidebarMenuButton tooltip="Projects" />}>
+                  <FolderIcon />
+                  <span>Projects</span>
+                  <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    {["Active", "Archived"].map((title) => (
+                      <SidebarMenuSubItem key={title}>
+                        <SidebarMenuSubButton
+                          isActive={page === `${title} projects`}
+                          onClick={() => setPage(`${title} projects`)}
+                          render={<button aria-label={`${title} projects`} type="button" />}
+                        >
+                          <span>{title}</span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </Collapsible>
+              {LINKS.map(({ badge, icon: Icon, title }) => (
+                <SidebarMenuItem key={title}>
+                  <SidebarMenuButton
+                    isActive={page === title}
+                    onClick={() => setPage(title)}
+                    tooltip={title}
+                  >
+                    <Icon />
+                    <span>{title}</span>
+                  </SidebarMenuButton>
+                  {badge ? <SidebarMenuBadge>{badge}</SidebarMenuBadge> : null}
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+          <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+            <SidebarGroupLabel>Recent projects</SidebarGroupLabel>
+            <SidebarMenu>
+              {PROJECTS.map((project) => (
+                <SidebarMenuItem key={project}>
+                  <SidebarMenuButton isActive={page === project} onClick={() => setPage(project)}>
+                    <span>{project}</span>
+                  </SidebarMenuButton>
+                  <ProjectMenu project={project} />
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
-          <NavUser user={data.user} />
+          <AccountMenu />
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
       {/* The page around this demo already has a <main>. */}
       <SidebarInset render={<div />}>
-        <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-          <div className="flex items-center gap-2 px-4">
-            <SidebarTrigger className="-ml-1" />
-          </div>
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
+          <SidebarTrigger className="-ml-1" />
+          <span className="font-medium text-sm">{page}</span>
         </header>
       </SidebarInset>
     </SidebarProvider>

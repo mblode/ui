@@ -4,42 +4,11 @@ description: A button that copies text to the clipboard with animated feedback.
 component: true
 ---
 
-<ComponentPreview
-  name="copy-button-demo"
-  description="A copy button with animated icon feedback."
-/>
+<ComponentPreview name="copy-button-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/copy-button.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="copy-button" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="copy-button" />
 
 ## Usage
 
@@ -48,7 +17,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 ```
 
 ```tsx
-<CopyButton value="Text to copy" />
+<CopyButton value="INV-2041" label="Copy invoice number" />
 ```
 
 ## Props
@@ -63,12 +32,3 @@ import { CopyButton } from "@/components/ui/copy-button";
 | `size`    | `ButtonSize`    | `"icon"`  | Button size (all Button sizes work).       |
 
 All other props are forwarded to the underlying Button component.
-
-## Examples
-
-### Default
-
-<ComponentPreview
-  name="copy-button-demo"
-  description="A copy button with animated icon feedback."
-/>

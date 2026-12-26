@@ -27,9 +27,9 @@ const posthogOrigin = process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "";
  *   and renders nothing without it. This is the one directive here that costs
  *   real protection; the way to drop it is to move MDX compilation to build
  *   time, not to delete the entry.
- * - `frame-src 'self'` and X-Frame-Options SAMEORIGIN, because every component
- *   demo is an iframe of this app's own /view route (components/component-preview.tsx).
- *   DENY would blank all of them.
+ * - `frame-src 'self'` and X-Frame-Options SAMEORIGIN rather than DENY: nothing
+ *   frames the app today, and same-origin framing is no risk worth breaking a
+ *   future demo over.
  * - fonts.googleapis.com in style-src and fonts.gstatic.com in font-src, because
  *   the theme visualiser injects a Google Fonts stylesheet at runtime for any
  *   preview font that is not Inter.
@@ -183,9 +183,30 @@ const nextConfig: NextConfig = {
         source: "/design",
       },
       {
-        destination: "/docs/font",
+        destination: "/docs/components/typography",
         permanent: true,
         source: "/docs/typography",
+      },
+      // Pages folded into another. The framework guides became one command.
+      {
+        destination: "/docs/installation",
+        permanent: true,
+        source: "/docs/installation/:framework",
+      },
+      {
+        destination: "/docs/theming#fonts",
+        permanent: true,
+        source: "/docs/font",
+      },
+      {
+        destination: "/docs/theming",
+        permanent: true,
+        source: "/docs/tailwind-v4",
+      },
+      {
+        destination: "/",
+        permanent: true,
+        source: "/home",
       },
       {
         destination: "/docs/components",

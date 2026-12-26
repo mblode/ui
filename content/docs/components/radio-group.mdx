@@ -1,51 +1,16 @@
 ---
 title: Radio Group
-description: A set of checkable buttons, known as radio buttons, where no more than one of the buttons can be checked at a time.
+description: A short list where you pick one option.
 component: true
 links:
   doc: https://base-ui.com/react/components/radio-group
-  api: https://base-ui.com/react/components/radio-group
 ---
 
-<ComponentPreview name="radio-group-demo" description="When to remind a client about an invoice." />
+<ComponentPreview name="radio-group-demo" />
 
 ## Installation
 
-<CodeTabs>
-
-<TabsList>
-  <TabsTrigger value="cli">CLI</TabsTrigger>
-  <TabsTrigger value="manual">Manual</TabsTrigger>
-</TabsList>
-<TabsContent value="cli">
-
-```bash
-npx shadcn@latest add "https://blode.co/ui/r/radio-group.json"
-```
-
-</TabsContent>
-
-<TabsContent value="manual">
-
-<Steps>
-
-<Step>Install the following dependencies:</Step>
-
-```bash
-npm install @base-ui/react
-```
-
-<Step>Copy and paste the following code into your project.</Step>
-
-<ComponentSource name="radio-group" />
-
-<Step>Update the import paths to match your project setup.</Step>
-
-</Steps>
-
-</TabsContent>
-
-</CodeTabs>
+<Installation name="radio-group" />
 
 ## Usage
 
@@ -55,14 +20,14 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 ```
 
 ```tsx
-<RadioGroup defaultValue="option-one">
-  <div className="flex items-center space-x-2">
-    <RadioGroupItem value="option-one" id="option-one" />
-    <Label htmlFor="option-one">Option One</Label>
+<RadioGroup defaultValue="monthly" aria-label="Billing">
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="monthly" id="monthly" />
+    <Label htmlFor="monthly">Monthly</Label>
   </div>
-  <div className="flex items-center space-x-2">
-    <RadioGroupItem value="option-two" id="option-two" />
-    <Label htmlFor="option-two">Option Two</Label>
+  <div className="flex items-center gap-3">
+    <RadioGroupItem value="yearly" id="yearly" />
+    <Label htmlFor="yearly">Yearly</Label>
   </div>
 </RadioGroup>
 ```
