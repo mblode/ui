@@ -135,6 +135,9 @@ const documents = defineCollection({
     // h1, so a doc that needs a keyword-bearing search title without an awkward
     // heading sets both. Mirrors the `seoTitle` frontmatter on blode.co posts.
     seoTitle: z.string().optional(),
+    // Off when the page opens with its own introduction. The description still
+    // feeds search results, `llms.txt` and the Markdown mirror.
+    subtitle: z.boolean().optional().default(true),
     title: z.string(),
     toc: z.boolean().optional().default(true),
   }),
