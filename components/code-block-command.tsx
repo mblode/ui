@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CopyIcon, useCopyState } from "@/components/marketing/install-command";
+import { CopyIcon, useCopyState } from "@/components/copy-state";
 import { useConfig } from "@/hooks/use-config";
 import { Button } from "@/registry/default/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/default/ui/tabs";

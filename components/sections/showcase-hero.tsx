@@ -1,6 +1,6 @@
 import { HeroActions } from "@/components/sections/landing-client";
 import { HeroScene } from "@/components/sections/hero-scene";
-import { agentPrompt, hero, installCommand } from "@/lib/landing";
+import { agentPrompt, hero } from "@/lib/landing";
 import { MarketingHero } from "@/components/marketing/marketing-hero";
 
 /**
@@ -10,7 +10,7 @@ import { MarketingHero } from "@/components/marketing/marketing-hero";
 export default function ShowcaseHero() {
   return (
     <MarketingHero
-      action={<HeroActions command={installCommand.command} prompt={agentPrompt} />}
+      action={<HeroActions prompt={agentPrompt} />}
       description={hero.description}
       id="hero"
       title={hero.title}

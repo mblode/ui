@@ -83,7 +83,7 @@ test("landing: the hero invoice keeps its button's width and name while it sends
   await expect(scene.getByRole("button", { name: "Take back invoice" })).toBeVisible();
 });
 
-test("landing: the hero button copies the agent prompt, and says what to do next", async ({
+test("landing: the hero button copies the agent prompt and announces it", async ({
   context,
   page,
 }) => {
@@ -91,7 +91,7 @@ test("landing: the hero button copies the agent prompt, and says what to do next
   await page.goto("/ui");
   await untilInteractive(async () => {
     await page.getByRole("button", { name: "Copy prompt" }).click({ timeout: 1000 });
-    await expect(page.getByText("Paste it into your coding agent.")).toBeVisible({ timeout: 500 });
+    await expect(page.getByText("Prompt copied.")).toBeAttached({ timeout: 500 });
   });
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
     "npx shadcn@latest add @blode/ui --yes",
@@ -107,6 +107,9 @@ test("landing: a failed copy leaves the prompt on the page to select", async ({ 
     await page.getByRole("button", { name: "Copy prompt" }).click({ timeout: 1000 });
     await expect(page.getByText("Set up Blode UI in this project")).toBeVisible({ timeout: 500 });
   });
+  // It stays once the button's icon has reset, or there is no time to select it.
+  await expect(page.locator('[data-slot="marketing-hero"] [data-state="error"]')).toHaveCount(0);
+  await expect(page.getByText("Set up Blode UI in this project")).toBeVisible();
 });
 
 test("docs: a page answers with Markdown at its .md address", async ({ request }) => {
