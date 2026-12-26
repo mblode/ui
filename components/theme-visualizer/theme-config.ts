@@ -79,8 +79,8 @@ export const THEME_COLOR_SCALES = {
   zinc: tailwindColors.zinc,
 } satisfies Record<ThemeColorFamily, ThemeColorScale>;
 
-export const DEFAULT_THEME_COLOR_FAMILY: ThemeColorFamily = "indigo";
-export const DEFAULT_THEME_SHADE: ThemeShade = "600";
+const DEFAULT_THEME_COLOR_FAMILY: ThemeColorFamily = "indigo";
+const DEFAULT_THEME_SHADE: ThemeShade = "600";
 
 export const THEME_RADIUS_LIST = ["none", "small", "medium", "large", "full"] as const;
 
@@ -94,7 +94,7 @@ export const THEME_RADIUS_OPTIONS = {
   small: "0.375rem",
 } as const satisfies Record<ThemeRadius, `${number}rem`>;
 
-export const DEFAULT_THEME_RADIUS: ThemeRadius = "medium";
+const DEFAULT_THEME_RADIUS: ThemeRadius = "medium";
 
 export interface ThemeFontOption {
   fallback: string;
@@ -184,17 +184,14 @@ export const THEME_SERIF_FONT_OPTIONS = [
   },
 ] as const satisfies readonly ThemeFontOption[];
 
-export const THEME_FONT_OPTIONS = [
-  ...THEME_SANS_FONT_OPTIONS,
-  ...THEME_SERIF_FONT_OPTIONS,
-] as const;
+const THEME_FONT_OPTIONS = [...THEME_SANS_FONT_OPTIONS, ...THEME_SERIF_FONT_OPTIONS] as const;
 
 export type ThemeFontFamily = (typeof THEME_FONT_OPTIONS)[number]["family"];
 
-export const DEFAULT_THEME_TEXT_FONT: ThemeFontFamily = "Inter";
-export const DEFAULT_THEME_HEADING_FONT: ThemeFontFamily = "Inter";
-export const DEFAULT_THEME_IS_FONT_LOCKED = true;
-export const DEFAULT_THEME_DARK_MODE = false;
+const DEFAULT_THEME_TEXT_FONT: ThemeFontFamily = "Inter";
+const DEFAULT_THEME_HEADING_FONT: ThemeFontFamily = "Inter";
+const DEFAULT_THEME_IS_FONT_LOCKED = true;
+const DEFAULT_THEME_DARK_MODE = false;
 
 export interface ThemeState {
   colorFamily: ThemeColorFamily;
@@ -321,7 +318,7 @@ function buildCssBlock(selector: string, variables: ThemeVariableRecord): string
   return `${selector} {\n${declarations}\n}`;
 }
 
-export function getThemeVariables(state: ThemeState = DEFAULT_THEME_STATE): {
+function getThemeVariables(state: ThemeState = DEFAULT_THEME_STATE): {
   root: ThemeVariableRecord;
   dark: ThemeVariableRecord;
 } {

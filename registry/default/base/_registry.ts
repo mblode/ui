@@ -133,7 +133,8 @@ export const base: Registry["items"] = [
     ],
     description: "Blode UI design-system base built on Base UI.",
     name: "ui",
-    registryDependencies: ["@blode/utils"],
+    // No `@blode/utils`: the CLI writes `lib/utils.ts` itself, and a second copy
+    // stops `add` at an overwrite prompt before it reaches the tokens.
     title: "Blode UI",
     type: "registry:base",
   },

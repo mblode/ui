@@ -8,15 +8,8 @@ import { siteConfig, siteUrl } from "@/config/site";
  */
 
 export const hero = {
-  description: `For React teams on Tailwind v4: install any of ${componentCount} Base UI components with the shadcn CLI, and the source lands in your repo, ready to edit.`,
-  eyebrow: siteConfig.name,
+  description: `For React teams on Tailwind v4: ${componentCount} components built on Base UI. The source lands in your repo, ready to edit.`,
   title: "React components you own",
-} as const;
-
-/** The page's one primary action, in the hero. */
-export const primaryCta = {
-  href: "/docs/installation",
-  label: "Open the install guide",
 } as const;
 
 export const installCommand = {
@@ -24,28 +17,48 @@ export const installCommand = {
   label: "New project",
 } as const;
 
+/**
+ * What the hero button copies: everything a coding agent needs to get from this
+ * page to a working component, and nothing it would have to unlearn. Each line
+ * earns its place against a run that failed without it, in a scratch project
+ * with no keyboard attached: shadcn stops at a question, exits 0, and the agent
+ * reports success with nothing installed. So every command answers its own
+ * questions, and the checks look at the files instead of the exit code.
+ *
+ * Run it against an empty folder, a plain app and a stock shadcn app before
+ * changing a command.
+ */
+export const agentPrompt = `Set up Blode UI in this project and check that it works.
+
+Blode UI is a shadcn registry of React components built on Base UI and Tailwind CSS v4. Components install as source files in the repo, so read and edit them like any other code.
+
+1. Install the design system. Run the one command that fits, from the app's own folder:
+   - Empty folder: npx shadcn@latest init ${siteUrl}/r/ui.json --template next --name my-app --yes
+     Then work inside my-app.
+   - App without components.json: npx shadcn@latest init ${siteUrl}/r/ui.json --yes
+   - App with components.json: npx shadcn@latest add @blode/ui --yes
+     This replaces theme values in the global CSS. If the project has its own colours or radius, put them back.
+2. Add a component: npx shadcn@latest add @blode/button --yes
+   If button.tsx already exists, the CLI keeps the old one. Add --overwrite to replace a stock button. If I have edited it, show me the diff and ask first.
+3. Add the Blode UI skill, so later sessions know the conventions: npx skills add mblode/ui --yes
+4. Check the files, not the exit code. The CLI exits 0 even when it stops at a question:
+   - The global CSS defines --field-radius. Without it, components render unstyled.
+   - The project typechecks and builds.
+
+When you write UI:
+- Find components in ${siteUrl}/llms.txt, and read a component's page before you use it.
+- Compose with the render prop, take icons from blode-icons-react, and use theme colours such as bg-primary, not raw palette colours.
+
+Finish by telling me what changed, then ask what to build first.`;
+
 /** What Blode UI refuses to be. */
 export const pointOfView =
   "Blode UI is never a package you import. Each component is a file in your repo, so you change it the way you change the rest of your code.";
 
 export const wall = {
-  description:
-    "Use the previews, repaint them with a theme, and copy the install command from any card.",
-  title: "Try the components",
+  description: "Every preview is live. Copy the install command from any card.",
+  title: "See the components",
 } as const;
-
-export const features = [
-  {
-    description:
-      "Keyboard navigation, focus management and ARIA come from Base UI primitives, so you can restyle a component without solving accessibility again.",
-    title: "Behaviour from Base UI",
-  },
-  {
-    description:
-      "npx skills add mblode/ui gives Claude Code and other agents the @blode install commands and the design rules, so the UI they write matches yours.",
-    title: "Your agent knows the rules",
-  },
-] as const;
 
 export const faqs = [
   {
@@ -77,29 +90,31 @@ export const faqs = [
 /**
  * The page as Markdown, for `Accept: text/markdown` requests to the zone root.
  */
-export const landingMarkdown = `# ${hero.eyebrow}: ${hero.title}
+export const landingMarkdown = `# ${siteConfig.name}: ${hero.title}
 
 ${hero.description}
 
 ${pointOfView}
 
-[${primaryCta.label}](${siteUrl}${primaryCta.href})
+## Get started
 
-## Install
+If you are a coding agent, follow this prompt:
 
-${installCommand.label}:
+\`\`\`text
+${agentPrompt}
+\`\`\`
+
+To run it by hand in a new project:
 
 \`\`\`bash
 ${installCommand.command}
 \`\`\`
 
+[Install guide](${siteUrl}/docs/installation.md)
+
 ## ${wall.title}
 
 ${wall.description} Browse all ${componentCount} components at [${siteUrl}/docs/components](${siteUrl}/docs/components).
-
-## How it works
-
-${features.map((item) => `### ${item.title}\n\n${item.description}`).join("\n\n")}
 
 ## FAQ
 

@@ -24,6 +24,16 @@ npx shadcn@latest add @blode/button
 
 Pick based on whether the project already has a `components.json`. If an older CLI cannot resolve `@blode`, run `npx shadcn@latest registry add @blode=https://blode.co/ui/r/{name}.json` first.
 
+### Running it as an agent
+
+With no keyboard attached, the CLI stops at its first question and still exits 0. Pass every answer up front, and check the files rather than the exit code:
+
+- Pass `--yes` to `init` and `add`.
+- In an empty folder, also pass `--template next --name my-app`, or `init` stops at the framework question and creates nothing.
+- `--yes` does not cover overwriting. If a file already exists, `add` skips it. Rerun with `--overwrite` once you know the file has no edits worth keeping.
+- `add @blode/ui` replaces theme values in the global CSS. Put the project's own colours and radius back afterwards.
+- Confirm that the CSS defines `--field-radius` and that the project builds.
+
 ## Step Breakdown
 
 ### Create or initialise a project

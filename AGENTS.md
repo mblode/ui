@@ -91,7 +91,7 @@ Verified with fontTools and measured contrast; do not undo them without re-measu
 - **Do not add `--drawer-swipe-movement` to the drawer.** Base UI already writes an inline transform while dragging; a second one doubles the distance.
 - **Press feedback has no ease-in.** Pair a pressed scale with `active:duration-0`, or the control answers a frame late and feels soft. Use `IconSwap` for an icon that changes with state, never a conditional render.
 - **`CollapsibleContent` puts `className` on an inner wrapper.** The panel animates its height, and padding or a border on the panel itself would make it jump at zero.
-- **Every component doc sits in one group** in `config/component-categories.ts`, which the catalogue page and the landing wall read. A test fails when a new doc is missing.
+- **Every component doc sits in one group** in `config/component-categories.ts`, which the catalogue page reads. A test fails when a new doc is missing.
 - **Demos share one world**: a small studio billing clients (Northwind, Lumen Labs, Fern & Co, Halyard; Ada Whitfield, Bo Nakamura, Cleo Marsh, Dev Anand, Esme Kowalski). Show a real task, name the object in every action, and draw people as initials rather than linking a real person's photo. Rendered copy uses ’ “ ” and …, not their keyboard stand-ins.
 - **Focus rings are `ring-2 ring-ring` at full strength**, with an offset where the control sits on the page. At half opacity the ring measured 1.54:1 against white and WCAG asks for 3:1; solid it measures 4.73:1 in light and 4.18:1 in dark. Text fields are the exception: their border turns `ring` and the halo is decoration.
 - **Every floating layer is `z-50`.** Portals stack in the order they open, so a menu inside a dialog lands on top by itself. A higher number on one layer breaks that.
@@ -107,6 +107,12 @@ Do not "fix" these back toward upstream.
 - **A three-colour semantic set.** shadcn has only `--destructive`; Blode adds `--success` and `--warning` with foreground pairs in both themes.
 - **Explicit transition property lists**, where upstream ships `transition-all`.
 - **A global reduced-motion guarantee**, which upstream has none of.
+
+## The agent prompt
+
+The landing page's main button copies `agentPrompt` from `lib/landing.ts`, and `llms.txt` and the landing page's Markdown carry the same text. With no keyboard attached, shadcn stops at a question and still exits 0, so a command that asks anything reads as a success with nothing installed. Before changing a command in it, or the dependencies of `@blode/ui`, run it with `</dev/null` against an empty folder, a plain app and a stock shadcn app, then grep the CSS for `--field-radius`.
+
+`@blode/ui` has no `registryDependencies` for that reason. It used to pull `@blode/utils`, whose `lib/utils.ts` differed from shadcn's by a semicolon, and every project already on shadcn stopped there without its tokens.
 
 ## Registry directory
 

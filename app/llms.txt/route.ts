@@ -3,7 +3,7 @@ import { allDocs } from "content-collections";
 import { componentCount } from "@/config/component-count";
 import { docsConfig } from "@/config/docs";
 import { siteConfig, siteUrl } from "@/config/site";
-import { hero, pointOfView } from "@/lib/landing";
+import { agentPrompt, hero, pointOfView } from "@/lib/landing";
 
 // https://llmstxt.org: a Markdown index an agent can read in one request.
 //
@@ -22,7 +22,8 @@ function linkLine(href: string, fallbackTitle: string) {
   const doc = docsBySlug.get(href);
   const title = doc?.title ?? fallbackTitle;
   const description = doc?.description ? `: ${doc.description}` : "";
-  return `- [${title}](${siteUrl}${href})${description}`;
+  // The `.md` address, because a fetch tool may not send an Accept header.
+  return `- [${title}](${siteUrl}${href}.md)${description}`;
 }
 
 function section(title: string, lines: string[]) {
@@ -47,7 +48,13 @@ function buildLlmsTxt() {
 
 > ${hero.description}
 
-${pointOfView} Blode UI is a shadcn registry of ${componentCount} components. Every page below also answers \`Accept: text/markdown\` with its Markdown source.
+${pointOfView} Blode UI is a shadcn registry of ${componentCount} components. Every docs link below is Markdown. Drop the \`.md\` for the page with live previews.
+
+## Get started
+
+\`\`\`text
+${agentPrompt}
+\`\`\`
 
 ${groups.filter(Boolean).join("\n")}
 ## Optional

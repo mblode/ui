@@ -20,7 +20,7 @@ test.describe("landing page (/ui)", () => {
         );
         await expect(page.locator("#pagination")).toBeVisible();
         await expect(
-          page.getByRole("link", { name: "Open the install guide" }).first(),
+          page.getByRole("link", { exact: true, name: "Install guide" }).first(),
         ).toBeVisible();
       },
       { baseURL },
@@ -36,15 +36,15 @@ test.describe("landing page (/ui)", () => {
     });
   });
 
-  test("navigates to the install guide instantly from the hero CTA", async ({ page }) => {
+  test("navigates to the install guide instantly from the hero", async ({ page }) => {
     await page.goto("/ui");
-    const cta = page.getByRole("link", { name: "Open the install guide" }).first();
-    // A pointer reaches the CTA before it clicks, which is what upgrades the
+    const guide = page.getByRole("link", { exact: true, name: "Install guide" }).first();
+    // A pointer reaches the link before it clicks, which is what upgrades the
     // prefetch from the App Shell to the full doc (`unstable_dynamicOnHover`).
-    await cta.hover();
+    await guide.hover();
     await page.waitForLoadState("networkidle");
     await instant(page, async () => {
-      await cta.click();
+      await guide.click();
       await page.waitForURL((url) => url.pathname === "/ui/docs/installation");
       await expect(page.getByRole("heading", { level: 1 })).toHaveText("Installation");
     });
