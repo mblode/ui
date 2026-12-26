@@ -134,7 +134,7 @@ async function DocBody({ params }: DocPageProps) {
               <DocNavButtons next={pager?.next} prev={pager?.prev} />
             </div>
           </div>
-          {doc.description && (
+          {doc.subtitle && doc.description && (
             <p className="text-pretty text-lg text-muted-foreground">{doc.description}</p>
           )}
         </div>
